@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Google Tag Manager (deferred; loads gtm.js on first interaction — see assets/gtm-init.js) -->
+<script src="assets/gtm-init.js" defer></script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<title data-en="Website Redesign in Morocco | Louiss Web Studio" data-fr="Refonte de Site Web au Maroc | Louiss Web Studio" data-ar="إعادة تصميم موقع الويب في المغرب | Louiss Web Studio">Refonte de Site Web au Maroc | Louiss Web Studio</title>
+<link rel="canonical" href="https://www.louisswebstudio.com/refonte-site-web-maroc">
+<meta name="description" content="Refonte de site web au Maroc : nouveau design, code plus rapide, structure SEO repensée — sans perdre votre référencement. Audit gratuit sous 24h.">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Louiss Web Studio">
+<meta property="og:url" content="https://www.louisswebstudio.com/refonte-site-web-maroc">
+<meta property="og:title" content="Refonte de Site Web au Maroc | Louiss Web Studio">
+<meta property="og:description" content="Refonte de site web au Maroc : nouveau design, code plus rapide, structure SEO repensée — sans perdre votre référencement. Audit gratuit sous 24h.">
+<meta property="og:image" content="https://www.louisswebstudio.com/logo.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ar_MA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Refonte de Site Web au Maroc | Louiss Web Studio">
+<meta name="twitter:description" content="Refonte de site web au Maroc : nouveau design, code plus rapide, structure SEO repensée — sans perdre votre référencement. Audit gratuit sous 24h.">
+<meta name="twitter:image" content="https://www.louisswebstudio.com/logo.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="shortcut icon" href="favicon-192.png">
+<meta name="theme-color" content="#060607">
+<!-- Resolves the colour theme before first paint. Render-blocking on purpose:
+     a deferred script would let the dark palette paint once and then snap. -->
+<script src="assets/theme-init.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="dns-prefetch" href="https://flagcdn.com">
+<!-- Fonts load non-blocking (media="print" → activated by assets/fonts.js). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet" media="print" data-async-font>
+<noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
+</noscript>
+<script defer src="assets/fonts.js"></script>
+
+<!-- Shared chrome (nav, buttons, FAQ, footer, WA float) + unified heading scale -->
+<link rel="stylesheet" href="assets/site.css">
+<!-- Light mode. Every rule is scoped to html[data-theme="light"], so the dark
+     theme is untouched. See assets/theme-init.js. -->
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/section-headings.css">
+<style>
+/* This page reuses the pillar-page shell already carried by
+   creation-site-web-maroc.html and developpement-web-sur-mesure-maroc.html.
+   Same class names, same tokens; only the copy is specific to redesigns. */
+
+/* ─── PAGE HEADER ────────────────────────────────────── */
+.city-hero {
+  padding: 160px 0 120px; position: relative;
+  background-image: radial-gradient(1100px 620px at 50% -10%, rgba(37,99,235,0.16), transparent 70%), linear-gradient(rgba(6,6,7,0.55), rgba(6,6,7,0.85));
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+.city-hero > .container { position: relative; z-index: 1; }
+.city-page-title {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-weight: 600; font-size: 60px;
+  letter-spacing: -1.2px; line-height: 1.1;
+  color: #fff; text-align: center;
+  margin: 0 auto 20px; max-width: 900px; text-wrap: balance;
+}
+.city-page-title .accent {
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.city-hero-lead {
+  font-size: 18px; color: #d4d4d8; line-height: 29.25px;
+  text-align: center; max-width: 680px; margin: 0 auto 16px;
+}
+.city-hero-lead:last-of-type { margin-bottom: 0; }
+.hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+
+.city-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 10px; margin: 0 auto 20px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: rgba(59,130,246,.08);
+  font-size: 12px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--blue);
+}
+.city-chip-wrap { display: flex; justify-content: center; }
+.city-chip-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,.18);
+}
+
+/* ─── SECTION SHELL (mirrors services.html) ─────────── */
+.svc-section { padding: 96px 0; position: relative; }
+.svc-section > .container { position: relative; z-index: 1; }
+.svc-section--tint { background: rgba(3,3,3,0.22); border-top: 1px solid rgba(255,255,255,0.04); overflow: hidden; }
+.svc-band-title {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 52px; font-weight: 600; color: #fff;
+  letter-spacing: -1.2px; line-height: 1.1;
+  text-align: center; margin: 0 auto 20px;
+  max-width: 720px; text-wrap: balance;
+}
+.svc-band-title em {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-style: normal; font-weight: 600;
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.svc-band-sub {
+  font-size: 18px; color: var(--muted); line-height: 1.62;
+  text-align: center; max-width: 680px; margin: 0 auto 56px;
+}
+.svc-band-sub--tight { margin-bottom: 32px; }
+.svc-band-title--wide { max-width: 980px; }
+.svc-band-note {
+  font-size: 16px; color: #d4d4d8; line-height: 1.7;
+  text-align: center; max-width: 660px; margin: 40px auto 0;
+}
+.svc-band-note a {
+  color: #fff; text-decoration: underline;
+  text-decoration-color: rgba(59,130,246,0.5); text-underline-offset: 3px;
+  transition: text-decoration-color .2s;
+}
+.svc-band-note a:hover { text-decoration-color: var(--blue); }
+html[data-theme="light"] .svc-band-note { color: #4b5262; }
+html[data-theme="light"] .svc-band-note a { color: #111827; }
+
+/* ─── BENEFIT GRID ──────────────────────────────────── */
+.benefit-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; align-items: stretch;
+}
+.benefit-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  background: rgba(9,9,11,0.8);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 14px; padding: 20px 22px;
+  font-size: 15px; color: #d4d4d4; line-height: 1.6;
+  backdrop-filter: blur(12px);
+  transition: border-color .3s, transform .3s;
+}
+.benefit-item:hover { border-color: rgba(59,130,246,0.3); transform: translateY(-3px); }
+.svc-feature-icon {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(59,130,246,0.1);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.svc-feature-icon svg { color: var(--blue); }
+
+/* ─── TWO HONEST COLUMNS (kept vs rebuilt) ──────────── */
+.solo-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px; margin-top: 36px; text-align: left;
+}
+.solo-card {
+  padding: 28px 26px; border-radius: 18px;
+  border: 1px solid var(--border); background: var(--card);
+}
+.solo-card-h { display: block; font-size: 17px; font-weight: 650; margin-bottom: 16px; }
+.solo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.solo-list li {
+  display: flex; align-items: flex-start; gap: 11px;
+  font-size: 14.5px; line-height: 1.6; color: var(--muted);
+}
+.solo-list li svg { flex: none; margin-top: 4px; color: var(--blue); }
+
+/* ─── PROCESS STEPS ─────────────────────────────────── */
+.step-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px; margin-top: 36px;
+}
+.step-card {
+  position: relative; padding: 26px 22px 24px;
+  border-radius: 16px; border: 1px solid var(--border);
+  background: var(--card);
+}
+.step-n {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 9px; margin-bottom: 14px;
+  background: rgba(59,130,246,.14); color: var(--blue);
+  font-family: 'Satoshi','Inter',sans-serif;
+  font-size: 14px; font-weight: 700;
+}
+.step-t { display: block; font-size: 16px; font-weight: 650; margin-bottom: 8px; }
+.step-d { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+html[data-theme="light"] .step-card,
+html[data-theme="light"] .solo-card {
+  background: #fff; border-color: rgba(17,24,39,.08);
+  box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.05);
+}
+html[data-theme="light"] .step-d,
+html[data-theme="light"] .solo-list li { color: #4b5262; }
+html[data-theme="light"] .city-chip { background: rgba(59,130,246,.09); border-color: rgba(59,130,246,.22); }
+
+/* ─── PROJECT CARDS (same component as the case study pages) ── */
+.section-cta-bar { text-align: center; margin-top: 56px; }
+.cs-proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cs-proj-card { text-decoration: none; display: flex; flex-direction: column; gap: 20px; border-radius: 24px; overflow: hidden; background: #1a1a1a; border: 1px solid rgba(255,255,255,0.05); transition: border-color .3s; padding: 17px; }
+.cs-proj-card:hover { border-color: rgba(59,130,246,0.2); }
+.cs-proj-card-img { width: 100%; aspect-ratio: 4/3; border-radius: 16px; overflow: hidden; background: #1a1f2e; position: relative; flex-shrink: 0; }
+.cs-proj-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.cs-proj-card:hover .cs-proj-card-img img { transform: scale(1.04); }
+.cs-proj-card-img .cs-proj-hover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: scale(1.06); transition: opacity .38s ease, transform .5s cubic-bezier(.16,1,.3,1); z-index: 2; }
+.cs-proj-card:hover .cs-proj-card-img .cs-proj-hover-img { opacity: 1; transform: scale(1); }
+.cs-proj-card-info { display: flex; align-items: flex-end; justify-content: space-between; padding: 0 8px 8px; }
+.cs-proj-card-cat { font-size: 14px; color: #a3a3a3; line-height: 20px; margin-bottom: 6px; }
+.cs-proj-card-name { font-size: 20px; font-weight: 500; font-family: 'Inter', sans-serif; color: #fff; letter-spacing: -0.5px; line-height: 28px; }
+.cs-proj-card-sub { font-size: 12px; color: #6b6b6f; margin-top: 3px; line-height: 1.4; }
+.cs-proj-card-btn { background: linear-gradient(to right, #2563eb, #3b82f6); width: 44px; height: 44px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; gap: 0; opacity: 0; transform: scale(0.8); transition: opacity .25s ease, transform .3s cubic-bezier(.16,1,.3,1), width .35s cubic-bezier(.16,1,.3,1), gap .35s cubic-bezier(.16,1,.3,1); box-shadow: 0 0 15px -3px rgba(37,99,235,0.15); }
+.cs-proj-card:hover .cs-proj-card-btn { opacity: 1; transform: scale(1); width: 148px; gap: 8px; }
+.cs-proj-card-btn span { white-space: nowrap; font-size: 15px; font-weight: 600; color: #fff; max-width: 0; overflow: hidden; opacity: 0; transition: max-width .3s cubic-bezier(.16,1,.3,1), opacity .2s ease; }
+.cs-proj-card:hover .cs-proj-card-btn span { max-width: 120px; opacity: 1; }
+html[dir="rtl"] .cs-proj-card-btn { flex-direction: row-reverse; }
+
+/* ─── COMPARISON TABLE — site actuel vs après refonte ── */
+.vs-badge-wrap { display: flex; justify-content: center; }
+.vs-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 22px; padding: 7px 16px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--card);
+  font-size: 13px; font-weight: 600; color: var(--muted);
+}
+.vs-badge-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--blue); flex: none; }
+
+.vs-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.vs-table {
+  display: grid; grid-template-columns: minmax(110px,190px) 1fr 1fr;
+  column-gap: 14px; margin-top: 44px;
+}
+.vs-row-label {
+  display: flex; align-items: center;
+  padding: 16px 14px;
+  font-size: 14.5px; font-weight: 600; color: var(--muted);
+}
+.vs-cell { display: flex; align-items: center; gap: 10px; padding: 16px 20px; font-size: 14px; line-height: 1.5; font-weight: 500; }
+.vs-val1 { background: rgba(255,255,255,0.035); color: #fca5a5; }
+.vs-val1.vs-alt { background: rgba(255,255,255,0.06); }
+.vs-val1 svg { color: #f87171; flex: none; }
+.vs-val2 { background: rgba(59,130,246,0.08); color: #bfdbfe; }
+.vs-val2.vs-alt { background: rgba(59,130,246,0.13); }
+.vs-val2 svg { color: #60a5fa; flex: none; }
+.vs-val2.vs-last { border-radius: 0 0 16px 16px; }
+.vs-val1.vs-last { border-radius: 0 0 16px 16px; }
+
+.vs-head1, .vs-head2 { flex-direction: column; text-align: center; gap: 10px; padding: 24px 18px 22px; font-weight: 650; font-size: 15.5px; }
+.vs-head1 { background: rgba(255,255,255,0.06); color: #e5e7eb; border-radius: 16px 16px 0 0; }
+.vs-head2 { background: linear-gradient(135deg, var(--blue), #2563eb); color: #fff; border-radius: 16px 16px 0 0; }
+.vs-icon { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9999px; flex: none; }
+.vs-head1 .vs-icon { background: rgba(248,113,113,0.16); }
+.vs-head2 .vs-icon { background: rgba(255,255,255,0.22); }
+
+html[data-theme="light"] .vs-val1 { background: rgba(17,24,39,0.035); color: #b91c1c; }
+html[data-theme="light"] .vs-val1.vs-alt { background: rgba(17,24,39,0.06); }
+html[data-theme="light"] .vs-val2 { background: rgba(59,130,246,0.06); color: #1d4ed8; }
+html[data-theme="light"] .vs-val2.vs-alt { background: rgba(59,130,246,0.11); }
+html[data-theme="light"] .vs-head1 { background: rgba(17,24,39,0.05); color: #374151; }
+
+/* ─── CLOSING CTA BAND ──────────────────────────────── */
+.city-cta-band { background: #0a0a0a; padding: clamp(56px, 8vw, 100px) 0; text-align: center; }
+.city-cta-actions {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  justify-content: center; margin-top: 28px;
+}
+html[data-theme="light"] .city-cta-band { background: #0f1115; border-color: rgba(255,255,255,.06); }
+html[data-theme="light"] .city-cta-band .svc-band-title { color: #fff; }
+html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,.62); }
+
+/* ─── RESPONSIVE ────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .city-page-title { font-size: 44px; }
+  .svc-band-title { font-size: 38px; }
+  .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+  .cs-proj-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .svc-section { padding: 72px 0; }
+  .svc-band-title { font-size: 34px; }
+  .city-page-title { font-size: 38px; }
+  .city-hero { padding: 120px 0 90px; }
+}
+@media (max-width: 700px) {
+  .svc-section { padding: 56px 0; }
+  .city-hero { padding: 88px 0 64px; }
+  .city-page-title { font-size: 29px; line-height: 36px; }
+  .city-hero-lead { font-size: 15px; line-height: 26px; }
+  .svc-band-title { font-size: 28px; line-height: 34px; }
+  html[lang] body .svc-band-title--wide { font-size: 28px; line-height: 34px; }
+  .svc-band-sub { font-size: 14.5px; }
+  .benefit-grid { grid-template-columns: 1fr; }
+  .cs-proj-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .section-cta-bar { margin-top: 40px; }
+  .vs-table { min-width: 560px; }
+  .hero-actions .btn-primary, .hero-actions .btn-secondary,
+  .city-cta-actions .btn-primary, .city-cta-actions .btn-secondary { width: 100%; }
+}
+
+/* ─── RTL ───────────────────────────────────────────── */
+html[dir="rtl"] .benefit-item { flex-direction: row-reverse; text-align: right; }
+[dir="rtl"] .solo-grid { text-align: right; }
+[dir="rtl"] .solo-list li { flex-direction: row-reverse; }
+[dir="rtl"] .vs-badge { flex-direction: row-reverse; }
+[dir="rtl"] .vs-row-label { text-align: right; }
+[dir="rtl"] .vs-val1, [dir="rtl"] .vs-val2 { flex-direction: row-reverse; text-align: right; }
+</style>
+
+<!-- Structured data: the redesign Service, the page breadcrumb, and the
+     on-page FAQ (eligible for FAQ rich results). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://www.louisswebstudio.com/refonte-site-web-maroc#service",
+      "name": "Refonte de site web",
+      "serviceType": "Website redesign",
+      "url": "https://www.louisswebstudio.com/refonte-site-web-maroc",
+      "description": "Refonte de sites web au Maroc : nouveau design, reconstruction du code en Next.js, structure SEO repensée, avec un plan de redirections pour préserver le référencement existant.",
+      "areaServed": { "@type": "Country", "name": "Maroc" },
+      "availableLanguage": ["fr", "en", "ar"],
+      "provider": {
+        "@type": ["ProfessionalService", "LocalBusiness"],
+        "@id": "https://www.louisswebstudio.com/#business",
+        "name": "Louiss Web Studio",
+        "url": "https://www.louisswebstudio.com/",
+        "logo": "https://www.louisswebstudio.com/logo.png",
+        "telephone": "+212716490397",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tanger",
+          "addressRegion": "Tanger-Tétouan-Al Hoceïma",
+          "addressCountry": "MA"
+        },
+        "sameAs": [
+          "https://www.instagram.com/louiss.webstudio/",
+          "https://dribbble.com/kuro3245",
+          "https://www.linkedin.com/in/louiss-web-studio",
+          "https://clutch.co/profile/louiss-web-studio",
+          "https://www.goodfirms.co/company/louiss-web-studio",
+          "https://www.sortlist.com/agency/louiss-web-studio"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.louisswebstudio.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Refonte de site web au Maroc", "item": "https://www.louisswebstudio.com/refonte-site-web-maroc" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Une refonte va-t-elle faire baisser mon classement Google ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Non, si elle est faite correctement. Chaque URL existante est cartographiée avant la bascule et redirigée en 301 vers son équivalent sur le nouveau site, le contenu qui fonctionne déjà est repris plutôt que réécrit au hasard, et la structure SEO (balises, données structurées, sitemap) est reconstruite selon les standards actuels. Le risque de perdre du classement vient presque toujours de redirections bâclées ou absentes — c'est précisément ce que le plan de migration évite." }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de temps prend une refonte de site web ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Cela dépend de la taille du site actuel et de ce qui doit être repris ou reconstruit. Un site vitrine se refait généralement en quelques semaines, une plateforme avec réservation ou back-office prend davantage. L'audit initial permet de donner un délai précis avant de démarrer." }
+        },
+        {
+          "@type": "Question",
+          "name": "Dois-je vous donner accès à mon site actuel ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pour l'audit gratuit, l'URL de votre site suffit. Si vous décidez de lancer le projet, nous aurons besoin d'un accès à l'hébergement ou au nom de domaine au moment de la bascule, pour mettre en place les redirections et pointer le domaine vers le nouveau site." }
+        },
+        {
+          "@type": "Question",
+          "name": "Est-ce que je garde mon nom de domaine et mes emails ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Oui. Le nom de domaine, les adresses e-mail professionnelles et votre fiche Google Business restent liés à vous et ne changent pas. Seuls le design, le code et la structure du site sont reconstruits." }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte une refonte de site web ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Cela dépend de l'ampleur du site actuel, de ce qui doit être repris et de ce qui doit être reconstruit entièrement. Chaque refonte est chiffrée sur devis après l'audit gratuit, plutôt que sur un tarif générique qui ignorerait la taille réelle du projet." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KBCPKSJV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- ════ GLOBAL STARFIELD BACKGROUND ════ -->
+<canvas id="global-starfield" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block;"></canvas>
+
+<!-- ════ NAV ════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo"><img src="logo.png" width="512" height="94" alt="Louiss Web Studio" style="height:32px;width:auto;display:block;" class="logo-img-dark"><img src="logo-black.png" width="512" height="94" alt="Louiss Web Studio" style="height:32px;width:auto;display:block;" class="logo-img-light"></a>
+
+    <div class="nav-links">
+      <a href="/projects" class="nav-link" data-en="Projects" data-fr="Projets" data-ar="المشاريع">Projets</a>
+      <a href="/faq" class="nav-link" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+      <a href="/contact" class="nav-link" data-en="Contact Us" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
+    </div>
+
+    <div class="nav-right">
+      <!-- Language Switcher -->
+      <div class="lang-switcher" id="langSwitcher">
+        <div class="lang-btn" onclick="toggleLang()">
+          <div class="lang-flag" id="activeLangFlag"><img id="activeFlagImg" src="https://flagcdn.com/w40/fr.png" width="40" height="27" alt="FR" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <span class="lang-code" id="activeLangCode">FR</span>
+          <span class="lang-chevron">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#a3a3a3" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <div class="lang-dropdown">
+          <div class="lang-option" id="opt-en" onclick="setLang('en')">
+            <div class="lang-opt-flag"><img src="https://flagcdn.com/w40/gb.png" width="40" height="20" alt="EN" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <span class="lang-opt-code">English</span>
+          </div>
+          <div class="lang-divider"></div>
+          <div class="lang-option active" id="opt-fr" onclick="setLang('fr')">
+            <div class="lang-opt-flag"><img src="https://flagcdn.com/w40/fr.png" width="40" height="27" alt="FR" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <span class="lang-opt-code">Français</span>
+          </div>
+          <div class="lang-divider"></div>
+          <div class="lang-option" id="opt-ar" onclick="setLang('ar')">
+            <div class="lang-opt-flag"><img src="https://flagcdn.com/w40/sa.png" width="40" height="27" alt="AR" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+            <span class="lang-opt-code">العربية</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Theme toggle -->
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+
+      <!-- Hamburger (mobile only) -->
+      <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <a href="https://wa.me/212716490397" data-wa-type="generic" class="btn-primary" target="_blank" rel="noopener" data-en="Message us on WhatsApp" data-fr="Nous écrire sur WhatsApp" data-ar="راسلنا على واتساب">Nous écrire sur WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════ MOBILE MENU ════ -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation">
+  <div class="menu-top">
+    <a href="/" class="mob-overlay-logo" aria-label="Home">
+      <img src="logo.png" alt="Logo" height="20" width="auto" class="logo-img-dark"><img src="logo-black.png" alt="Logo" height="20" width="auto" class="logo-img-light">
+    </a>
+    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">&#x2715;</button>
+  </div>
+  <div class="menu-center">
+    <a href="/projects" class="mobile-menu-link" data-en="Projects" data-fr="Projets" data-ar="المشاريع">Projets</a>
+    <a href="/faq" class="mobile-menu-link" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+    <a href="/contact" class="mobile-menu-link" data-en="Contact Us" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
+  </div>
+
+  <!-- Theme toggle (mobile nav). Same .theme-toggle class as the navbar
+       button, so assets/theme-toggle.js binds both and keeps them in sync. -->
+  <div class="theme-toggle-row">
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+      <span class="theme-toggle-label"></span>
+    </button>
+  </div>
+
+  <div class="menu-bottom">
+    <a href="https://wa.me/212716490397" data-wa-type="generic" class="mobile-menu-cta" target="_blank" rel="noopener"
+       data-en="Message us on WhatsApp" data-fr="Nous écrire sur WhatsApp" data-ar="راسلنا على واتساب">Nous écrire sur WhatsApp</a>
+  </div>
+</div>
+
+<!-- ════ HERO ════ -->
+<section class="city-hero">
+  <div class="glow-circle glow-c" style="opacity:0.13; width:700px; height:700px; --glow-peak:0.817; --glow-k:2.63;"></div>
+  <div class="container">
+    <div class="city-chip-wrap reveal">
+      <span class="city-chip">
+        <span class="city-chip-dot"></span>
+        <span data-en="Website redesign" data-fr="Refonte de site" data-ar="إعادة تصميم الموقع">Refonte de site</span>
+      </span>
+    </div>
+
+    <h1 class="city-page-title reveal"
+      data-en="Website redesign in <span class='accent'>Morocco</span>"
+      data-fr="Refonte de site web au <span class='accent'>Maroc</span>"
+      data-ar="إعادة تصميم موقع الويب في <span class='accent'>المغرب</span>">Refonte de site web au <span class="accent">Maroc</span></h1>
+
+    <p class="city-hero-lead reveal"
+      data-en="Your site gets visitors but does not convert them. Dated design, slow on mobile, hard to update. We rebuild the site — without starting your search rankings back at zero."
+      data-fr="Votre site a des visiteurs mais ne les transforme pas en clients. Design daté, lent sur mobile, impossible à modifier vous-même. On refait le site — sans repartir de zéro sur votre référencement."
+      data-ar="موقعك يستقبل زواراً لكنه لا يحوّلهم إلى عملاء. تصميم قديم، بطيء على الجوال، يصعب تعديله بنفسك. نعيد بناء الموقع — دون العودة إلى الصفر في ترتيبك على جوجل.">Votre site a des visiteurs mais ne les transforme pas en clients. Design daté, lent sur mobile, impossible à modifier vous-même. On refait le site — sans repartir de zéro sur votre référencement.</p>
+
+    <p class="city-hero-lead reveal"
+      data-en="Rebuilt in Next.js, with a migration plan that redirects every existing URL. You talk to the person who designs and codes it."
+      data-fr="Reconstruit en Next.js, avec un plan de migration qui redirige chaque URL existante. Vous parlez à la personne qui conçoit et qui code."
+      data-ar="يُعاد بناؤه بتقنية Next.js، مع خطة ترحيل تعيد توجيه كل رابط قائم. أنت تتحدث إلى من يصمم ويكتب الشيفرة.">Reconstruit en Next.js, avec un plan de migration qui redirige chaque URL existante. Vous parlez à la personne qui conçoit et qui code.</p>
+
+    <div class="hero-actions reveal">
+      <a href="https://wa.me/212716490397?text=Bonjour%2C%20j%27aimerais%20un%20audit%20gratuit%20de%20mon%20site%20actuel." data-wa-type="generic" class="btn-primary" target="_blank" rel="noopener" data-en="Request a free audit" data-fr="Demander un audit gratuit" data-ar="اطلب تدقيقاً مجانياً">Demander un audit gratuit</a>
+      <a href="#realisations" class="btn-secondary" data-en="See our redesigns" data-fr="Voir nos refontes" data-ar="شاهد أعمالنا">Voir nos refontes</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SIGNALS ════ -->
+<section class="svc-section" id="signals">
+  <div class="container">
+    <div class="section-label section-label--center reveal" style="justify-content:center;">
+      <span class="section-label-dot"></span>
+      <span data-en="Signs it's time" data-fr="Signes qu'il est temps" data-ar="علامات الحاجة">Signes qu'il est temps</span>
+    </div>
+    <h2 class="svc-band-title reveal"
+      data-en="Six signs your site is <em>costing</em> you clients"
+      data-fr="Six signes que votre site vous <em>coûte</em> des clients"
+      data-ar="ستة علامات على أن موقعك <em>يكلّفك</em> عملاء">Six signes que votre site vous <em>coûte</em> des clients</h2>
+    <p class="svc-band-sub reveal"
+      data-en="None of these mean your business is doing badly. They mean the site has not kept up with it."
+      data-fr="Aucun de ces signes ne veut dire que votre activité va mal. Ils veulent dire que le site n'a pas suivi son évolution."
+      data-ar="لا تعني أي من هذه العلامات أن نشاطك يسير بشكل سيء. بل تعني أن الموقع لم يواكب تطوره.">Aucun de ces signes ne veut dire que votre activité va mal. Ils veulent dire que le site n'a pas suivi son évolution.</p>
+
+    <div class="benefit-grid">
+      <div class="benefit-item reveal">
+        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.4v3M6 8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span data-en="The design dates back five years or more, and it shows the moment a visitor lands on the homepage." data-fr="Le design a plus de cinq ans, et ça se voit dès la page d'accueil." data-ar="التصميم يعود لأكثر من خمس سنوات، ويظهر ذلك فور وصول الزائر إلى الصفحة الرئيسية.">Le design a plus de cinq ans, et ça se voit dès la page d'accueil.</span>
+      </div>
+      <div class="benefit-item reveal" style="transition-delay:.05s">
+        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.4v3M6 8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span data-en="It was built for desktop and adapted afterwards, while most of your visitors are on mobile." data-fr="Pensé pour le desktop et adapté après coup, alors que la majorité de vos visiteurs viennent du mobile." data-ar="صُمم لسطح المكتب وتم تكييفه لاحقاً، بينما يأتي معظم زوارك من الجوال.">Pensé pour le desktop et adapté après coup, alors que la majorité de vos visiteurs viennent du mobile.</span>
+      </div>
+      <div class="benefit-item reveal" style="transition-delay:.1s">
+        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.4v3M6 8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span data-en="It loads slowly, and visitors leave before the page even finishes rendering." data-fr="Le chargement est lent, et les visiteurs repartent avant même que la page s'affiche." data-ar="التحميل بطيء، ويغادر الزوار قبل ظهور الصفحة أصلاً.">Le chargement est lent, et les visiteurs repartent avant même que la page s'affiche.</span>
+      </div>
+      <div class="benefit-item reveal" style="transition-delay:.15s">
+        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.4v3M6 8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span data-en="You cannot update it yourself — every text or price change means calling a developer." data-fr="Impossible à modifier vous-même : chaque changement de texte ou de tarif passe par un développeur." data-ar="لا يمكنك تعديله بنفسك: كل تغيير في النص أو السعر يمر عبر مطوّر.">Impossible à modifier vous-même : chaque changement de texte ou de tarif passe par un développeur.</span>
+      </div>
+      <div class="benefit-item reveal" style="transition-delay:.2s">
+        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.4v3M6 8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span data-en="There is no clear call to action — visitors read the page and leave without knowing what to do next." data-fr="Aucun appel à l'action clair : les visiteurs lisent la page et repartent sans savoir quoi faire ensuite." data-ar="لا توجد دعوة واضحة للعمل: يقرأ الزوار الصفحة ويغادرون دون معرفة الخطوة التالية.">Aucun appel à l'action clair : les visiteurs lisent la page et repartent sans savoir quoi faire ensuite.</span>
+      </div>
+      <div class="benefit-item reveal" style="transition-delay:.25s">
+        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2"/><path d="M6 3.4v3M6 8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span data-en="It is absent from the first page of Google despite having real content — the technical foundation is holding it back." data-fr="Absent des premières pages Google malgré un vrai contenu — c'est la structure technique qui le pénalise." data-ar="غائب عن الصفحة الأولى في جوجل رغم وجود محتوى حقيقي — البنية التقنية هي ما يعيقه.">Absent des premières pages Google malgré un vrai contenu — c'est la structure technique qui le pénalise.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ WHAT WE KEEP vs REBUILD ════ -->
+<section class="svc-section svc-section--tint" id="perimetre">
+  <div class="container">
+    <div class="section-label section-label--center reveal" style="justify-content:center;">
+      <span class="section-label-dot"></span>
+      <span data-en="Scope" data-fr="Périmètre" data-ar="النطاق">Périmètre</span>
+    </div>
+    <h2 class="svc-band-title svc-band-title--wide reveal"
+      data-en="What we <em>preserve</em>, what we <em>rebuild</em>"
+      data-fr="Ce qu'on <em>préserve</em>, ce qu'on <em>refait</em>"
+      data-ar="ما <em>نحافظ</em> عليه، وما <em>نعيد بناءه</em>">Ce qu'on <em>préserve</em>, ce qu'on <em>refait</em></h2>
+    <p class="svc-band-sub reveal"
+      data-en="A redesign is not starting from a blank page. What already works — your domain, your rankings, your content — stays. What is holding the site back gets rebuilt."
+      data-fr="Une refonte, ce n'est pas repartir d'une page blanche. Ce qui fonctionne déjà — votre domaine, votre référencement, votre contenu — reste. Ce qui freine le site est reconstruit."
+      data-ar="إعادة التصميم ليست انطلاقاً من صفحة بيضاء. ما يعمل بالفعل — نطاقك، ترتيبك، محتواك — يبقى. وما يعيق الموقع يُعاد بناؤه.">Une refonte, ce n'est pas repartir d'une page blanche. Ce qui fonctionne déjà — votre domaine, votre référencement, votre contenu — reste. Ce qui freine le site est reconstruit.</p>
+
+    <div class="solo-grid">
+      <div class="solo-card reveal">
+        <span class="solo-card-h" data-en="What we preserve" data-fr="Ce qu'on préserve" data-ar="ما نحافظ عليه">Ce qu'on préserve</span>
+        <ul class="solo-list">
+          <li>
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="Your domain name and email addresses — nothing changes on your side." data-fr="Votre nom de domaine et vos adresses e-mail : rien ne change de votre côté." data-ar="اسم نطاقك وعناوين بريدك الإلكتروني: لا شيء يتغير من جانبك.">Votre nom de domaine et vos adresses e-mail : rien ne change de votre côté.</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="Your URLs and Google rankings — every page is redirected in 301 so nothing acquired is lost." data-fr="Vos URLs et vos positions Google : redirections 301 pour ne rien perdre du référencement acquis." data-ar="روابطك وترتيبك في جوجل: إعادة توجيه 301 لكل صفحة حتى لا يُفقد ما تحقق.">Vos URLs et vos positions Google : redirections 301 pour ne rien perdre du référencement acquis.</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="Content that already works — text, client reviews, case studies we refine rather than discard." data-fr="Le contenu qui fonctionne déjà : textes, avis clients, études de cas qu'on retravaille plutôt qu'on jette." data-ar="المحتوى الذي يعمل بالفعل: نصوص، آراء العملاء، دراسات حالة نُحسّنها بدل التخلص منها.">Le contenu qui fonctionne déjà : textes, avis clients, études de cas qu'on retravaille plutôt qu'on jette.</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="Your existing connections — Google Business Profile, social media and WhatsApp Business stay linked to the new site." data-fr="Vos connexions existantes : fiche Google Business, réseaux sociaux et WhatsApp Business restent liés au nouveau site." data-ar="روابطك الحالية: ملف Google Business ووسائل التواصل وواتساب بزنس تبقى مرتبطة بالموقع الجديد.">Vos connexions existantes : fiche Google Business, réseaux sociaux et WhatsApp Business restent liés au nouveau site.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="solo-card reveal" style="transition-delay:.08s">
+        <span class="solo-card-h" data-en="What we rebuild entirely" data-fr="Ce qu'on refait entièrement" data-ar="ما نعيد بناءه بالكامل">Ce qu'on refait entièrement</span>
+        <ul class="solo-list">
+          <li>
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="The design — an interface built to convert, not a fresh coat of paint on the same site." data-fr="Le design : une interface pensée pour convertir, pas un simple habillage du même site." data-ar="التصميم: واجهة مبنية للتحويل، لا مجرد طلاء جديد للموقع نفسه.">Le design : une interface pensée pour convertir, pas un simple habillage du même site.</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="The code — rebuilt in Next.js for speed, often two to three times faster than a generic WordPress theme." data-fr="Le code : reconstruit en Next.js pour la vitesse — souvent deux à trois fois plus rapide qu'un thème WordPress générique." data-ar="الشيفرة: يُعاد بناؤها بتقنية Next.js من أجل السرعة — غالباً أسرع بمرتين إلى ثلاث مرات من قالب ووردبريس عام.">Le code : reconstruit en Next.js pour la vitesse — souvent deux à trois fois plus rapide qu'un thème WordPress générique.</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="The SEO structure — tags, structured data and internal linking rebuilt to current standards." data-fr="La structure SEO : balises, données structurées et maillage interne repensés selon les standards actuels." data-ar="بنية تحسين محركات البحث: الوسوم والبيانات المهيكلة والروابط الداخلية تُعاد وفق المعايير الحالية.">La structure SEO : balises, données structurées et maillage interne repensés selon les standards actuels.</span>
+          </li>
+          <li>
+            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="Content management — you can update the site yourself, without depending on us for every change." data-fr="La gestion de contenu : vous pourrez modifier votre site vous-même, sans dépendre de nous pour chaque changement." data-ar="إدارة المحتوى: ستتمكن من تعديل موقعك بنفسك، دون الاعتماد علينا في كل تغيير.">La gestion de contenu : vous pourrez modifier votre site vous-même, sans dépendre de nous pour chaque changement.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROCESS ════ -->
+<section class="svc-section" id="process">
+  <div class="container">
+    <h2 class="svc-band-title reveal"
+      data-en="From audit to <em>switchover</em>"
+      data-fr="De l'audit à la <em>bascule</em>"
+      data-ar="من التدقيق إلى <em>التحويل</em>">De l'audit à la <em>bascule</em></h2>
+    <p class="svc-band-sub reveal"
+      data-en="A redesign goes wrong when the migration is an afterthought. So we plan it before a single screen is designed."
+      data-fr="Une refonte tourne mal quand la migration est pensée après coup. Nous la planifions donc avant qu'un seul écran ne soit dessiné."
+      data-ar="تفشل إعادة التصميم حين يُفكَّر في الترحيل لاحقاً. لذا نخطط له قبل تصميم أي شاشة.">Une refonte tourne mal quand la migration est pensée après coup. Nous la planifions donc avant qu'un seul écran ne soit dessiné.</p>
+
+    <div class="step-grid">
+      <div class="step-card reveal">
+        <span class="step-n" aria-hidden="true">1</span>
+        <span class="step-t" data-en="Audit of the current site" data-fr="Audit du site actuel" data-ar="تدقيق الموقع الحالي">Audit du site actuel</span>
+        <p class="step-d"
+          data-en="Design, performance and existing SEO: what works, what is costing you clients. Free, no obligation."
+          data-fr="Design, performance et référencement existant : ce qui marche, ce qui coûte des clients. Gratuit, sans engagement."
+          data-ar="التصميم والأداء وتحسين محركات البحث الحالي: ما ينجح وما يكلّفك عملاء. مجاني، دون التزام.">Design, performance et référencement existant : ce qui marche, ce qui coûte des clients. Gratuit, sans engagement.</p>
+      </div>
+
+      <div class="step-card reveal" style="transition-delay:.06s">
+        <span class="step-n" aria-hidden="true">2</span>
+        <span class="step-t" data-en="Migration plan" data-fr="Plan de migration" data-ar="خطة الترحيل">Plan de migration</span>
+        <p class="step-d"
+          data-en="Every existing URL is mapped to its 301 redirect, so Google does not lose a single page or ranking in the switch."
+          data-fr="Chaque URL existante est cartographiée avec sa redirection 301, pour que Google ne perde aucune page ni aucun classement lors du changement."
+          data-ar="يُرصد كل رابط قائم مع إعادة توجيهه 301، حتى لا يفقد جوجل أي صفحة أو ترتيب عند التحويل.">Chaque URL existante est cartographiée avec sa redirection 301, pour que Google ne perde aucune page ni aucun classement lors du changement.</p>
+      </div>
+
+      <div class="step-card reveal" style="transition-delay:.12s">
+        <span class="step-n" aria-hidden="true">3</span>
+        <span class="step-t" data-en="New design and development" data-fr="Nouveau design & développement" data-ar="تصميم وتطوير جديدان">Nouveau design &amp; développement</span>
+        <p class="step-d"
+          data-en="A Figma mockup, then the full rebuild in code, tested on a preview URL before anything replaces the live site."
+          data-fr="Une maquette Figma, puis la reconstruction complète en code, testée sur une URL de prévisualisation avant de remplacer quoi que ce soit."
+          data-ar="نموذج على Figma، ثم إعادة البناء الكاملة بالشيفرة، تُختبر على رابط معاينة قبل استبدال أي شيء.">Une maquette Figma, puis la reconstruction complète en code, testée sur une URL de prévisualisation avant de remplacer quoi que ce soit.</p>
+      </div>
+
+      <div class="step-card reveal" style="transition-delay:.18s">
+        <span class="step-n" aria-hidden="true">4</span>
+        <span class="step-t" data-en="Switchover & monitoring" data-fr="Bascule & suivi" data-ar="التحويل والمتابعة">Bascule &amp; suivi</span>
+        <p class="step-d"
+          data-en="The new site replaces the old one in one move, redirects active from the moment it goes live, rankings monitored in the following weeks."
+          data-fr="Le nouveau site remplace l'ancien en une fois, redirections actives dès la mise en ligne, positionnement suivi dans les semaines qui suivent."
+          data-ar="يستبدل الموقع الجديد القديم دفعة واحدة، وتُفعَّل إعادة التوجيه فور النشر، وتُتابَع المراتب في الأسابيع التالية.">Le nouveau site remplace l'ancien en une fois, redirections actives dès la mise en ligne, positionnement suivi dans les semaines qui suivent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ AVANT / APRÈS ════ -->
+<section class="svc-section svc-section--tint" id="comparatif">
+  <div class="container">
+    <div class="vs-badge-wrap reveal">
+      <span class="vs-badge">
+        <span class="vs-badge-dot"></span>
+        <span data-en="Before / after" data-fr="Avant / après" data-ar="قبل / بعد">Avant / après</span>
+      </span>
+    </div>
+    <h2 class="svc-band-title svc-band-title--wide reveal"
+      data-en="Your current site, <em>or</em> this"
+      data-fr="Votre site actuel, <em>ou</em> ceci"
+      data-ar="موقعك الحالي، <em>أو</em> هذا">Votre site actuel, <em>ou</em> ceci</h2>
+    <p class="svc-band-sub reveal"
+      data-en="Not every site needs a redesign. This is the honest comparison we walk through during the free audit."
+      data-fr="Tous les sites n'ont pas besoin d'une refonte. Voici la comparaison honnête qu'on parcourt ensemble pendant l'audit gratuit."
+      data-ar="ليست كل المواقع بحاجة لإعادة تصميم. هذه هي المقارنة الصادقة التي نمر بها معاً أثناء التدقيق المجاني.">Tous les sites n'ont pas besoin d'une refonte. Voici la comparaison honnête qu'on parcourt ensemble pendant l'audit gratuit.</p>
+
+    <div class="vs-table-wrap reveal">
+      <div class="vs-table">
+
+        <div class="vs-row-label" aria-hidden="true"></div>
+        <div class="vs-cell vs-head1">
+          <span class="vs-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="#f87171" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span data-en="Current site" data-fr="Site actuel" data-ar="الموقع الحالي">Site actuel</span>
+        </div>
+        <div class="vs-cell vs-head2">
+          <span class="vs-icon"><svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span data-en="After redesign" data-fr="Après refonte" data-ar="بعد إعادة التصميم">Après refonte</span>
+        </div>
+
+        <div class="vs-row-label" data-en="Loading speed" data-fr="Vitesse de chargement" data-ar="سرعة التحميل">Vitesse de chargement</div>
+        <div class="vs-cell vs-val1"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Often several seconds to load" data-fr="Souvent plusieurs secondes à charger" data-ar="غالباً عدة ثوانٍ للتحميل">Souvent plusieurs secondes à charger</span></div>
+        <div class="vs-cell vs-val2"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Under a second, optimized Next.js" data-fr="Sous la seconde, optimisé Next.js" data-ar="أقل من ثانية، محسّن بـ Next.js">Sous la seconde, optimisé Next.js</span></div>
+
+        <div class="vs-row-label" data-en="Mobile experience" data-fr="Expérience mobile" data-ar="تجربة الجوال">Expérience mobile</div>
+        <div class="vs-cell vs-val1 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Designed for desktop, adapted after the fact" data-fr="Pensée pour le desktop, adaptée après coup" data-ar="مصممة لسطح المكتب، وتُكيَّف لاحقاً">Pensée pour le desktop, adaptée après coup</span></div>
+        <div class="vs-cell vs-val2 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Designed mobile-first" data-fr="Conçue mobile en premier" data-ar="مصممة للجوال أولاً">Conçue mobile en premier</span></div>
+
+        <div class="vs-row-label" data-en="Content updates" data-fr="Mises à jour de contenu" data-ar="تحديث المحتوى">Mises à jour de contenu</div>
+        <div class="vs-cell vs-val1"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Depends on the original developer" data-fr="Dépendent du développeur d'origine" data-ar="تعتمد على المطوّر الأصلي">Dépendent du développeur d'origine</span></div>
+        <div class="vs-cell vs-val2"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="You update it yourself, no code needed" data-fr="Modifiables par vous, sans coder" data-ar="تحدّثها بنفسك، دون برمجة">Modifiables par vous, sans coder</span></div>
+
+        <div class="vs-row-label" data-en="SEO structure" data-fr="Structure SEO" data-ar="بنية تحسين محركات البحث">Structure SEO</div>
+        <div class="vs-cell vs-val1 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Dated or missing tags and structure" data-fr="Balises et structure datées ou absentes" data-ar="وسوم وبنية قديمة أو غائبة">Balises et structure datées ou absentes</span></div>
+        <div class="vs-cell vs-val2 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Current structure, structured data, internal linking" data-fr="Structure actuelle, données structurées, maillage interne" data-ar="بنية حديثة، بيانات مهيكلة، روابط داخلية">Structure actuelle, données structurées, maillage interne</span></div>
+
+        <div class="vs-row-label" data-en="Conversion" data-fr="Conversion" data-ar="التحويل">Conversion</div>
+        <div class="vs-cell vs-val1"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="No clear call to action" data-fr="Aucun appel à l'action clair" data-ar="لا دعوة واضحة للعمل">Aucun appel à l'action clair</span></div>
+        <div class="vs-cell vs-val2"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="A path designed to turn visitors into clients" data-fr="Un parcours pensé pour transformer les visiteurs en clients" data-ar="مسار مصمم لتحويل الزوار إلى عملاء">Un parcours pensé pour transformer les visiteurs en clients</span></div>
+
+        <div class="vs-row-label" data-en="Design" data-fr="Design" data-ar="التصميم">Design</div>
+        <div class="vs-cell vs-val1 vs-alt vs-last"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Generic or dated theme" data-fr="Thème générique ou dépassé" data-ar="قالب عام أو قديم">Thème générique ou dépassé</span></div>
+        <div class="vs-cell vs-val2 vs-alt vs-last"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Custom identity, aligned with your brand" data-fr="Identité sur mesure, alignée à votre marque" data-ar="هوية مخصصة، متماشية مع علامتك">Identité sur mesure, alignée à votre marque</span></div>
+
+      </div>
+    </div>
+
+    <p class="svc-band-note reveal"
+      data-en="If the honest answer during the audit is that a few targeted fixes would do, we will say so instead of selling a full redesign."
+      data-fr="Si la réponse honnête pendant l'audit est que quelques correctifs ciblés suffiraient, nous vous le dirons plutôt que de vendre une refonte complète."
+      data-ar="إن كان الجواب الصادق أثناء التدقيق هو أن بعض الإصلاحات المستهدفة تكفي، سنقول لك ذلك بدل بيع إعادة تصميم كاملة.">Si la réponse honnête pendant l'audit est que quelques correctifs ciblés suffiraient, nous vous le dirons plutôt que de vendre une refonte complète.</p>
+  </div>
+</section>
+
+<!-- ════ SELECTED WORK ════ -->
+<section class="svc-section" id="realisations">
+  <div class="container">
+    <div class="section-label section-label--center reveal" style="justify-content:center;">
+      <span class="section-label-dot"></span>
+      <span data-en="Selected redesigns" data-fr="Refontes sélectionnées" data-ar="أعمال مختارة">Refontes sélectionnées</span>
+    </div>
+    <h2 class="svc-band-title reveal"
+      data-en="Sites we have <em>rebuilt</em>"
+      data-fr="Des sites que nous avons <em>refaits</em>"
+      data-ar="مواقع قمنا <em>بإعادة بنائها</em>">Des sites que nous avons <em>refaits</em></h2>
+    <p class="svc-band-sub reveal"
+      data-en="Three redesigns for existing businesses — not new sites built from scratch, but old ones rebuilt to actually convert."
+      data-fr="Trois refontes pour des entreprises déjà en activité — pas des sites créés de zéro, mais d'anciens sites reconstruits pour vraiment convertir."
+      data-ar="ثلاث عمليات إعادة تصميم لشركات قائمة بالفعل — ليست مواقع أُنشئت من الصفر، بل مواقع قديمة أُعيد بناؤها لتحوّل فعلاً.">Trois refontes pour des entreprises déjà en activité — pas des sites créés de zéro, mais d'anciens sites reconstruits pour vraiment convertir.</p>
+
+    <div class="cs-proj-grid">
+      <a href="/adventure-keys" class="cs-proj-card reveal">
+        <div class="cs-proj-card-img">
+          <img src="./assets/images/projects/adventue-keys/1.webp" width="932" height="640" alt="Adventure Keys" loading="lazy">
+          <img class="cs-proj-hover-img" src="./assets/images/projects/adventue-keys/2.webp" width="932" height="640" alt="Aperçu de la refonte Adventure Keys" loading="lazy">
+        </div>
+        <div class="cs-proj-card-info">
+          <div>
+            <div class="cs-proj-card-cat" data-en="Redesign · Tourism" data-fr="Refonte · Tourisme" data-ar="إعادة تصميم · سياحة">Refonte · Tourisme</div>
+            <div class="cs-proj-card-name">Adventure Keys</div>
+            <div class="cs-proj-card-sub" data-en="Old showcase site rebuilt with a full booking system" data-fr="Ancien site vitrine reconstruit avec un système de réservation complet" data-ar="موقع قديم أُعيد بناؤه بنظام حجز كامل">Ancien site vitrine reconstruit avec un système de réservation complet</div>
+          </div>
+          <div class="cs-proj-card-btn">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="See the case study" data-fr="Voir l'étude de cas" data-ar="شاهد دراسة الحالة">Voir l'étude de cas</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/digiseo" class="cs-proj-card reveal" style="transition-delay:.08s">
+        <div class="cs-proj-card-img">
+          <img src="./assets/images/figma-digiseo.webp" width="720" height="1100" alt="Digiseo" loading="lazy">
+          <img class="cs-proj-hover-img" src="./assets/images/hover digiseo.webp" width="500" height="548" alt="Aperçu de la refonte Digiseo" loading="lazy">
+        </div>
+        <div class="cs-proj-card-info">
+          <div>
+            <div class="cs-proj-card-cat" data-en="Redesign · SEO agency" data-fr="Refonte · Agence SEO" data-ar="إعادة تصميم · وكالة SEO">Refonte · Agence SEO</div>
+            <div class="cs-proj-card-name">Digiseo</div>
+            <div class="cs-proj-card-sub" data-en="Dated site rebuilt to match the agency's own positioning" data-fr="Site daté reconstruit pour refléter le positionnement de l'agence" data-ar="موقع قديم أُعيد بناؤه ليعكس مكانة الوكالة">Site daté reconstruit pour refléter le positionnement de l'agence</div>
+          </div>
+          <div class="cs-proj-card-btn">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="See the case study" data-fr="Voir l'étude de cas" data-ar="شاهد دراسة الحالة">Voir l'étude de cas</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/supreme-toiture" class="cs-proj-card reveal" style="transition-delay:.16s">
+        <div class="cs-proj-card-img">
+          <img src="./assets/images/figma-roofing.webp" width="720" height="1100" alt="Supreme Toiture" loading="lazy">
+          <img class="cs-proj-hover-img" src="./assets/images/hover sup toiture.webp" width="500" height="548" alt="Aperçu de la refonte Supreme Toiture" loading="lazy">
+        </div>
+        <div class="cs-proj-card-info">
+          <div>
+            <div class="cs-proj-card-cat" data-en="Redesign · Roofing" data-fr="Refonte · Toiture" data-ar="إعادة تصميم · تسقيف">Refonte · Toiture</div>
+            <div class="cs-proj-card-name">Supreme Toiture</div>
+            <div class="cs-proj-card-sub" data-en="Structure rebuilt around generating requests" data-fr="Structure repensée pour générer des demandes" data-ar="بنية أُعيد تصميمها لتوليد الطلبات">Structure repensée pour générer des demandes</div>
+          </div>
+          <div class="cs-proj-card-btn">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="See the case study" data-fr="Voir l'étude de cas" data-ar="شاهد دراسة الحالة">Voir l'étude de cas</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-cta-bar reveal">
+      <a href="/projects" class="btn-primary" data-en="View all projects" data-fr="Voir tous les projets" data-ar="عرض كل المشاريع">Voir tous les projets</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FAQ ════ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+  <div class="faq-inner">
+
+    <div class="faq-left reveal">
+      <div class="faq-label"><span class="faq-label-dot"></span> <span data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</span></div>
+      <h2 class="faq-title"
+        data-en="Before you <em>redesign</em>"
+        data-fr="Avant de <em>refaire</em>"
+        data-ar="قبل أن <em>تعيد التصميم</em>">Avant de <em>refaire</em></h2>
+      <p class="faq-subtitle"
+        data-en="The questions we are asked most often about website redesigns in Morocco."
+        data-fr="Les questions qu'on nous pose le plus souvent sur les refontes de site web au Maroc."
+        data-ar="الأسئلة الأكثر تكراراً حول إعادة تصميم المواقع في المغرب.">Les questions qu'on nous pose le plus souvent sur les refontes de site web au Maroc.</p>
+    </div>
+
+    <div class="faq-list reveal" id="faqList">
+      <div class="faq-item open">
+        <div class="faq-question">
+          <span class="faq-q-text"
+            data-en="Will a redesign hurt my Google rankings?"
+            data-fr="Une refonte va-t-elle faire baisser mon classement Google ?"
+            data-ar="هل ستؤثر إعادة التصميم سلباً على ترتيبي في جوجل؟">Une refonte va-t-elle faire baisser mon classement Google ?</span>
+          <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="faq-answer">
+          <p class="faq-answer-inner"
+            data-en="No, if it is done properly. Every existing URL is mapped before the switch and redirected in 301 to its equivalent on the new site, content that already works is reused rather than rewritten at random, and the SEO structure (tags, structured data, sitemap) is rebuilt to current standards. Ranking loss almost always comes from sloppy or missing redirects — exactly what the migration plan prevents."
+            data-fr="Non, si elle est faite correctement. Chaque URL existante est cartographiée avant la bascule et redirigée en 301 vers son équivalent sur le nouveau site, le contenu qui fonctionne déjà est repris plutôt que réécrit au hasard, et la structure SEO (balises, données structurées, sitemap) est reconstruite selon les standards actuels. La perte de classement vient presque toujours de redirections bâclées ou absentes — c'est précisément ce que le plan de migration évite."
+            data-ar="لا، إن تمت بشكل صحيح. يُرصد كل رابط قائم قبل التحويل ويُعاد توجيهه 301 إلى مكافئه في الموقع الجديد، ويُعاد استخدام المحتوى الذي يعمل بالفعل بدل إعادة كتابته عشوائياً، وتُعاد بنية تحسين محركات البحث (الوسوم، البيانات المهيكلة، خريطة الموقع) وفق المعايير الحالية. فقدان الترتيب يأتي دائماً تقريباً من إعادة توجيه ناقصة أو غائبة — وهذا بالضبط ما تتجنبه خطة الترحيل.">Non, si elle est faite correctement. Chaque URL existante est cartographiée avant la bascule et redirigée en 301 vers son équivalent sur le nouveau site, le contenu qui fonctionne déjà est repris plutôt que réécrit au hasard, et la structure SEO (balises, données structurées, sitemap) est reconstruite selon les standards actuels. La perte de classement vient presque toujours de redirections bâclées ou absentes — c'est précisément ce que le plan de migration évite.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-q-text"
+            data-en="How long does a website redesign take?"
+            data-fr="Combien de temps prend une refonte de site web ?"
+            data-ar="كم يستغرق إعادة تصميم موقع؟">Combien de temps prend une refonte de site web ?</span>
+          <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="faq-answer">
+          <p class="faq-answer-inner"
+            data-en="It depends on the size of the current site and what has to be reused or rebuilt. A showcase site is usually redone in a few weeks; a platform with booking or a back office takes longer. The initial audit gives you a precise timeline before anything starts."
+            data-fr="Cela dépend de la taille du site actuel et de ce qui doit être repris ou reconstruit. Un site vitrine se refait généralement en quelques semaines, une plateforme avec réservation ou back-office demande davantage. L'audit initial permet de donner un délai précis avant de démarrer."
+            data-ar="يعتمد ذلك على حجم الموقع الحالي وما يجب إعادة استخدامه أو بناؤه. عادة ما يُعاد بناء الموقع التعريفي في أسابيع قليلة، بينما تتطلب منصة الحجز أو لوحة الإدارة وقتاً أطول. يتيح التدقيق الأولي تحديد مدة دقيقة قبل البدء.">Cela dépend de la taille du site actuel et de ce qui doit être repris ou reconstruit. Un site vitrine se refait généralement en quelques semaines, une plateforme avec réservation ou back-office demande davantage. L'audit initial permet de donner un délai précis avant de démarrer.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-q-text"
+            data-en="Do I need to give you access to my current site?"
+            data-fr="Dois-je vous donner accès à mon site actuel ?"
+            data-ar="هل يجب أن أمنحكم صلاحية الوصول إلى موقعي الحالي؟">Dois-je vous donner accès à mon site actuel ?</span>
+          <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="faq-answer">
+          <p class="faq-answer-inner"
+            data-en="For the free audit, your site's URL is enough. If you decide to move forward with the project, we will need access to the hosting or domain at the moment of the switch, to set up the redirects and point the domain to the new site."
+            data-fr="Pour l'audit gratuit, l'URL de votre site suffit. Si vous décidez de lancer le projet, nous aurons besoin d'un accès à l'hébergement ou au nom de domaine au moment de la bascule, pour mettre en place les redirections et pointer le domaine vers le nouveau site."
+            data-ar="بالنسبة للتدقيق المجاني، يكفي رابط موقعك. إن قررت المضي في المشروع، سنحتاج للوصول إلى الاستضافة أو النطاق عند التحويل، لإعداد إعادة التوجيه وربط النطاق بالموقع الجديد.">Pour l'audit gratuit, l'URL de votre site suffit. Si vous décidez de lancer le projet, nous aurons besoin d'un accès à l'hébergement ou au nom de domaine au moment de la bascule, pour mettre en place les redirections et pointer le domaine vers le nouveau site.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-q-text"
+            data-en="Do I keep my domain name and emails?"
+            data-fr="Est-ce que je garde mon nom de domaine et mes emails ?"
+            data-ar="هل أحتفظ باسم نطاقي وبريدي الإلكتروني؟">Est-ce que je garde mon nom de domaine et mes emails ?</span>
+          <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="faq-answer">
+          <p class="faq-answer-inner"
+            data-en="Yes. Your domain name, professional email addresses and Google Business Profile stay yours and do not change. Only the design, code and structure of the site are rebuilt."
+            data-fr="Oui. Le nom de domaine, les adresses e-mail professionnelles et votre fiche Google Business restent liés à vous et ne changent pas. Seuls le design, le code et la structure du site sont reconstruits."
+            data-ar="نعم. يبقى اسم النطاق وعناوين البريد الإلكتروني المهنية وملف Google Business خاصة بك ولا تتغير. فقط التصميم والشيفرة وبنية الموقع تُعاد بناؤها.">Oui. Le nom de domaine, les adresses e-mail professionnelles et votre fiche Google Business restent liés à vous et ne changent pas. Seuls le design, le code et la structure du site sont reconstruits.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span class="faq-q-text"
+            data-en="How much does a website redesign cost?"
+            data-fr="Combien coûte une refonte de site web ?"
+            data-ar="كم تكلفة إعادة تصميم موقع؟">Combien coûte une refonte de site web ?</span>
+          <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="faq-answer">
+          <p class="faq-answer-inner"
+            data-en="It depends on the size of the current site and what needs to be reused versus rebuilt entirely. Every redesign is quoted after the free audit, rather than against a generic price that would ignore the real size of the project."
+            data-fr="Cela dépend de l'ampleur du site actuel, de ce qui doit être repris et de ce qui doit être reconstruit entièrement. Chaque refonte est chiffrée sur devis après l'audit gratuit, plutôt que sur un tarif générique qui ignorerait la taille réelle du projet."
+            data-ar="يعتمد ذلك على حجم الموقع الحالي وما يجب إعادة استخدامه مقابل ما يُبنى بالكامل من جديد. تُحدَّد تكلفة كل عملية إعادة تصميم بعرض سعر بعد التدقيق المجاني، بدل سعر عام يتجاهل الحجم الحقيقي للمشروع.">Cela dépend de l'ampleur du site actuel, de ce qui doit être repris et de ce qui doit être reconstruit entièrement. Chaque refonte est chiffrée sur devis après l'audit gratuit, plutôt que sur un tarif générique qui ignorerait la taille réelle du projet.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<!-- ════ CLOSING CTA ════ -->
+<section class="city-cta-band">
+  <div class="container">
+    <h2 class="svc-band-title reveal"
+      data-en="Let's see what's holding your site <em>back</em>"
+      data-fr="Voyons ce qui freine votre site <em>actuel</em>"
+      data-ar="لنرَ ما الذي <em>يعيق</em> موقعك">Voyons ce qui freine votre site <em>actuel</em></h2>
+    <p class="svc-band-sub reveal"
+      data-en="A free audit, then a written migration plan and a quote — including a straight answer when a few fixes would do instead of a full redesign."
+      data-fr="Un audit gratuit, puis un plan de migration écrit et un devis — y compris une réponse franche quand quelques correctifs suffiraient plutôt qu'une refonte complète."
+      data-ar="تدقيق مجاني، ثم خطة ترحيل مكتوبة وعرض سعر — بما في ذلك جواب صريح حين تكفي بعض الإصلاحات بدل إعادة تصميم كاملة.">Un audit gratuit, puis un plan de migration écrit et un devis — y compris une réponse franche quand quelques correctifs suffiraient plutôt qu'une refonte complète.</p>
+
+    <div class="city-cta-actions reveal">
+      <a href="https://wa.me/212716490397?text=Bonjour%2C%20j%27aimerais%20un%20audit%20gratuit%20de%20mon%20site%20actuel." data-wa-type="generic" class="btn-primary" target="_blank" rel="noopener"
+        data-en="Request a free audit" data-fr="Demander un audit gratuit" data-ar="اطلب تدقيقاً مجانياً">Demander un audit gratuit</a>
+      <a href="/contact" class="btn-secondary"
+        data-en="Contact us" data-fr="Nous contacter" data-ar="تواصل معنا">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<!-- PARTIAL:footer:START -->
+<footer class="footer-section">
+  <div class="glow-circle glow-c" style="opacity:0.13; width:800px; height:800px; --glow-peak:0.865; --glow-k:2.50;"></div>
+  <div class="container">
+    <div class="footer-top reveal" style="padding-bottom:48px; border-bottom:1px solid rgba(38,38,38,0.6); margin-bottom:48px;">
+      <div class="footer-cta-h" style="font-family:'Satoshi','Inter',sans-serif; font-size:clamp(36px,6.5vw,72px); font-weight:700; letter-spacing:-0.033em; line-height:1.333;" data-en="Let's Start Your Project" data-fr="Prêt à lancer votre projet ?" data-ar="لنبدأ مشروعك">Prêt à lancer votre projet ?</div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a href="/contact#cal-embed" class="btn-primary" data-en="Contact Us" data-fr="Nous Contacter" data-ar="تواصل معنا">Nous Contacter</a>
+      </div>
+    </div>
+
+    <div class="footer-grid reveal">
+
+      <!-- Col 1: brand -->
+      <div class="footer-col">
+        <a href="/" class="logo">
+          <img src="logo.png" width="512" height="94" alt="Louiss Web Studio" style="height:32px;width:auto;display:block;" class="logo-img-dark">
+          <img src="logo-black.png" width="512" height="94" alt="Louiss Web Studio" style="height:32px;width:auto;display:block;" class="logo-img-light">
+        </a>
+        <p class="footer-brand-tagline"
+          data-en="Premium websites that work for you, while you run your business."
+          data-fr="Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise."
+          data-ar="استوديو ويب بطنجة: مواقع عصرية وسريعة مصممة لتحويل الزوار إلى عملاء.">Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise.</p>
+        <p style="font-size:13px; font-weight:600; color:var(--muted); margin:-10px 0 20px;"
+          data-en="50+ projects delivered across Morocco"
+          data-fr="50+ projets livrés à travers le Maroc"
+          data-ar="أكثر من 50 مشروعًا تم إنجازه في جميع أنحاء المغرب">50+ projets livrés à travers le Maroc</p>
+        <div class="footer-socials" style="display:flex; gap:10px; margin-bottom:20px;">
+          <a href="https://dribbble.com/kuro3245" class="footer-social-btn" aria-label="Dribbble" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.605 4.61a8.502 8.502 0 011.93 5.314c-.281-.054-3.101-.629-5.943-.271-.065-.141-.12-.293-.184-.445a25.416 25.416 0 00-.564-1.236c3.145-1.28 4.577-3.124 4.761-3.362zM12 3.475c2.17 0 4.154.813 5.662 2.148-.152.216-1.443 1.941-4.48 3.08-1.399-2.57-2.95-4.675-3.189-5A8.687 8.687 0 0112 3.475zm-3.633.803a53.896 53.896 0 013.167 4.935c-3.992 1.063-7.517 1.04-7.896 1.04a8.581 8.581 0 014.729-5.975zM3.453 12.01v-.26c.37.01 4.512.065 8.775-1.215.25.477.477.965.694 1.453-.109.033-.228.065-.336.098-4.404 1.42-6.747 5.303-6.942 5.629a8.522 8.522 0 01-2.19-5.705zM12 20.547a8.482 8.482 0 01-5.239-1.8c.152-.315 1.888-3.656 6.703-5.337.022-.01.033-.01.054-.022a35.318 35.318 0 011.823 6.475 8.4 8.4 0 01-3.341.684zm4.761-1.465c-.086-.52-.542-3.015-1.659-6.084 2.679-.423 5.022.271 5.314.369a8.468 8.468 0 01-3.655 5.715z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/louiss.webstudio/" class="footer-social-btn" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--muted);">
+          <a href="tel:+212716490397" style="color:inherit; text-decoration:none;">+212 7 16 49 03 97</a>
+          <a href="mailto:louiss.webstudio@gmail.com" style="color:inherit; text-decoration:none;">louiss.webstudio@gmail.com</a>
+          <span data-en="Tanger, Morocco" data-fr="Tanger, Maroc" data-ar="طنجة، المغرب">Tanger, Maroc</span>
+        </div>
+      </div>
+
+      <!-- Col 2: services -->
+      <div class="footer-col">
+        <a href="/services" class="footer-col-title" style="display:block; color:inherit; text-decoration:none;" data-en="Services" data-fr="Services" data-ar="خدماتنا">Services</a>
+        <div class="footer-col-links">
+          <a href="/refonte-site-web-maroc" data-en="Website Redesign" data-fr="Refonte de Site Web" data-ar="إعادة تصميم الموقع">Refonte de Site Web</a>
+          <a href="/developpement-web-sur-mesure-maroc" data-en="Custom Web Development" data-fr="Développement Sur-Mesure" data-ar="تطوير حسب الطلب">Développement Sur-Mesure</a>
+          <a href="/creation-site-e-commerce-maroc" data-en="E-commerce website Morocco" data-fr="Création site e-commerce Maroc" data-ar="إنشاء متجر إلكتروني بالمغرب">Création site e-commerce Maroc</a>
+          <a href="/creation-site-vitrine-maroc" data-en="Showcase website Morocco" data-fr="Création site vitrine Maroc" data-ar="إنشاء موقع تعريفي بالمغرب">Création site vitrine Maroc</a>
+          <a href="/real-estate-web-design" data-en="Real Estate" data-fr="Immobilier" data-ar="عقارات">Immobilier</a>
+          <a href="/tourism-web-design" data-en="Tourism" data-fr="Tourisme" data-ar="سياحة">Tourisme</a>
+          <a href="/international-web-design" data-en="International" data-fr="International" data-ar="دولي">International</a>
+          <a href="/tarifs" data-en="Packages" data-fr="Packages" data-ar="الأسعار">Packages</a>
+        </div>
+      </div>
+
+      <!-- Col 3: cities -->
+      <div class="footer-col">
+        <div class="footer-col-title" data-en="Cities" data-fr="Villes" data-ar="المدن">Villes</div>
+        <div class="footer-col-links">
+          <a href="/creation-site-web-maroc" data-en="Website design Morocco" data-fr="Création site web Maroc" data-ar="إنشاء موقع ويب بالمغرب">Création site web Maroc</a>
+          <a href="/creation-site-web-casablanca" data-en="Website design Casablanca" data-fr="Création site web Casablanca" data-ar="تصميم مواقع الويب بالدار البيضاء">Création site web Casablanca</a>
+          <a href="/creation-site-web-rabat" data-en="Website design Rabat" data-fr="Création site web Rabat" data-ar="تصميم مواقع الويب بالرباط">Création site web Rabat</a>
+          <a href="/creation-site-web-marrakech" data-en="Website design Marrakech" data-fr="Création site web Marrakech" data-ar="تصميم مواقع الويب بمراكش">Création site web Marrakech</a>
+          <a href="/creation-site-web-tanger" data-en="Website design Tanger" data-fr="Création site web Tanger" data-ar="تصميم مواقع الويب بطنجة">Création site web Tanger</a>
+          <a href="/locations" data-en="See all cities →" data-fr="Voir toutes les villes →" data-ar="مشاهدة كل المدن ←">Voir toutes les villes →</a>
+        </div>
+      </div>
+
+      <!-- Col 4: studio -->
+      <div class="footer-col">
+        <div class="footer-col-title" data-en="Studio" data-fr="Studio" data-ar="الاستوديو">Studio</div>
+        <div class="footer-col-links">
+          <a href="/projects" data-en="Projects" data-fr="Projets" data-ar="مشاريعنا">Projets</a>
+          <a href="/blog/" data-en="Blog" data-fr="Blog" data-ar="المدونة">Blog</a>
+          <a href="/faq" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
+          <a href="/contact" data-en="Contact" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom reveal" style="display:flex; align-items:center; justify-content:space-between; padding-top:24px; border-top:1px solid rgba(38,38,38,0.4); flex-wrap:wrap; gap:12px;">
+      <p class="footer-copy" data-en="© 2026 Louiss Web Studio. All rights reserved." data-fr="© 2026 Louiss Web Studio. Tous droits réservés." data-ar="© 2026 Louiss Web Studio. جميع الحقوق محفوظة.">© 2026 Louiss Web Studio. Tous droits réservés.</p>
+      <div class="footer-legal" style="display:flex; gap:24px;">
+        <a href="/privacy" data-en="Privacy Policy" data-fr="Politique de Confidentialité" data-ar="سياسة الخصوصية">Politique de Confidentialité</a>
+        <a href="/terms" data-en="Terms of Service" data-fr="Conditions d'Utilisation" data-ar="شروط الخدمة">Conditions d'Utilisation</a>
+        <a href="/sitemap" data-en="Sitemap" data-fr="Sitemap" data-ar="خريطة الموقع">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- PARTIAL:footer:END -->
+
+<!-- ════ WA FLOAT ════ -->
+<a href="https://wa.me/212716490397" data-wa-type="generic" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="wa-float-label" data-en="Free audit" data-fr="Audit Gratuit" data-ar="تدقيق مجاني">Audit Gratuit</span>
+  <div class="wa-float-btn">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg>
+  </div>
+</a>
+
+<script>
+/* ══ FAQ accordion — one open at a time (mirrors index-main.js) ══ */
+document.querySelectorAll('.faq-question').forEach(function (q) {
+  q.addEventListener('click', function () {
+    var item = q.closest('.faq-item');
+    if (!item) return;
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function (el) { el.classList.remove('open'); });
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+
+<script defer src="assets/site-chrome.js"></script>
+<script defer src="assets/starfield.js"></script>
+
+<!-- Theme switch. Deferred: the initial theme is already applied pre-paint
+     by assets/theme-init.js. -->
+<script defer src="assets/theme-toggle.js"></script>
+</body>
+</html>

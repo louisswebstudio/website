@@ -96,6 +96,14 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Niche page under the pillar: website redesigns -->
+  <url>
+    <loc>https://www.louisswebstudio.com/refonte-site-web-maroc</loc>
+    <lastmod>2026-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Hub page listing every city landing page (linked from the footer) -->
   <url>
     <loc>https://www.louisswebstudio.com/locations</loc>
