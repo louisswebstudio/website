@@ -54,49 +54,11 @@
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/section-headings.css">
 <style>
-/* This page reuses the pillar-page shell already carried by
-   creation-site-web-maroc.html and developpement-web-sur-mesure-maroc.html.
-   Same class names, same tokens; only the copy is specific to redesigns. */
-
-/* ─── PAGE HEADER ────────────────────────────────────── */
-.city-hero {
-  padding: 160px 0 120px; position: relative;
-  background-image: radial-gradient(1100px 620px at 50% -10%, rgba(37,99,235,0.16), transparent 70%), linear-gradient(rgba(6,6,7,0.55), rgba(6,6,7,0.85));
-  background-size: cover; background-position: center; background-repeat: no-repeat;
-}
-.city-hero > .container { position: relative; z-index: 1; }
-.city-page-title {
-  font-family: 'Satoshi', 'Inter', sans-serif;
-  font-weight: 600; font-size: 60px;
-  letter-spacing: -1.2px; line-height: 1.1;
-  color: #fff; text-align: center;
-  margin: 0 auto 20px; max-width: 900px; text-wrap: balance;
-}
-.city-page-title .accent {
-  background: linear-gradient(to right, #2563eb, #3b82f6);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.city-hero-lead {
-  font-size: 18px; color: #d4d4d8; line-height: 29.25px;
-  text-align: center; max-width: 680px; margin: 0 auto 16px;
-}
-.city-hero-lead:last-of-type { margin-bottom: 0; }
-.hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
-
-.city-chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 14px 6px 10px; margin: 0 auto 20px;
-  border: 1px solid var(--border); border-radius: 999px;
-  background: rgba(59,130,246,.08);
-  font-size: 12px; font-weight: 600; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--blue);
-}
-.city-chip-wrap { display: flex; justify-content: center; }
-.city-chip-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,.18);
-}
+/* The hero reuses the homepage-style .hero component from assets/site.css
+   (same as creation-site-e-commerce-maroc.html), scrolling mockup strip
+   included. Everything below the hero reuses the pillar-page section shell
+   also carried by developpement-web-sur-mesure-maroc.html — same class
+   names, same tokens; only the copy is specific to redesigns. */
 
 /* ─── SECTION SHELL (mirrors services.html) ─────────── */
 .svc-section { padding: 96px 0; position: relative; }
@@ -280,7 +242,6 @@ html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,
 
 /* ─── RESPONSIVE ────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .city-page-title { font-size: 44px; }
   .svc-band-title { font-size: 38px; }
   .benefit-grid { grid-template-columns: repeat(2, 1fr); }
   .cs-proj-grid { grid-template-columns: repeat(2, 1fr); }
@@ -288,14 +249,9 @@ html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,
 @media (max-width: 900px) {
   .svc-section { padding: 72px 0; }
   .svc-band-title { font-size: 34px; }
-  .city-page-title { font-size: 38px; }
-  .city-hero { padding: 120px 0 90px; }
 }
 @media (max-width: 700px) {
   .svc-section { padding: 56px 0; }
-  .city-hero { padding: 88px 0 64px; }
-  .city-page-title { font-size: 29px; line-height: 36px; }
-  .city-hero-lead { font-size: 15px; line-height: 26px; }
   .svc-band-title { font-size: 28px; line-height: 34px; }
   html[lang] body .svc-band-title--wide { font-size: 28px; line-height: 34px; }
   .svc-band-sub { font-size: 14.5px; }
@@ -303,7 +259,6 @@ html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,
   .cs-proj-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
   .section-cta-bar { margin-top: 40px; }
   .vs-table { min-width: 560px; }
-  .hero-actions .btn-primary, .hero-actions .btn-secondary,
   .city-cta-actions .btn-primary, .city-cta-actions .btn-secondary { width: 100%; }
 }
 
@@ -503,36 +458,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="city-hero">
-  <div class="glow-circle glow-c" style="opacity:0.13; width:700px; height:700px; --glow-peak:0.817; --glow-k:2.63;"></div>
-  <div class="container">
-    <div class="city-chip-wrap reveal">
-      <span class="city-chip">
-        <span class="city-chip-dot"></span>
-        <span data-en="Website redesign" data-fr="Refonte de site" data-ar="إعادة تصميم الموقع">Refonte de site</span>
-      </span>
+<section class="hero" id="home">
+<div class="hero-glow"></div>
+
+  <div class="container hero-container">
+  <div class="hero-top">
+
+    <div class="hero-title-block">
+      <h1 class="hero-h1">
+        <span class="hero-h1-line1" data-en="We Rebuild Your Site" data-fr="On Refait Votre Site" data-ar="نعيد بناء موقعك">On Refait Votre Site</span><span class="hero-h1-blue" data-en="" data-fr="" data-ar=""></span>
+        <span class="hero-h1-line3" data-en="so It <span class='hero-h1-blue'>Converts</span>" data-fr="pour qu'il <span class='hero-h1-blue'>Convertisse</span>" data-ar="<span class='hero-h1-blue'>ليُحوّل</span> الزوار">pour qu'il <span class="hero-h1-blue">Convertisse</span></span>
+      </h1>
+
+        <p class="hero-desc" data-en="Dated design, slow on mobile, hard to update. We rebuild the site in Next.js, with a migration plan that preserves your search rankings — you talk to the person who designs and codes it." data-fr="Design daté, lent sur mobile, difficile à modifier. On reconstruit le site en Next.js, avec un plan de migration qui préserve votre référencement — vous parlez à la personne qui conçoit et qui code." data-ar="تصميم قديم، بطيء على الجوال، يصعب تعديله. نعيد بناء الموقع بتقنية Next.js، مع خطة ترحيل تحافظ على ترتيبك في البحث — تتحدث إلى من يصمم ويكتب الشيفرة.">Design daté, lent sur mobile, difficile à modifier. On reconstruit le site en Next.js, avec un plan de migration qui préserve votre référencement — vous parlez à la personne qui conçoit et qui code.</p>
+
+        <div class="hero-ctas">
+          <a href="https://wa.me/212716490397?text=Bonjour%2C%20j%27aimerais%20un%20audit%20gratuit%20de%20mon%20site%20actuel." data-wa-type="generic" class="btn-primary" target="_blank" rel="noopener" data-en="Request a free audit" data-fr="Demander un audit gratuit" data-ar="اطلب تدقيقاً مجانياً">Demander un audit gratuit</a>
+          <a href="#realisations" class="btn-secondary" data-en="See our redesigns" data-fr="Voir nos refontes" data-ar="شاهد أعمالنا">Voir nos refontes</a>
+        </div>
     </div>
 
-    <h1 class="city-page-title reveal"
-      data-en="Website redesign in <span class='accent'>Morocco</span>"
-      data-fr="Refonte de site web au <span class='accent'>Maroc</span>"
-      data-ar="إعادة تصميم موقع الويب في <span class='accent'>المغرب</span>">Refonte de site web au <span class="accent">Maroc</span></h1>
-
-    <p class="city-hero-lead reveal"
-      data-en="Your site gets visitors but does not convert them. Dated design, slow on mobile, hard to update. We rebuild the site — without starting your search rankings back at zero."
-      data-fr="Votre site a des visiteurs mais ne les transforme pas en clients. Design daté, lent sur mobile, impossible à modifier vous-même. On refait le site — sans repartir de zéro sur votre référencement."
-      data-ar="موقعك يستقبل زواراً لكنه لا يحوّلهم إلى عملاء. تصميم قديم، بطيء على الجوال، يصعب تعديله بنفسك. نعيد بناء الموقع — دون العودة إلى الصفر في ترتيبك على جوجل.">Votre site a des visiteurs mais ne les transforme pas en clients. Design daté, lent sur mobile, impossible à modifier vous-même. On refait le site — sans repartir de zéro sur votre référencement.</p>
-
-    <p class="city-hero-lead reveal"
-      data-en="Rebuilt in Next.js, with a migration plan that redirects every existing URL. You talk to the person who designs and codes it."
-      data-fr="Reconstruit en Next.js, avec un plan de migration qui redirige chaque URL existante. Vous parlez à la personne qui conçoit et qui code."
-      data-ar="يُعاد بناؤه بتقنية Next.js، مع خطة ترحيل تعيد توجيه كل رابط قائم. أنت تتحدث إلى من يصمم ويكتب الشيفرة.">Reconstruit en Next.js, avec un plan de migration qui redirige chaque URL existante. Vous parlez à la personne qui conçoit et qui code.</p>
-
-    <div class="hero-actions reveal">
-      <a href="https://wa.me/212716490397?text=Bonjour%2C%20j%27aimerais%20un%20audit%20gratuit%20de%20mon%20site%20actuel." data-wa-type="generic" class="btn-primary" target="_blank" rel="noopener" data-en="Request a free audit" data-fr="Demander un audit gratuit" data-ar="اطلب تدقيقاً مجانياً">Demander un audit gratuit</a>
-      <a href="#realisations" class="btn-secondary" data-en="See our redesigns" data-fr="Voir nos refontes" data-ar="شاهد أعمالنا">Voir nos refontes</a>
+    <!-- RIGHT: website mockups -->
+    <div class="hero-right">
     </div>
   </div>
+
+  </div><!-- /container -->
+
+  <!-- Hero image strip: outside container, full viewport width -->
+  <div class="hero-bottom-mockups">
+    <div class="hero-bmock-track">
+      <div class="hero-bmock-item"><img src="./assets/images/card-1.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 1" width="650" height="368" fetchpriority="high"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-2.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 2" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-3.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 3" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-4.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 4" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-5.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 5" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card 6.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 6" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card 8.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 8" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-7.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 7" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-1.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 1" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-2.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 2" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-3.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 3" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-4.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 4" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-5.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 5" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card 6.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 6" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card 8.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 8" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-7.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 7" width="650" height="368" loading="lazy"></div>
+    </div>
+  </div>
+
 </section>
 
 <!-- ════ SIGNALS ════ -->
