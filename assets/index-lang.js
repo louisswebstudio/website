@@ -24,8 +24,8 @@ document.addEventListener('click', function(e) {
 var waMessages = {
   generic:  { en: 'Hi, I want to start a project.', fr: 'Bonjour, je souhaite démarrer un projet.', ar: 'مرحباً، أريد البدء في مشروع.' },
   hero:     { en: 'Hi, I want a website that can bring me clients.', fr: "Bonjour, je veux un site web qui m'apporte des clients.", ar: 'مرحباً، أريد موقع ويب يجلب لي عملاء.' },
-  starter:  { en: "Hi, I'm interested in the Starter Website package (1400 DH).", fr: 'Bonjour, je suis intéressé par le pack Site Vitrine à 1400 DH.', ar: 'مرحباً، أنا مهتم بباقة الموقع المبتدئ بسعر 1400 درهم.' },
-  business: { en: "Hi, I'm interested in the Business Website package (2500 DH).", fr: 'Bonjour, je suis intéressé par le pack Site Business à 2500 DH.', ar: 'مرحباً، أنا مهتم بباقة موقع الأعمال بسعر 2500 درهم.' },
+  starter:  { en: "Hi, I'm interested in the Starter Website package.", fr: 'Bonjour, je suis intéressé par le pack Site Vitrine.', ar: 'مرحباً، أنا مهتم بباقة الموقع المبتدئ.' },
+  business: { en: "Hi, I'm interested in the Business Website package.", fr: 'Bonjour, je suis intéressé par le pack Site Business.', ar: 'مرحباً، أنا مهتم بباقة موقع الأعمال.' },
   premium:  { en: "Hi, I'd like to discuss a premium website project.", fr: "Bonjour, je souhaite discuter d'un projet de site web premium.", ar: 'مرحباً، أريد مناقشة مشروع موقع ويب مميز.' }
 };
 
