@@ -157,14 +157,18 @@ html[data-theme="light"] .svc-band-note a { color: #111827; }
 .step-t { display: block; font-size: 16px; font-weight: 650; margin-bottom: 8px; }
 .step-d { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
 
+/* ── Tech stack section (shared partial: partials/stack-section.html) ── */
+.budget-item-t { display: block; font-size: 15px; font-weight: 650; margin-bottom: 7px; }
+.budget-item-d { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
 html[data-theme="light"] .step-card,
 html[data-theme="light"] .solo-card {
   background: #fff; border-color: rgba(17,24,39,.08);
   box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.05);
 }
 html[data-theme="light"] .step-d,
-html[data-theme="light"] .solo-list li { color: #4b5262; }
-html[data-theme="light"] .city-chip { background: rgba(59,130,246,.09); border-color: rgba(59,130,246,.22); }
+html[data-theme="light"] .solo-list li,
+html[data-theme="light"] .budget-item-d { color: #4b5262; }
 
 /* ─── PROJECT CARDS (same component as the case study pages) ── */
 .section-cta-bar { text-align: center; margin-top: 56px; }
@@ -618,6 +622,203 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- PARTIAL:stack-section:START -->
+<!-- ════ TECH STACK ════ -->
+<section class="svc-section svc-section--tint" id="stack">
+  <div class="container">
+    <div class="section-label section-label--center reveal" style="justify-content:center;">
+      <span class="section-label-dot"></span>
+      <span data-en="Our stack" data-fr="Notre stack" data-ar="أدواتنا">Notre stack</span>
+    </div>
+    <h2 class="svc-band-title reveal"
+      data-en="The tools your new site is <em>built</em> with"
+      data-fr="Les outils avec lesquels votre nouveau site est <em>construit</em>"
+      data-ar="الأدوات التي <em>يُبنى</em> بها موقعك الجديد">Les outils avec lesquels votre nouveau site est <em>construit</em></h2>
+    <p class="svc-band-sub reveal"
+      data-en="Standard, widely used tools rather than exotic ones. Any developer can pick your site up later, which is the point."
+      data-fr="Des outils standards et largement utilisés, pas des technologies exotiques. N'importe quel développeur peut reprendre votre site plus tard, et c'est bien l'objectif."
+      data-ar="أدوات معيارية وواسعة الاستعمال، لا تقنيات غريبة. أي مطوّر يمكنه استلام موقعك لاحقاً، وهذا هو المقصود.">Des outils standards et largement utilisés, pas des technologies exotiques. N'importe quel développeur peut reprendre votre site plus tard, et c'est bien l'objectif.</p>
+
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:start;text-align:left;">
+      <div>
+        <span class="solo-card-h" style="padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border);" data-en="Frontend" data-fr="Frontend" data-ar="الواجهة الأمامية">Frontend</span>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img class="stack-logo--invert" src="./assets/images/stack/nextjs.svg" alt="Next.js Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Next.js</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="React framework" data-fr="Framework React" data-ar="إطار عمل React">Framework React</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/react.svg" alt="React Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">React</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="UI library" data-fr="Bibliothèque d'interface" data-ar="مكتبة الواجهات">Bibliothèque d'interface</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/typescript.svg" alt="TypeScript Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">TypeScript</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Type safety" data-fr="Typage statique" data-ar="أمان الأنواع">Typage statique</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/tailwind.svg" alt="Tailwind CSS Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Tailwind CSS</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Styling" data-fr="Styles" data-ar="الأنماط">Styles</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img class="stack-logo--invert" src="./assets/images/stack/framer.svg" alt="Framer Motion Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Framer Motion</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Animations" data-fr="Animations" data-ar="الحركات">Animations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="solo-card-h" style="padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border);" data-en="Backend and CMS" data-fr="Backend et CMS" data-ar="الخلفية ونظام المحتوى">Backend et CMS</span>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/strapi.svg" alt="Strapi Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Strapi</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Headless CMS" data-fr="CMS headless" data-ar="نظام محتوى بلا واجهة">CMS headless</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img class="stack-logo--invert" src="./assets/images/stack/wordpress.svg" alt="WordPress Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">WordPress</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Takeovers and migrations" data-fr="Reprises et migrations" data-ar="الاستلام والترحيل">Reprises et migrations</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/postgresql.svg" alt="PostgreSQL Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">PostgreSQL</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Database" data-fr="Base de données" data-ar="قاعدة البيانات">Base de données</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/nodejs.svg" alt="Node.js Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Node.js</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Blog generation" data-fr="Génération du blog" data-ar="توليد المدونة">Génération du blog</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img class="stack-logo--invert" src="./assets/images/stack/prisma.svg" alt="Prisma Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Prisma</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="ORM" data-fr="ORM" data-ar="ORM">ORM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="solo-card-h" style="padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border);" data-en="Tools and analytics" data-fr="Outils et analytics" data-ar="الأدوات والتحليلات">Outils et analytics</span>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/figma.png" alt="Figma Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Figma</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Mockups and design system" data-fr="Maquettes et design system" data-ar="النماذج ونظام التصميم">Maquettes et design system</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/google-analytics.svg" alt="Google Analytics Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Google Analytics 4</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Analytics" data-fr="Analytics" data-ar="التحليلات">Analytics</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/google-tag-manager.svg" alt="Google Tag Manager Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Google Tag Manager</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Tracking" data-fr="Tracking" data-ar="التتبع">Tracking</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/search-console.svg" alt="Google Search Console Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Search Console</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="SEO monitoring" data-fr="Suivi SEO" data-ar="متابعة تحسين البحث">Suivi SEO</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/semrush.svg" alt="Semrush Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Semrush</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="SEO tools" data-fr="Outils SEO" data-ar="أدوات SEO">Outils SEO</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="solo-card-h" style="padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border);" data-en="Infrastructure" data-fr="Infrastructure" data-ar="البنية التحتية">Infrastructure</span>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><svg width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 0l12 20.785H0L12 0z"/></svg></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Vercel</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Hosting and deployment" data-fr="Hébergement et déploiement" data-ar="الاستضافة والنشر">Hébergement et déploiement</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img class="stack-logo--invert" src="./assets/images/stack/github.svg" alt="GitHub Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">GitHub</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Version control and CI" data-fr="Versioning et déploiement continu" data-ar="إدارة الإصدارات والنشر المستمر">Versioning et déploiement continu</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/cloudflare.svg" alt="Cloudflare Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Cloudflare</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="CDN and security" data-fr="CDN et sécurité" data-ar="شبكة توصيل وأمان">CDN et sécurité</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/aws.svg" alt="AWS Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">AWS</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Cloud services" data-fr="Services cloud" data-ar="خدمات سحابية">Services cloud</p>
+            </div>
+          </div>
+          <div class="benefit-item" style="padding:14px 16px;gap:12px;">
+            <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;background:var(--card);border:1px solid var(--border);"><img src="./assets/images/stack/docker.svg" alt="Docker Logo" width="20" height="20" loading="lazy" style="display:block;width:20px;height:20px;object-fit:contain;"></span>
+            <div style="flex:1;min-width:0;">
+              <span class="budget-item-t" style="font-size:14.5px;margin-bottom:2px;">Docker</span>
+              <p class="budget-item-d" style="font-size:12.5px;" data-en="Containers" data-fr="Conteneurs" data-ar="الحاويات">Conteneurs</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-card reveal" style="margin-top:34px;padding:24px;">
+      <div style="display:flex;align-items:flex-start;gap:16px;">
+        <span class="svc-feature-icon" style="width:44px;height:44px;border-radius:12px;margin-top:0;background:var(--blue);"><svg style="color:#fff" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+        <div style="flex:1;min-width:0;">
+          <span class="budget-item-t" style="font-size:17px;margin-bottom:6px;"
+            data-en="Why this matters to you" data-fr="Pourquoi cela vous concerne" data-ar="لماذا يهمك هذا">Pourquoi cela vous concerne</span>
+          <p class="budget-item-d" style="font-size:14px;"
+            data-en="We pick the foundation that suits the project, then configure it ourselves rather than filling in a theme as it comes. That is what keeps the new site light, keeps the SEO structure under our control, and spares you the same problems that made you consider a redesign in the first place."
+            data-fr="Nous choisissons la fondation qui convient au projet, puis nous la configurons nous-mêmes plutôt que de remplir un thème tel quel. C'est ce qui garde le nouveau site léger, la structure SEO sous notre contrôle, et vous évite de retomber dans les problèmes qui vous ont fait envisager une refonte."
+            data-ar="نختار الأساس المناسب للمشروع ثم نضبطه بأنفسنا بدل ملء قالب كما هو. هذا ما يبقي الموقع الجديد خفيفاً وبنية SEO تحت سيطرتنا، ويجنّبك الوقوع في المشاكل نفسها التي دفعتك للتفكير في إعادة التصميم.">Nous choisissons la fondation qui convient au projet, puis nous la configurons nous-mêmes plutôt que de remplir un thème tel quel. C'est ce qui garde le nouveau site léger, la structure SEO sous notre contrôle, et vous évite de retomber dans les problèmes qui vous ont fait envisager une refonte.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- PARTIAL:stack-section:END -->
+
 <!-- ════ PROCESS ════ -->
 <section class="svc-section" id="process">
   <div class="container">
@@ -733,6 +934,175 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-fr="Si la réponse honnête pendant l'audit est que quelques correctifs ciblés suffiraient, nous vous le dirons plutôt que de vendre une refonte complète."
       data-ar="إن كان الجواب الصادق أثناء التدقيق هو أن بعض الإصلاحات المستهدفة تكفي، سنقول لك ذلك بدل بيع إعادة تصميم كاملة.">Si la réponse honnête pendant l'audit est que quelques correctifs ciblés suffiraient, nous vous le dirons plutôt que de vendre une refonte complète.</p>
   </div>
+</section>
+
+<!-- ════ BEFORE / AFTER TRANSFORMATION ════ -->
+<section class="transformation-section" id="transformation">
+  <div class="glow-circle glow-tl glow-tl-soft"></div>
+  <div class="container">
+
+    <div class="transformation-header reveal">
+      <div class="section-label section-label--center">
+        <span class="section-label-dot"></span>
+        <span data-en="Results" data-fr="Résultats" data-ar="النتائج">Résultats</span>
+      </div>
+      <h2 class="transformation-h" data-en="See the <em>transformation</em>" data-fr="Voyez la <em>transformation</em>" data-ar="شاهد <em>التحول</em>">Voyez la <em>transformation</em></h2>
+      <p class="transformation-sub" data-en="From a confusing website to a clear booking experience" data-fr="D'un site confus à une expérience de réservation claire" data-ar="من موقع مربك إلى تجربة حجز واضحة">D'un site confus à une expérience de réservation claire</p>
+    </div>
+
+    <!-- Before/After swipe comparison — mobile only -->
+    <div class="ba-slider-wrap" id="baSlider">
+      <div class="ba-before">
+        <img src="./assets/images/new.webp" alt="Après" width="494" height="278" loading="lazy">
+      </div>
+      <div class="ba-after" id="baAfter">
+        <img src="./assets/images/old.webp" alt="Avant" width="494" height="278" loading="lazy">
+      </div>
+      <div class="ba-handle" id="baHandle">
+        <div class="ba-handle-line"></div>
+        <div class="ba-handle-icon">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M7 4l-4 6 4 6M13 4l4 6-4 6" stroke="#374151" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="ba-handle-line"></div>
+      </div>
+      <div class="ba-labels">
+        <span class="ba-label ba-label-before" data-en="Before ❌" data-fr="Avant ❌" data-ar="قبل ❌">Avant ❌</span>
+        <span class="ba-label ba-label-after" data-en="After ✅" data-fr="Après ✅" data-ar="بعد ✅">Après ✅</span>
+      </div>
+    </div>
+
+    <!-- Mobile-only before/after text block (hidden on desktop via CSS) -->
+    <div class="transformation-mobile-text">
+      <!-- Before -->
+      <div class="tmt-block tmt-before">
+        <div class="tmt-block-header">
+          <div class="tmt-badge tmt-badge-before">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="tmt-block-title" data-en="Before" data-fr="Avant" data-ar="قبل">Avant</span>
+        </div>
+        <ul class="tmt-list">
+          <li class="tmt-item">
+            <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <span data-en="No clear path to booking" data-fr="Pas de chemin clair vers la réservation" data-ar="لا مسار واضح للحجز">Pas de chemin clair vers la réservation</span>
+          </li>
+          <li class="tmt-item">
+            <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <span data-en="Weak or hidden call-to-action" data-fr="Appel à l'action faible ou caché" data-ar="دعوة للعمل ضعيفة أو مخفية">Appel à l'action faible ou caché</span>
+          </li>
+          <li class="tmt-item">
+            <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <span data-en="Visitors leave without taking action" data-fr="Les visiteurs partent sans agir" data-ar="الزوار يغادرون دون اتخاذ أي إجراء">Les visiteurs partent sans agir</span>
+          </li>
+        </ul>
+      </div>
+      <!-- After -->
+      <div class="tmt-block tmt-after">
+        <div class="tmt-block-header">
+          <div class="tmt-badge tmt-badge-after">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="tmt-block-title" data-en="After" data-fr="Après" data-ar="بعد">Après</span>
+        </div>
+        <ul class="tmt-list">
+          <li class="tmt-item">
+            <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span data-en="Clear sections that guide action" data-fr="Des sections claires qui guident vers l'action" data-ar="أقسام واضحة توجه الزائر">Des sections claires qui guident vers l'action</span>
+          </li>
+          <li class="tmt-item">
+            <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span data-en="Strong call-to-action on every scroll" data-fr="Appel à l'action fort à chaque défilement" data-ar="دعوة قوية للعمل في كل تمرير">Appel à l'action fort à chaque défilement</span>
+          </li>
+          <li class="tmt-item">
+            <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span data-en="Built to generate WhatsApp inquiries" data-fr="Conçu pour générer des demandes WhatsApp" data-ar="مصمم لتوليد استفسارات WhatsApp">Conçu pour générer des demandes WhatsApp</span>
+          </li>
+        </ul>
+      </div>
+    </div><!-- /transformation-mobile-text -->
+
+    <div class="transformation-grid reveal">
+
+      <!-- LEFT: Before -->
+      <div class="t-card before glow-card">
+        <span class="edge-light" aria-hidden="true"></span>
+        <div class="t-card-header">
+          <div class="t-card-badge">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="#f87171" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="t-card-title" data-en="From no clients" data-fr="Avant : peu ou pas de demandes" data-ar="من غياب العملاء">Avant : peu ou pas de demandes</div>
+          </div>
+        </div>
+        <p class="t-card-desc" data-en="A website that doesn't properly guide visitors to book or take action" data-fr="Un site qui présente mal l'offre et ne pousse pas le visiteur à passer à l'action." data-ar="موقع لا يوجه الزوار بشكل صحيح نحو الحجز أو اتخاذ إجراء">Un site qui présente mal l'offre et ne pousse pas le visiteur à passer à l'action.</p>
+        <!-- Website screenshots — before (desaturated) -->
+        <div class="t-card-visual">
+          <div class="t-mock-frame old">
+            <span class="t-mock-label label-before" data-en="Before" data-fr="Avant" data-ar="قبل">Avant</span>
+            <img src="./assets/images/old.webp" width="494" height="278" loading="lazy" class="compare-img" alt="Site de location à Agadir, design précédent" data-en="Agadir property rental website, earlier design" data-fr="Site de location à Agadir, design précédent" data-ar="موقع كراء العقارات بأكادير، التصميم السابق">
+          </div>
+        </div>
+        <div class="t-list">
+          <div class="t-list-item">
+            <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <span data-en="No clear path to booking" data-fr="Pas de chemin clair vers la réservation" data-ar="لا مسار واضح للحجز">Pas de chemin clair vers la réservation</span>
+          </div>
+          <div class="t-list-item">
+            <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <span data-en="Weak or hidden call-to-action" data-fr="Appel à l'action faible ou caché" data-ar="دعوة للعمل ضعيفة أو مخفية">Appel à l'action faible ou caché</span>
+          </div>
+          <div class="t-list-item">
+            <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <span data-en="Visitors leave without taking action" data-fr="Les visiteurs partent sans agir" data-ar="الزوار يغادرون دون اتخاذ أي إجراء">Les visiteurs partent sans agir</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="transformation-arrow">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M8 20h24M22 12l8 8-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- RIGHT: After -->
+      <div class="t-card after glow-card">
+        <span class="edge-light" aria-hidden="true"></span>
+        <div class="t-card-header">
+          <div class="t-card-badge">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="t-card-title" data-en="to consistent inquiries" data-fr="Après : un site pensé pour convertir" data-ar="إلى استفسارات منتظمة">Après : un site pensé pour convertir</div>
+          </div>
+        </div>
+        <p class="t-card-desc" data-en="A modern website designed to guide visitors and increase bookings" data-fr="Un site moderne, structuré pour rassurer, guider et générer plus de demandes." data-ar="موقع حديث مصمم لتوجيه الزوار وزيادة الحجوزات">Un site moderne, structuré pour rassurer, guider et générer plus de demandes.</p>
+        <!-- Website screenshots — after (vibrant) -->
+        <div class="t-card-visual">
+          <div class="t-mock-frame new">
+            <span class="t-mock-label label-after" data-en="After" data-fr="Après" data-ar="بعد">Après</span>
+            <img src="./assets/images/new.webp" width="494" height="278" loading="lazy" class="compare-img" alt="Site de location à Agadir, nouveau design" data-en="Agadir property rental website, redesigned" data-fr="Site de location à Agadir, nouveau design" data-ar="موقع كراء العقارات بأكادير، التصميم الجديد">
+          </div>
+        </div>
+        <div class="t-list">
+          <div class="t-list-item">
+            <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span data-en="Clear sections that guide action" data-fr="Des sections claires qui guident vers l'action" data-ar="أقسام واضحة توجه الزائر">Des sections claires qui guident vers l'action</span>
+          </div>
+          <div class="t-list-item">
+            <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span data-en="Strong call-to-action on every scroll" data-fr="Appel à l'action fort à chaque défilement" data-ar="دعوة قوية للعمل في كل تمرير">Appel à l'action fort à chaque défilement</span>
+          </div>
+          <div class="t-list-item">
+            <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span data-en="Built to generate WhatsApp inquiries" data-fr="Conçu pour générer des demandes WhatsApp" data-ar="مصمم لتوليد استفسارات WhatsApp">Conçu pour générer des demandes WhatsApp</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /transformation-grid -->
+
+  </div><!-- /container -->
 </section>
 
 <!-- ════ SELECTED WORK ════ -->
@@ -1052,6 +1422,44 @@ document.querySelectorAll('.faq-question').forEach(function (q) {
     if (!wasOpen) item.classList.add('open');
   });
 });
+
+/* ══ Before/After swipe slider (mobile only — mirrors assets/index-lang.js) ══ */
+(function initBaSlider() {
+  var slider = document.getElementById('baSlider');
+  var after  = document.getElementById('baAfter');
+  var handle = document.getElementById('baHandle');
+  if (!slider || !after || !handle) return;
+
+  var dragging = false;
+
+  function setPosition(clientX) {
+    var rect = slider.getBoundingClientRect();
+    var pct = ((clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(4, Math.min(96, pct));
+    var remaining = 100 - pct;
+    after.style.clipPath = 'inset(0 ' + remaining + '% 0 0)';
+    handle.style.left = pct + '%';
+  }
+
+  slider.addEventListener('mousedown', function (e) {
+    dragging = true;
+    setPosition(e.clientX);
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', function (e) {
+    if (dragging) setPosition(e.clientX);
+  });
+  document.addEventListener('mouseup', function () { dragging = false; });
+
+  slider.addEventListener('touchstart', function (e) {
+    dragging = true;
+    setPosition(e.touches[0].clientX);
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (dragging) setPosition(e.touches[0].clientX);
+  }, { passive: true });
+  document.addEventListener('touchend', function () { dragging = false; });
+})();
 </script>
 
 <script defer src="assets/site-chrome.js"></script>
