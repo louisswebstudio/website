@@ -141,13 +141,13 @@ html[data-theme="light"] .svc-band-note a { color: #111827; }
   margin-bottom: 10px;
 }
 .svc-card-desc { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
-.svc-grid--numbered .svc-card { padding-top: 26px; }
-.svc-num {
-  position: absolute; top: 18px; right: 22px;
-  font-family: 'Satoshi','Inter',sans-serif;
-  font-size: 30px; font-weight: 700; line-height: 1;
-  color: var(--blue); opacity: .16; letter-spacing: -.02em;
+/* Oversized icon: the only visual anchor in the card now that the numbers
+   are gone, so it carries the weight they used to. */
+.svc-feature-icon--lg {
+  width: 64px; height: 64px; border-radius: 18px;
+  margin: 0 0 22px; background: rgba(59,130,246,0.1);
 }
+.svc-feature-icon--lg svg { width: 32px; height: 32px; stroke-width: 1.6; }
 html[data-theme="light"] .svc-card { background: #fff; border-color: rgba(17,24,39,.08); }
 html[data-theme="light"] .svc-card-title { color: #111827; }
 
@@ -321,7 +321,8 @@ html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,
   .svc-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
   .svc-card { padding: 26px 22px; }
   .svc-card-title { font-size: 19px; }
-  .svc-num { font-size: 24px; top: 14px; right: 18px; }
+  .svc-feature-icon--lg { width: 54px; height: 54px; border-radius: 16px; margin-bottom: 18px; }
+  .svc-feature-icon--lg svg { width: 27px; height: 27px; }
   .cs-proj-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
   .section-cta-bar { margin-top: 40px; }
   .vs-table { min-width: 560px; }
@@ -331,7 +332,6 @@ html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,
 /* ─── RTL ───────────────────────────────────────────── */
 html[dir="rtl"] .benefit-item { flex-direction: row-reverse; text-align: right; }
 [dir="rtl"] .svc-card { text-align: right; }
-[dir="rtl"] .svc-num { right: auto; left: 22px; }
 [dir="rtl"] .solo-grid { text-align: right; }
 [dir="rtl"] .solo-card-head { flex-direction: row-reverse; }
 [dir="rtl"] .solo-list li { flex-direction: row-reverse; }
@@ -594,11 +594,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-fr="Aucun de ces signes ne veut dire que votre activité va mal. Ils veulent dire que le site n'a pas suivi son évolution."
       data-ar="لا تعني أي من هذه العلامات أن نشاطك يسير بشكل سيء. بل تعني أن الموقع لم يواكب تطوره.">Aucun de ces signes ne veut dire que votre activité va mal. Ils veulent dire que le site n'a pas suivi son évolution.</p>
 
-    <div class="svc-grid svc-grid--numbered">
+    <div class="svc-grid">
       <div class="svc-card glow-card reveal">
         <span class="edge-light" aria-hidden="true"></span>
-        <span class="svc-num" aria-hidden="true">01</span>
-        <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;margin-bottom:16px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span>
         <h3 class="svc-card-title" data-en="A design that shows its age" data-fr="Un design qui a vieilli" data-ar="تصميم بدت عليه السنوات">Un design qui a vieilli</h3>
         <p class="svc-card-desc"
           data-en="Five years or more without a redesign, and it shows the moment a visitor lands on the homepage. Before they read a word, they have already decided how serious your business looks."
@@ -608,8 +607,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="svc-card glow-card reveal" style="transition-delay:.06s">
         <span class="edge-light" aria-hidden="true"></span>
-        <span class="svc-num" aria-hidden="true">02</span>
-        <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;margin-bottom:16px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg></span>
         <h3 class="svc-card-title" data-en="Desktop first, mobile as an afterthought" data-fr="Pensé desktop, mobile en second" data-ar="الحاسوب أولاً والجوال لاحقاً">Pensé desktop, mobile en second</h3>
         <p class="svc-card-desc"
           data-en="It was laid out on a wide screen and squeezed onto phones afterwards, while most of your visitors arrive on one. Text too small, buttons too close, forms nobody finishes."
@@ -619,8 +617,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="svc-card glow-card reveal" style="transition-delay:.12s">
         <span class="edge-light" aria-hidden="true"></span>
-        <span class="svc-num" aria-hidden="true">03</span>
-        <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;margin-bottom:16px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
         <h3 class="svc-card-title" data-en="Pages that take too long" data-fr="Des pages trop lentes" data-ar="صفحات بطيئة جداً">Des pages trop lentes</h3>
         <p class="svc-card-desc"
           data-en="Visitors leave before the page finishes rendering, and they never appear in your statistics as lost customers : they simply never existed for you."
@@ -630,8 +627,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="svc-card glow-card reveal" style="transition-delay:.18s">
         <span class="edge-light" aria-hidden="true"></span>
-        <span class="svc-num" aria-hidden="true">04</span>
-        <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;margin-bottom:16px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
         <h3 class="svc-card-title" data-en="Locked out of your own site" data-fr="Un site que vous ne pouvez pas modifier" data-ar="موقع لا تستطيع تعديله">Un site que vous ne pouvez pas modifier</h3>
         <p class="svc-card-desc"
           data-en="Every text change, new photo or updated price means finding the developer who built it, so the site slowly drifts out of date because it is not worth the trouble."
@@ -641,8 +637,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="svc-card glow-card reveal" style="transition-delay:.24s">
         <span class="edge-light" aria-hidden="true"></span>
-        <span class="svc-num" aria-hidden="true">05</span>
-        <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;margin-bottom:16px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"/><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h2"/><path d="M14 3h1"/><path d="M3 9v1"/><path d="M21 9v2"/><path d="M3 14v1"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z"/><path d="M5 3a2 2 0 0 0-2 2"/><path d="M19 3a2 2 0 0 1 2 2"/><path d="M5 21a2 2 0 0 1-2-2"/><path d="M9 3h1"/><path d="M9 21h2"/><path d="M14 3h1"/><path d="M3 9v1"/><path d="M21 9v2"/><path d="M3 14v1"/></svg></span>
         <h3 class="svc-card-title" data-en="Nothing tells the visitor what to do" data-fr="Rien n'indique quoi faire ensuite" data-ar="لا شيء يرشد الزائر لما بعد">Rien n'indique quoi faire ensuite</h3>
         <p class="svc-card-desc"
           data-en="No clear call to action, no obvious next step. People read the page, find it interesting, and leave, because nothing ever asked them to call, write or book."
@@ -652,8 +647,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="svc-card glow-card reveal" style="transition-delay:.3s">
         <span class="edge-light" aria-hidden="true"></span>
-        <span class="svc-num" aria-hidden="true">06</span>
-        <span class="svc-feature-icon" style="width:34px;height:34px;border-radius:10px;margin-top:0;margin-bottom:16px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--lg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg></span>
         <h3 class="svc-card-title" data-en="Invisible on Google" data-fr="Invisible sur Google" data-ar="غير مرئي على جوجل">Invisible sur Google</h3>
         <p class="svc-card-desc"
           data-en="You have real content and real expertise, but the site never reaches the first page. Usually it is the technical foundation holding it back, not what you wrote."
