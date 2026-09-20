@@ -383,6 +383,17 @@ nav {
   font-size: 15px; color: var(--muted); line-height: 1.6;
   margin-bottom: 24px;
 }
+.pricing-price {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.pricing-amount {
+  font-family: 'Inter', sans-serif;
+  font-size: 52px; font-weight: 700; color: #fff;
+  letter-spacing: -2px; line-height: 1;
+}
+.pricing-currency { font-size: 18px; color: var(--muted); font-weight: 500; }
+.pricing-from { font-size: 14px; color: var(--muted); font-weight: 400; }
 .pricing-divider {
   height: 1px; background: rgba(255,255,255,0.07);
   margin-bottom: 20px;
@@ -432,13 +443,13 @@ html[lang="fr"] .pricing-h { max-width: 900px; text-wrap: unset; }
 .footer-legal { display: flex; gap: 24px; }
 .footer-legal a { font-size: 16px; color: var(--muted2); text-decoration: none; transition: color .2s; }
 .footer-legal a:hover { color: #fff; }
-/* ── FOOTER: 4-column grid ──
-   Brand / Services / Villes / Studio. Colours and type all
+/* ── FOOTER: 5-column grid ──
+   Brand / Services / Secteurs / Villes / Studio. Colours and type all
    come from the existing tokens — nothing new is introduced here. */
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1.4fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.5fr 1.2fr 1fr;
+  gap: 32px;
   padding: 0 0 48px;
 }
 .footer-brand-tagline {
@@ -511,6 +522,7 @@ html[lang="ar"] .wa-float-label { transform: translateX(-8px); }
   .projects-page-title { font-size: 48px; }
   .pricing-grid { gap: 16px; }
   .pricing-h { font-size: 38px; }
+  .pricing-amount { font-size: 44px; }
 }
 @media (max-width: 900px) {
   .container { padding: 0 28px; }
@@ -529,6 +541,7 @@ html[lang="ar"] .wa-float-label { transform: translateX(-8px); }
   .pricing-section { padding: 64px 0; }
   .pricing-card { padding: 24px 20px; }
   .pricing-grid { gap: 20px; }
+  .pricing-amount { font-size: 40px; }
   .pricing-desc { font-size: 14px; }
   .pricing-features { gap: 10px; margin-bottom: 24px; }
   .btn-primary { font-size: 14px; padding: 12px 20px; }
@@ -582,7 +595,7 @@ html[lang="ar"] .wa-float-label { transform: translateX(-8px); }
   font-family: 'Satoshi', 'Inter', sans-serif;
   font-size: 52px; font-weight: 600; color: #fff;
   letter-spacing: -1.2px; line-height: 1.1;
-  margin-bottom: 20px; max-width: 480px;
+  margin-bottom: 20px; max-width: 1000px;
   margin-left: auto; margin-right: auto;
 }
 .faq-title em {
@@ -1008,12 +1021,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="pricing-grid reveal">
 
-      <!-- Card 1: Starter Website -->
+      <!-- Card 1: Starter -->
       <div class="pricing-card glow-card">
         <span class="edge-light" aria-hidden="true"></span>
         <p class="pricing-tag" data-en="Best for: small businesses starting online" data-fr="Idéal pour : les petites entreprises qui démarrent en ligne" data-ar="الأفضل لـ: الشركات الصغيرة التي تبدأ عبر الإنترنت">Idéal pour : les petites entreprises qui démarrent en ligne</p>
-        <div class="pricing-name" data-en="Starter Website" data-fr="Site Vitrine" data-ar="موقع مبتدئ">Site Vitrine</div>
+        <div class="pricing-name" data-en="Starter" data-fr="Starter" data-ar="باقة البداية">Starter</div>
         <p class="pricing-desc" data-en="A focused, high-converting page designed to start getting leads fast." data-fr="Une page ciblée et hautement convertissante conçue pour commencer à obtenir des prospects rapidement." data-ar="صفحة مركزة وعالية التحويل مصممة للبدء في جلب العملاء بسرعة.">Une page ciblée et hautement convertissante conçue pour commencer à obtenir des prospects rapidement.</p>
+        <div class="pricing-price">
+          <span class="pricing-from" data-en="from" data-fr="à partir de" data-ar="ابتداءً من">à partir de</span>
+          <span class="pricing-amount">1300</span>
+          <span class="pricing-currency" data-en="DH" data-fr="DH" data-ar="درهم">DH</span>
+        </div>
         <div class="pricing-divider"></div>
         <div class="pricing-features-label" data-en="What's included" data-fr="Ce qui est inclus" data-ar="ما يتضمنه">Ce qui est inclus</div>
         <div class="pricing-features">
@@ -1035,23 +1053,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="pricing-feature">
             <div class="pricing-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Hosting included" data-fr="Hébergement inclus" data-ar="الاستضافة مشمولة">Hébergement inclus</span>
-          </div>
-          <div class="pricing-feature">
-            <div class="pricing-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <span data-en="Delivered in 7–10 days" data-fr="Livré en 7–10 jours" data-ar="التسليم في 7-10 أيام">Livré en 7–10 jours</span>
           </div>
         </div>
-        <a href="https://wa.me/212716490397?text=Hi%2C%20I%27m%20interested%20in%20the%20Starter%20Website%20package." data-wa-type="starter" class="btn-primary btn-block" data-en="Get Started" data-fr="Commencer" data-ar="ابدأ الآن">Commencer</a>
+        <a href="https://wa.me/212716490397?text=Hi%2C%20I%27m%20interested%20in%20the%20Starter%20package." data-wa-type="starter" class="btn-primary btn-block" data-en="Get Started" data-fr="Commencer" data-ar="ابدأ الآن">Commencer</a>
       </div>
 
-      <!-- Card 2: Business Website (featured / Most Popular) -->
+      <!-- Card 2: Business (featured / Most Popular) -->
       <div class="pricing-card featured glow-card">
         <span class="edge-light" aria-hidden="true"></span>
         <div class="pricing-badge" data-en="Most Popular" data-fr="Le plus populaire" data-ar="الأكثر شيوعاً">Le plus populaire</div>
         <p class="pricing-tag" data-en="Best for: businesses that want more clients" data-fr="Idéal pour : les entreprises qui veulent plus de clients" data-ar="الأفضل لـ: الشركات التي تريد عملاء أكثر">Idéal pour : les entreprises qui veulent plus de clients</p>
-        <div class="pricing-name" data-en="Business Website" data-fr="Site Business" data-ar="موقع الأعمال">Site Business</div>
+        <div class="pricing-name" data-en="Business" data-fr="Business" data-ar="باقة الأعمال">Business</div>
         <p class="pricing-desc" data-en="A complete website designed to present your business and generate clients." data-fr="Un site complet conçu pour présenter votre activité et générer des clients." data-ar="موقع كامل مصمم لتقديم عملك وجلب العملاء.">Un site complet conçu pour présenter votre activité et générer des clients.</p>
+        <div class="pricing-price">
+          <span class="pricing-from" data-en="from" data-fr="à partir de" data-ar="ابتداءً من">à partir de</span>
+          <span class="pricing-amount">2500</span>
+          <span class="pricing-currency" data-en="DH" data-fr="DH" data-ar="درهم">DH</span>
+        </div>
         <div class="pricing-divider"></div>
         <div class="pricing-features-label" data-en="What's included" data-fr="Ce qui est inclus" data-ar="ما يتضمنه">Ce qui est inclus</div>
         <div class="pricing-features">
@@ -1077,22 +1096,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="pricing-feature">
             <div class="pricing-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Hosting included" data-fr="Hébergement inclus" data-ar="الاستضافة مشمولة">Hébergement inclus</span>
-          </div>
-          <div class="pricing-feature">
-            <div class="pricing-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <span data-en="Delivered in 10–14 days" data-fr="Livré en 10–14 jours" data-ar="التسليم في 10-14 أيام">Livré en 10–14 jours</span>
           </div>
         </div>
-        <a href="https://wa.me/212716490397?text=Hi%2C%20I%27m%20interested%20in%20the%20Business%20Website%20package." data-wa-type="business" class="btn-primary btn-block" data-en="Start Your Project" data-fr="Démarrer Votre Projet" data-ar="ابدأ مشروعك">Démarrer Votre Projet</a>
+        <a href="https://wa.me/212716490397?text=Hi%2C%20I%27m%20interested%20in%20the%20Business%20package." data-wa-type="business" class="btn-primary btn-block" data-en="Start Your Project" data-fr="Démarrer Votre Projet" data-ar="ابدأ مشروعك">Démarrer Votre Projet</a>
       </div>
 
-      <!-- Card 3: Premium Website -->
+      <!-- Card 3: Growth -->
       <div class="pricing-card glow-card">
         <span class="edge-light" aria-hidden="true"></span>
         <p class="pricing-tag" data-en="Best for: serious businesses ready to scale" data-fr="Idéal pour : les entreprises sérieuses prêtes à évoluer" data-ar="الأفضل لـ: الشركات الجادة المستعدة للنمو">Idéal pour : les entreprises sérieuses prêtes à évoluer</p>
-        <div class="pricing-name" data-en="Premium Website" data-fr="Site Premium" data-ar="موقع مميز">Site Premium</div>
+        <div class="pricing-name" data-en="Growth" data-fr="Growth" data-ar="باقة النمو">Growth</div>
         <p class="pricing-desc" data-en="A scalable website tailored to your business needs." data-fr="Un site évolutif adapté aux besoins de votre activité." data-ar="موقع قابل للتطوير مصمم خصيصاً لاحتياجات عملك.">Un site évolutif adapté aux besoins de votre activité.</p>
+        <div class="pricing-price">
+          <span class="pricing-from" data-en="from" data-fr="à partir de" data-ar="ابتداءً من">à partir de</span>
+          <span class="pricing-amount">5000</span>
+          <span class="pricing-currency" data-en="DH" data-fr="DH" data-ar="درهم">DH</span>
+        </div>
         <div class="pricing-divider"></div>
         <div class="pricing-features-label" data-en="What's included" data-fr="Ce qui est inclus" data-ar="ما يتضمنه">Ce qui est inclus</div>
         <div class="pricing-features">
@@ -1118,14 +1138,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="pricing-feature">
             <div class="pricing-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Hosting included" data-fr="Hébergement inclus" data-ar="الاستضافة مشمولة">Hébergement inclus</span>
-          </div>
-          <div class="pricing-feature">
-            <div class="pricing-feature-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <span data-en="Priority support" data-fr="Support prioritaire" data-ar="دعم ذو أولوية">Support prioritaire</span>
           </div>
         </div>
-        <a href="https://wa.me/212716490397?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20premium%20website%20project." data-wa-type="premium" class="btn-primary btn-block" data-en="Request Quote" data-fr="Demander un Devis" data-ar="طلب عرض سعر">Demander un Devis</a>
+        <a href="https://wa.me/212716490397?text=Hi%2C%20I%27m%20interested%20in%20the%20Growth%20package." data-wa-type="premium" class="btn-primary btn-block" data-en="Request Quote" data-fr="Demander un Devis" data-ar="طلب عرض سعر">Demander un Devis</a>
       </div>
 
     </div><!-- /pricing-grid -->
@@ -1296,36 +1312,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="footer-col">
         <a href="/services" class="footer-col-title" style="display:block; color:inherit; text-decoration:none;" data-en="Services" data-fr="Services" data-ar="خدماتنا">Services</a>
         <div class="footer-col-links">
+          <a href="/creation-site-web-maroc" data-en="Website design Morocco" data-fr="Création site web Maroc" data-ar="إنشاء موقع ويب بالمغرب">Création site web Maroc</a>
           <a href="/refonte-site-web-maroc" data-en="Website Redesign" data-fr="Refonte de Site Web" data-ar="إعادة تصميم الموقع">Refonte de Site Web</a>
           <a href="/developpement-web-sur-mesure-maroc" data-en="Custom Web Development" data-fr="Développement Sur-Mesure" data-ar="تطوير حسب الطلب">Développement Sur-Mesure</a>
           <a href="/creation-site-e-commerce-maroc" data-en="E-commerce website Morocco" data-fr="Création site e-commerce Maroc" data-ar="إنشاء متجر إلكتروني بالمغرب">Création site e-commerce Maroc</a>
           <a href="/creation-site-vitrine-maroc" data-en="Showcase website Morocco" data-fr="Création site vitrine Maroc" data-ar="إنشاء موقع تعريفي بالمغرب">Création site vitrine Maroc</a>
           <a href="/referencement-seo-geo-maroc" data-en="SEO & GEO" data-fr="Référencement SEO & GEO" data-ar="تحسين محركات البحث SEO و GEO">Référencement SEO &amp; GEO</a>
-          <a href="/real-estate-web-design" data-en="Real Estate" data-fr="Immobilier" data-ar="عقارات">Immobilier</a>
-          <a href="/tourism-web-design" data-en="Tourism" data-fr="Tourisme" data-ar="سياحة">Tourisme</a>
-          <a href="/international-web-design" data-en="International" data-fr="International" data-ar="دولي">International</a>
-          <a href="/tarifs" data-en="Packages" data-fr="Packages" data-ar="الأسعار">Packages</a>
         </div>
       </div>
 
-      <!-- Col 3: cities -->
-      <div class="footer-col">
-        <div class="footer-col-title" data-en="Cities" data-fr="Villes" data-ar="المدن">Villes</div>
-        <div class="footer-col-links">
-          <a href="/creation-site-web-maroc" data-en="Website design Morocco" data-fr="Création site web Maroc" data-ar="إنشاء موقع ويب بالمغرب">Création site web Maroc</a>
-          <a href="/creation-site-web-casablanca" data-en="Website design Casablanca" data-fr="Création site web Casablanca" data-ar="تصميم مواقع الويب بالدار البيضاء">Création site web Casablanca</a>
-          <a href="/creation-site-web-rabat" data-en="Website design Rabat" data-fr="Création site web Rabat" data-ar="تصميم مواقع الويب بالرباط">Création site web Rabat</a>
-          <a href="/creation-site-web-marrakech" data-en="Website design Marrakech" data-fr="Création site web Marrakech" data-ar="تصميم مواقع الويب بمراكش">Création site web Marrakech</a>
-          <a href="/creation-site-web-tanger" data-en="Website design Tanger" data-fr="Création site web Tanger" data-ar="تصميم مواقع الويب بطنجة">Création site web Tanger</a>
-          <a href="/locations" data-en="See all cities →" data-fr="Voir toutes les villes →" data-ar="مشاهدة كل المدن ←">Voir toutes les villes →</a>
-        </div>
-      </div>
-
-      <!-- Col 4: studio -->
+<!-- Col 3: studio -->
       <div class="footer-col">
         <div class="footer-col-title" data-en="Studio" data-fr="Studio" data-ar="الاستوديو">Studio</div>
         <div class="footer-col-links">
           <a href="/projects" data-en="Projects" data-fr="Projets" data-ar="مشاريعنا">Projets</a>
+          <a href="/tarifs" data-en="Packages" data-fr="Packages" data-ar="الأسعار">Packages</a>
           <a href="/blog/" data-en="Blog" data-fr="Blog" data-ar="المدونة">Blog</a>
           <a href="/faq" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
           <a href="/contact" data-en="Contact" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
@@ -1411,9 +1412,9 @@ document.addEventListener('click', function(e) {
 
 var waMessages = {
   generic:  { en: 'Hi, I want to start a project.', fr: 'Bonjour, je souhaite démarrer un projet.', ar: 'مرحباً، أريد البدء في مشروع.' },
-  starter:  { en: "Hi, I'm interested in the Starter Website package.", fr: "Bonjour, je suis intéressé par l'offre Site Vitrine.", ar: 'مرحباً، أنا مهتم بباقة الموقع المبتدئ.' },
-  business: { en: "Hi, I'm interested in the Business Website package.", fr: "Bonjour, je suis intéressé par l'offre Site Business.", ar: 'مرحباً، أنا مهتم بباقة موقع الأعمال.' },
-  premium:  { en: "Hi, I'd like to discuss a premium website project.", fr: "Bonjour, j'aimerais discuter d'un projet de site premium.", ar: 'مرحباً، أود مناقشة مشروع موقع مميز.' }
+  starter:  { en: "Hi, I'm interested in the Starter package.", fr: "Bonjour, je suis intéressé par le pack Starter.", ar: 'مرحباً، أنا مهتم بباقة البداية.' },
+  business: { en: "Hi, I'm interested in the Business package.", fr: "Bonjour, je suis intéressé par le pack Business.", ar: 'مرحباً، أنا مهتم بباقة الأعمال.' },
+  premium:  { en: "Hi, I'm interested in the Growth package.", fr: "Bonjour, je suis intéressé par le pack Growth.", ar: 'مرحباً، أنا مهتم بباقة النمو.' }
 };
 
 function setLang(lang) {

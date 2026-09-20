@@ -80,6 +80,48 @@ const frDate = (iso) => {
   }
 };
 
+// 200 wpm is the usual French prose reading rate; rounded up so a short post
+// never advertises "0 min".
+const readingTime = (body) => {
+  if (!Array.isArray(body)) return 0;
+  let words = 0;
+  for (const block of body) {
+    if (block?._type !== 'block' || !Array.isArray(block.children)) continue;
+    for (const child of block.children) {
+      if (typeof child?.text === 'string') {
+        words += child.text.split(/\s+/).filter(Boolean).length;
+      }
+    }
+  }
+  return words ? Math.max(1, Math.round(words / 200)) : 0;
+};
+
+const readingLabel = (mins) => (mins ? `${mins} min de lecture` : '');
+
+const slugifyHeading = (s = '') =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+
+// Adds stable ids to the rendered <h2>s and returns the anchor list the table
+// of contents is built from. Portable Text has no heading ids of its own.
+const withHeadingIds = (html) => {
+  const toc = [];
+  const out = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner) => {
+    const text = inner.replace(/<[^>]*>/g, '').trim();
+    const base = slugifyHeading(text) || `section-${toc.length + 1}`;
+    let id = base;
+    for (let n = 2; toc.some((t) => t.id === id); n++) id = `${base}-${n}`;
+    toc.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  return { html: out, toc };
+};
+
 /* ── Portable Text → HTML ──────────────────────────────────────────────── */
 const ptComponents = {
   types: {
@@ -301,13 +343,13 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: tran
 .footer-legal { display: flex; gap: 24px; }
 .footer-legal a { font-size: 16px; color: var(--muted2); text-decoration: none; transition: color .2s; }
 .footer-legal a:hover { color: #fff; }
-/* ── FOOTER: 4-column grid ──
-   Brand / Services / Villes / Studio. Colours and type all
+/* ── FOOTER: 5-column grid ──
+   Brand / Services / Studio. Colours and type all
    come from the existing tokens — nothing new is introduced here. */
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1.4fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1.5fr 1.2fr 1fr;
+  gap: 32px;
   padding: 0 0 48px;
 }
 .footer-brand-tagline {
@@ -377,46 +419,136 @@ html[dir="rtl"] .footer-grid { direction: rtl; }
 /* ─── STARFIELD CANVAS ────────────────────────────────── */
 #global-starfield { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 
-/* ─── BLOG GRID ──────────────────────────────────────── */
-.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; }
-.blog-card { padding: 17px; gap: 0; justify-content: flex-start; align-self: stretch; }
-.blog-thumb { height: 176px; border-radius: 16px; position: relative; overflow: hidden; flex-shrink: 0; margin-bottom: 20px; background: radial-gradient(circle at 25% 20%, rgba(59,130,246,0.30), transparent 55%), radial-gradient(circle at 85% 90%, rgba(37,99,235,0.22), transparent 60%), #10131c; display: flex; align-items: center; justify-content: center; }
-.blog-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.16,1,.3,1); }
-.blog-card:hover .blog-thumb img { transform: scale(1.05); }
-.blog-body { padding: 0 8px 8px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
+/* ─── SHARED EDITORIAL BITS ──────────────────────────── */
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #7fb0ff; border: 1px solid rgba(59,130,246,0.28); background: rgba(59,130,246,0.08); padding: 8px 16px; border-radius: 9999px; margin-bottom: 22px; }
+.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 10px rgba(59,130,246,0.9); flex-shrink: 0; }
+/* date · lecture, separated by hairline dots rather than punctuation */
+.meta-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted2); flex-wrap: wrap; }
+.meta-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .55; flex-shrink: 0; }
+
+/* ─── BLOG LISTING ───────────────────────────────────── */
+.blog-hero-inner { text-align: center; }
+.blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; }
+
+/* Lead article: editorial split card, image left, copy right */
+.blog-featured { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; align-items: stretch; background: linear-gradient(155deg, #17181c 0%, #101115 60%); border: 1px solid rgba(255,255,255,0.07); border-radius: 28px; overflow: hidden; text-decoration: none; margin-bottom: 22px; transition: border-color .35s, transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+.blog-featured::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(59,130,246,0.12), transparent 48%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.blog-featured:hover { border-color: rgba(59,130,246,0.32); transform: translateY(-3px); box-shadow: 0 22px 54px rgba(0,0,0,0.5); }
+.blog-featured:hover::after { opacity: 1; }
+.blog-featured-media { position: relative; min-height: 340px; overflow: hidden; background: radial-gradient(circle at 25% 20%, rgba(59,130,246,0.30), transparent 55%), radial-gradient(circle at 85% 90%, rgba(37,99,235,0.22), transparent 60%), #10131c; }
+.blog-featured-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.16,1,.3,1); }
+.blog-featured:hover .blog-featured-media img { transform: scale(1.045); }
+/* Feathers the photo into the copy panel so the split reads as one surface */
+.blog-featured-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(16,17,21,0) 62%, rgba(16,17,21,0.9) 100%); }
+.blog-badge { position: absolute; top: 20px; left: 20px; z-index: 2; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(37,99,235,0.94); padding: 8px 15px; border-radius: 9999px; box-shadow: 0 6px 20px rgba(37,99,235,0.42); }
+.blog-featured-body { position: relative; z-index: 1; padding: 46px 46px 42px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.blog-featured-title { font-family: 'Satoshi', 'Inter', sans-serif; font-weight: 600; font-size: clamp(24px, 2.3vw, 34px); color: #fff; letter-spacing: -0.9px; line-height: 1.2; }
+.blog-featured-excerpt { font-size: 16px; color: var(--muted); line-height: 1.75; }
+
+/* Card */
+.blog-card { position: relative; padding: 14px; gap: 0; justify-content: flex-start; align-self: stretch; background: linear-gradient(180deg, #161719, #111214); border: 1px solid rgba(255,255,255,0.06); border-radius: 24px; transition: border-color .35s, transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+.blog-card:hover { border-color: rgba(59,130,246,0.30); transform: translateY(-5px); box-shadow: 0 18px 44px rgba(0,0,0,0.46); }
+.blog-thumb { height: 190px; border-radius: 16px; position: relative; overflow: hidden; flex-shrink: 0; margin-bottom: 20px; background: radial-gradient(circle at 25% 20%, rgba(59,130,246,0.30), transparent 55%), radial-gradient(circle at 85% 90%, rgba(37,99,235,0.22), transparent 60%), #10131c; display: flex; align-items: center; justify-content: center; }
+.blog-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.blog-card:hover .blog-thumb img { transform: scale(1.06); }
+.blog-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,6,7,0) 58%, rgba(6,6,7,0.5) 100%); pointer-events: none; }
+.blog-body { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .blog-pill { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted2); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 9999px; white-space: nowrap; }
-.blog-card-title { font-family: 'Satoshi', 'Inter', sans-serif; font-weight: 500; font-size: 22px; color: #fff; letter-spacing: -0.6px; line-height: 1.32; }
+.blog-card-title { font-family: 'Satoshi', 'Inter', sans-serif; font-weight: 600; font-size: 21px; color: #fff; letter-spacing: -0.5px; line-height: 1.3; }
 .blog-excerpt { font-size: 15px; color: var(--muted); line-height: 1.7; }
-.blog-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; gap: 12px; }
+.blog-card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 16px; gap: 12px; border-top: 1px solid rgba(255,255,255,0.05); }
 .blog-date { font-size: 13px; color: var(--muted2); }
 .blog-read { font-size: 14px; font-weight: 600; color: var(--blue); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: gap .25s cubic-bezier(.16,1,.3,1); }
-.blog-card:hover .blog-read { gap: 10px; }
+.blog-card:hover .blog-read, .blog-featured:hover .blog-read { gap: 11px; }
 
 /* Empty state */
 .blog-empty { text-align: center; max-width: 520px; margin: 40px auto 0; color: var(--muted); font-size: 17px; line-height: 1.7; }
 
 /* ─── ARTICLE (post page) ─────────────────────────────── */
-.article-wrap { max-width: 780px; margin: 0 auto; }
-.article-head { text-align: center; margin-bottom: 40px; }
-.article-cat-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7fb0ff; border: 1px solid rgba(59,130,246,0.3); background: rgba(59,130,246,0.10); padding: 8px 16px; border-radius: 9999px; margin-bottom: 24px; }
-.article-title { font-family: 'Satoshi', 'Inter', sans-serif; font-weight: 600; font-size: clamp(30px, 5vw, 52px); letter-spacing: -1.2px; line-height: 1.12; color: #fff; max-width: 820px; margin: 0 auto 20px; }
-.article-meta { color: var(--muted2); font-size: 14px; }
-.article-hero-img { width: 100%; border-radius: 20px; display: block; margin: 8px auto 44px; max-height: 460px; object-fit: cover; }
-.article-body { font-size: 17px; line-height: 1.8; color: #d4d4d8; }
+/* Fixed 3px scroll indicator. Sits above the nav (z 100) but below the mobile
+   drawer (z 999) so an open menu is never underlined by it. */
+.read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 300; pointer-events: none; background: transparent; }
+.read-progress-bar { height: 100%; width: 0; border-radius: 0 3px 3px 0; background: linear-gradient(90deg, #2563eb, #60a5fa); box-shadow: 0 0 12px rgba(59,130,246,0.65); }
+
+.article-crumbs { display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 13px; color: var(--muted2); margin-bottom: 22px; flex-wrap: wrap; }
+.article-crumbs a { color: var(--muted2); text-decoration: none; transition: color .2s; }
+.article-crumbs a:hover { color: #fff; }
+.article-crumbs .sep { opacity: .45; }
+.article-crumbs .current { color: var(--muted); }
+
+/* The rail and the text column are centred as one block, so the composition
+   stays balanced even though the prose itself is off page-centre. */
+.article-shell { display: grid; grid-template-columns: minmax(0, 780px); justify-content: center; }
+.article-shell > * { min-width: 0; }
+.article-head { text-align: center; margin-bottom: 36px; }
+.article-cat-badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #7fb0ff; border: 1px solid rgba(59,130,246,0.3); background: rgba(59,130,246,0.10); padding: 8px 16px; border-radius: 9999px; margin-bottom: 22px; }
+.article-title { font-family: 'Satoshi', 'Inter', sans-serif; font-weight: 600; font-size: clamp(30px, 5vw, 52px); letter-spacing: -1.2px; line-height: 1.12; color: #fff; max-width: 820px; margin: 0 auto 22px; }
+.article-meta { justify-content: center; }
+.article-hero-figure { position: relative; margin: 0 0 44px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+.article-hero-img { width: 100%; display: block; max-height: 460px; object-fit: cover; }
+
+/* Table of contents: sticky rail on wide screens, inline card below that */
+.article-toc { margin: 0 0 36px; }
+.article-toc-inner { border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); border-radius: 18px; padding: 20px 18px; }
+.article-toc-title { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted2); margin-bottom: 14px; }
+.article-toc a { display: block; font-size: 13.5px; line-height: 1.5; color: var(--muted); text-decoration: none; padding: 7px 0 7px 14px; border-left: 2px solid rgba(255,255,255,0.08); transition: color .2s, border-color .2s; }
+.article-toc a:hover { color: #fff; border-left-color: rgba(59,130,246,0.5); }
+.article-toc a.active { color: #fff; border-left-color: var(--blue); }
+@media (min-width: 1220px) {
+  .article-shell { grid-template-columns: 216px minmax(0, 780px); column-gap: 52px; }
+  .article-shell > *:not(.article-toc) { grid-column: 2; }
+  .article-toc { grid-column: 1; grid-row: 1 / span 20; align-self: start; margin: 0; }
+  .article-toc-inner { position: sticky; top: 118px; border: none; background: none; padding: 0; }
+}
+
+.article-body { font-size: 17.5px; line-height: 1.85; color: #d0d3d9; }
 .article-body > *:first-child { margin-top: 0; }
-.article-body h2 { font-family: 'Satoshi', 'Inter', sans-serif; font-size: 32px; font-weight: 600; color: #fff; letter-spacing: -0.5px; line-height: 1.25; margin: 48px 0 16px; }
-.article-body h3 { font-size: 23px; font-weight: 600; color: #fff; letter-spacing: -0.2px; line-height: 1.3; margin: 36px 0 12px; }
-.article-body p { margin: 0 0 22px; }
-.article-body a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+/* Opening paragraph carries more weight, the way a print standfirst does */
+.article-body > p:first-of-type { font-size: 20px; line-height: 1.72; color: #e7e9ed; }
+.article-body h2 { font-family: 'Satoshi', 'Inter', sans-serif; font-size: clamp(25px, 3vw, 32px); font-weight: 600; color: #fff; letter-spacing: -0.5px; line-height: 1.25; margin: 56px 0 18px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.07); scroll-margin-top: 110px; }
+.article-body h3 { font-size: 22px; font-weight: 600; color: #fff; letter-spacing: -0.2px; line-height: 1.35; margin: 36px 0 12px; scroll-margin-top: 110px; }
+.article-body p { margin: 0 0 24px; }
+.article-body a { color: #7fb0ff; text-decoration: underline; text-decoration-color: rgba(127,176,255,0.4); text-underline-offset: 3px; transition: text-decoration-color .2s, color .2s; }
+.article-body a:hover { color: #a8c8ff; text-decoration-color: currentColor; }
 .article-body strong { color: #fff; font-weight: 600; }
-.article-body blockquote { margin: 32px 0; padding: 16px 26px; border-left: 3px solid var(--blue); background: rgba(59,130,246,0.06); border-radius: 0 12px 12px 0; color: #e5e5e5; font-style: italic; }
+.article-body blockquote { position: relative; margin: 36px 0; padding: 22px 26px 22px 30px; border-left: 3px solid var(--blue); background: linear-gradient(90deg, rgba(59,130,246,0.09), rgba(59,130,246,0.02)); border-radius: 0 16px 16px 0; color: #e5e5e5; font-size: 18px; font-style: italic; }
 .article-body blockquote p:last-child { margin-bottom: 0; }
-.article-body img { width: 100%; border-radius: 16px; margin: 28px 0; display: block; }
-.article-body ul, .article-body ol { margin: 0 0 22px; padding-left: 24px; }
-.article-body li { margin-bottom: 10px; }
+.article-body img { width: 100%; border-radius: 16px; margin: 32px 0; display: block; border: 1px solid rgba(255,255,255,0.07); }
+.article-body ul, .article-body ol { margin: 0 0 24px; }
+.article-body ul { list-style: none; padding-left: 4px; }
+.article-body ul li { position: relative; padding-left: 24px; }
+.article-body ul li::before { content: ''; position: absolute; left: 4px; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.article-body ol { padding-left: 22px; }
+.article-body ol li::marker { color: #7fb0ff; font-weight: 600; }
+.article-body li { margin-bottom: 12px; }
+
+/* Share + author */
+.article-share { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.07); }
+.article-share-label { font-size: 13px; color: var(--muted2); margin-right: 4px; }
+.share-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; transition: color .2s, border-color .2s, background .2s, transform .2s; }
+.share-btn:hover { color: #fff; border-color: rgba(59,130,246,0.45); background: rgba(59,130,246,0.14); transform: translateY(-2px); }
+.share-copied { font-size: 13px; color: #7fb0ff; opacity: 0; transition: opacity .2s; }
+.share-copied.show { opacity: 1; }
+.article-author { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 20px 22px; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; background: rgba(255,255,255,0.02); }
+.article-author img { width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.1); }
+.article-author-name { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.article-author-bio { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* Related */
+.related-section { margin-top: 76px; }
+.related-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.related-title { font-family: 'Satoshi', 'Inter', sans-serif; font-size: 24px; font-weight: 600; color: #fff; letter-spacing: -0.5px; }
+.related-all { font-size: 14px; font-weight: 600; color: var(--blue); text-decoration: none; white-space: nowrap; }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.related-card { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid rgba(255,255,255,0.06); border-radius: 18px; background: linear-gradient(180deg, #161719, #111214); text-decoration: none; transition: border-color .3s, transform .3s cubic-bezier(.16,1,.3,1); }
+.related-card:hover { border-color: rgba(59,130,246,0.3); transform: translateY(-4px); }
+.related-thumb { height: 110px; border-radius: 12px; overflow: hidden; position: relative; background: radial-gradient(circle at 30% 25%, rgba(59,130,246,0.28), transparent 58%), #10131c; }
+.related-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.related-card-title { font-size: 15px; font-weight: 500; color: #fff; line-height: 1.4; padding: 0 4px; }
+.related-card-date { font-size: 12px; color: var(--muted2); padding: 0 4px 4px; margin-top: auto; }
 
 /* Article CTA */
-.article-cta { max-width: 780px; margin: 72px auto 0; text-align: center; background: #111214; border: 1px solid rgba(255,255,255,0.06); border-radius: 24px; padding: 48px 32px; position: relative; overflow: hidden; }
+.article-cta { margin: 72px 0 0; text-align: center; background: linear-gradient(160deg, #14161a, #101114); border: 1px solid rgba(255,255,255,0.07); border-radius: 26px; padding: 52px 32px; position: relative; overflow: hidden; }
 .article-cta h2 { font-family: 'Satoshi', 'Inter', sans-serif; font-size: clamp(24px, 4vw, 34px); font-weight: 600; color: #fff; letter-spacing: -0.6px; line-height: 1.2; margin-bottom: 14px; }
 .article-cta p { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 460px; margin: 0 auto 28px; }
 .article-cta p a { color: #fff; text-decoration: underline; text-decoration-color: rgba(59,130,246,0.5); text-underline-offset: 3px; transition: text-decoration-color .2s; }
@@ -427,6 +559,12 @@ html[dir="rtl"] .footer-grid { direction: rtl; }
 @media (max-width: 900px) {
   .container { padding: 0 28px; }
   .blog-grid { grid-template-columns: 1fr 1fr; }
+  .blog-featured { grid-template-columns: 1fr; }
+  .blog-featured-media { min-height: 240px; }
+  .blog-featured-media::after { background: linear-gradient(180deg, rgba(16,17,21,0) 55%, rgba(16,17,21,0.85) 100%); }
+  .blog-featured-body { padding: 30px 26px 32px; }
+  .related-grid { grid-template-columns: 1fr 1fr; }
+  .related-grid > *:nth-child(3) { display: none; }
   .footer-top { flex-direction: column; align-items: flex-start; gap: 28px; }
   .footer-mid { flex-direction: column; gap: 20px; }
   .footer-bottom { flex-direction: column; gap: 12px; align-items: flex-start; }
@@ -436,18 +574,30 @@ html[dir="rtl"] .footer-grid { direction: rtl; }
 @media (max-width: 700px) {
   .container { padding: 0 20px; }
   .work-section { padding: 48px 0 96px; }
-  .blog-grid { grid-template-columns: 1fr; gap: 12px; }
-  .blog-card { padding: 17px; }
-  .blog-thumb { height: 150px; margin-bottom: 16px; }
-  .blog-body { padding: 0 6px 6px; gap: 14px; }
+  .blog-grid { grid-template-columns: 1fr; gap: 14px; }
+  .blog-card { padding: 14px; }
+  .blog-thumb { height: 170px; margin-bottom: 16px; }
+  .blog-body { padding: 0 6px 6px; gap: 12px; }
   .blog-card-title { font-size: 19px; }
+  .blog-featured { border-radius: 22px; margin-bottom: 14px; }
+  .blog-featured-body { padding: 24px 20px 26px; gap: 14px; }
+  .blog-featured-excerpt { font-size: 15px; }
   .btn-primary { font-size: 14px; padding: 12px 20px; }
   .projects-page-title { font-size: 30px; line-height: 36px; }
   .projects-page-sub { font-size: 15px; }
   .projects-hero { padding: 88px 0 0; }
-  .article-body h2 { font-size: 26px; }
-  .article-body h3 { font-size: 20px; }
-  .article-cta { padding: 36px 22px; }
+  .article-body { font-size: 16.5px; }
+  .article-body > p:first-of-type { font-size: 18px; }
+  .article-body h2 { font-size: 24px; margin-top: 44px; padding-top: 24px; }
+  .article-body h3 { font-size: 19px; }
+  .article-hero-figure { border-radius: 16px; margin-bottom: 32px; }
+  .article-cta { padding: 36px 22px; border-radius: 20px; }
+  .related-grid { grid-template-columns: 1fr; }
+  .related-grid > *:nth-child(3) { display: flex; }
+  .related-card { flex-direction: row; align-items: center; gap: 14px; }
+  .related-thumb { width: 92px; height: 72px; flex-shrink: 0; }
+  .related-card-date { display: none; }
+  .article-author { flex-direction: column; align-items: flex-start; text-align: left; }
   .wa-float { bottom: 20px; right: 20px; }
   .wa-float-label { display: none; }
   .wa-float-btn { width: 52px; height: 52px; }
@@ -570,32 +720,20 @@ const footerHtml = (R) => `
       <div class="footer-col">
         <a href="/services" class="footer-col-title" style="display:block; color:inherit; text-decoration:none;">Services</a>
         <div class="footer-col-links">
+          <a href="/creation-site-web-maroc">Création site web Maroc</a>
+          <a href="/refonte-site-web-maroc">Refonte de Site Web</a>
+          <a href="/developpement-web-sur-mesure-maroc">Développement Sur-Mesure</a>
           <a href="/creation-site-e-commerce-maroc">Création site e-commerce Maroc</a>
           <a href="/creation-site-vitrine-maroc">Création site vitrine Maroc</a>
-          <a href="/real-estate-web-design">Immobilier</a>
-          <a href="/tourism-web-design">Tourisme</a>
-          <a href="/international-web-design">International</a>
-          <a href="/tarifs">Packages</a>
-          <!-- Add here once the page exists: <a href="/referencement-seo-maroc">Référencement SEO & Développement</a> -->
+          <a href="/referencement-seo-geo-maroc">Référencement SEO &amp; GEO</a>
         </div>
       </div>
 
-      <div class="footer-col">
-        <div class="footer-col-title">Villes</div>
-        <div class="footer-col-links">
-        <a href="/creation-site-web-maroc">Création site web Maroc</a>
-        <a href="/creation-site-web-casablanca">Création site web Casablanca</a>
-        <a href="/creation-site-web-rabat">Création site web Rabat</a>
-        <a href="/creation-site-web-marrakech">Création site web Marrakech</a>
-        <a href="/creation-site-web-tanger">Création site web Tanger</a>
-        <a href="/locations">Voir toutes les villes →</a>
-      </div>
-    </div>
-
-      <div class="footer-col">
+<div class="footer-col">
         <div class="footer-col-title">Studio</div>
         <div class="footer-col-links">
           <a href="/projects">Projets</a>
+          <a href="/tarifs">Packages</a>
           <a href="/blog/">Blog</a>
           <a href="/faq">FAQ</a>
           <a href="/contact">Contact</a>
@@ -645,11 +783,94 @@ const pageScripts = (R) => `
 </script>
 <script defer src="${R}assets/starfield.js"></script>`;
 
+/* Article-only behaviour: reading progress, contents highlighting, copy link.
+   All three read layout, so they share one rAF-throttled scroll listener. */
+const articleScripts = () => `
+<script>
+(function(){
+  var body = document.querySelector('.article-body');
+  var bar = document.getElementById('readProgress');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.article-toc a'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  var active = -1, ticking = false;
+
+  function update(){
+    ticking = false;
+    if (bar && body) {
+      var start = body.offsetTop;
+      var span = body.offsetHeight - window.innerHeight * 0.4;
+      var pct = span > 0 ? (window.scrollY - start) / span : 0;
+      bar.style.width = Math.max(0, Math.min(1, pct)) * 100 + '%';
+    }
+    if (links.length) {
+      var i = -1;
+      for (var n = 0; n < heads.length; n++) {
+        if (heads[n] && heads[n].getBoundingClientRect().top <= 140) i = n;
+      }
+      if (i !== active) {
+        if (links[active]) links[active].classList.remove('active');
+        if (links[i]) links[i].classList.add('active');
+        active = i;
+      }
+    }
+  }
+  function onScroll(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+
+  var copy = document.getElementById('copyLink'), msg = document.getElementById('copyMsg');
+  if (copy && navigator.clipboard) {
+    copy.addEventListener('click', function(){
+      navigator.clipboard.writeText(copy.dataset.url).then(function(){
+        if (!msg) return;
+        msg.classList.add('show');
+        setTimeout(function(){ msg.classList.remove('show'); }, 1800);
+      });
+    });
+  } else if (copy) {
+    copy.style.display = 'none';
+  }
+})();
+</script>`;
+
 /* ── Page templates ────────────────────────────────────────────────────── */
+
+// date · reading time, shown under every card and at the top of each article
+const metaRow = (p, extraClass = '') => {
+  const bits = [frDate(p.publishedAt), readingLabel(readingTime(p.body))].filter(Boolean);
+  return `<div class="meta-row ${extraClass}">${bits
+    .map((b) => `<span>${esc(b)}</span>`)
+    .join('<span class="meta-dot"></span>')}</div>`;
+};
 
 export function listingPage(posts) {
   const R = '../';
-  const cards = posts
+  const [lead, ...rest] = posts;
+
+  const featured = lead
+    ? `
+    <a href="/blog/${lead.slug}/" class="blog-featured reveal">
+      <div class="blog-featured-media">
+        <span class="blog-badge">À la une</span>
+        ${
+          lead.mainImage?.asset
+            ? `<img src="${esc(
+                urlFor(lead.mainImage).width(1000).height(760).fit('crop').format('webp').quality(75).url()
+              )}" alt="${attr(lead.mainImage.alt || lead.title || '')}" width="1000" height="760" fetchpriority="high">`
+            : ''
+        }
+      </div>
+      <div class="blog-featured-body">
+        ${metaRow(lead)}
+        <h2 class="blog-featured-title">${esc(lead.title || '')}</h2>
+        <p class="blog-featured-excerpt">${esc(lead.excerpt || '')}</p>
+        <span class="blog-read">Lire l'article →</span>
+      </div>
+    </a>`
+    : '';
+
+  const cards = rest
     .map((p) => {
       const href = `/blog/${p.slug}/`;
       const img = p.mainImage?.asset
@@ -668,8 +889,8 @@ export function listingPage(posts) {
         <h2 class="blog-card-title">${esc(p.title || '')}</h2>
         <p class="blog-excerpt">${esc(p.excerpt || '')}</p>
         <div class="blog-card-foot">
-          <span class="blog-date">${esc(frDate(p.publishedAt))}</span>
-          <span class="blog-read">Lire l'article →</span>
+          ${metaRow(p)}
+          <span class="blog-read">Lire →</span>
         </div>
       </div>
     </a>`;
@@ -677,7 +898,7 @@ export function listingPage(posts) {
     .join('\n');
 
   const grid = posts.length
-    ? `<div class="blog-grid">\n${cards}\n  </div>`
+    ? `${featured}\n    ${rest.length ? `<div class="blog-grid">\n${cards}\n  </div>` : ''}`
     : `<p class="blog-empty">Nos premiers articles arrivent bientôt. Revenez vite pour des conseils pratiques sur la création de sites web au Maroc.</p>`;
 
   const desc =
@@ -724,8 +945,11 @@ ${navHtml(R)}
 
 <section class="projects-hero">
   <div class="container">
-    <h1 class="projects-page-title reveal">Blog</h1>
-    <p class="projects-page-sub reveal">Conseils web pour les entreprises au Maroc.</p>
+    <div class="blog-hero-inner">
+      <span class="eyebrow reveal">Le Journal</span>
+      <h1 class="projects-page-title reveal">Le <span class="accent">Blog</span></h1>
+      <p class="projects-page-sub reveal">Conseils concrets sur le web, le SEO et la conversion, pour les entreprises au Maroc.</p>
+    </div>
   </div>
 </section>
 
@@ -735,6 +959,7 @@ ${navHtml(R)}
     ${grid}
     <div class="section-cta-bar reveal">
       <a href="https://wa.me/212716490397?text=${encodeURIComponent('Bonjour, je souhaite un site web qui attire des clients.')}" class="btn-primary">Démarrer Votre Projet</a>
+      <p class="urgency-line">Réponse sous 24h, devis gratuit et sans engagement.</p>
     </div>
   </div>
 </section>
@@ -752,14 +977,6 @@ ${pageScripts(R)}
 // topic genuinely maps to a service page are listed — posts without a real
 // match (dental, restaurants, salons, Instagram) deliberately get nothing.
 const RELATED_PAGE = {
-  'reservation-directe-riad-maroc-sans-booking': {
-    href: '/tourism-web-design',
-    label: 'création de sites web pour le tourisme et l’hôtellerie',
-  },
-  'site-web-location-voiture-maroc': {
-    href: '/tourism-web-design',
-    label: 'création de sites web pour le tourisme et le transport',
-  },
   'prix-creation-site-web-maroc': {
     href: '/tarifs',
     label: 'nos packages et tarifs détaillés',
@@ -772,6 +989,10 @@ const RELATED_PAGE = {
     href: '/developpement-web-sur-mesure-maroc',
     label: 'comment nous menons un développement web sur-mesure',
   },
+  'guide-creation-site-web-maroc': {
+    href: '/services',
+    label: 'nos services de création et de développement web',
+  },
 };
 
 const relatedLine = (slug) => {
@@ -781,23 +1002,101 @@ const relatedLine = (slug) => {
     : '';
 };
 
-export function postPage(p) {
+const SHARE_ICONS = {
+  whatsapp:
+    '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818zm5.472-7.436c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>',
+  linkedin:
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.02h4.52V24H.24V8.02zM8.34 8.02h4.33v2.18h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V24h-4.52v-6.33c0-1.51-.03-3.45-2.1-3.45-2.1 0-2.42 1.64-2.42 3.34V24H8.34V8.02z"/></svg>',
+  facebook:
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>',
+  link:
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>',
+};
+
+const shareRow = (url, title) => {
+  const u = encodeURIComponent(url);
+  const t = encodeURIComponent(title);
+  return `
+      <div class="article-share reveal">
+        <span class="article-share-label">Partager</span>
+        <a class="share-btn" href="https://wa.me/?text=${t}%20${u}" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp">${SHARE_ICONS.whatsapp}</a>
+        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener" aria-label="Partager sur LinkedIn">${SHARE_ICONS.linkedin}</a>
+        <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" aria-label="Partager sur Facebook">${SHARE_ICONS.facebook}</a>
+        <button type="button" class="share-btn" id="copyLink" data-url="${attr(url)}" aria-label="Copier le lien">${SHARE_ICONS.link}</button>
+        <span class="share-copied" id="copyMsg" role="status">Lien copié</span>
+      </div>`;
+};
+
+// Three more posts to read next: same category first when categories are set,
+// otherwise the most recent ones.
+const relatedPosts = (p, posts) => {
+  const others = posts.filter((o) => o.slug !== p.slug);
+  const sameCat = p.category?.slug
+    ? others.filter((o) => o.category?.slug === p.category.slug)
+    : [];
+  const picks = [...sameCat, ...others.filter((o) => !sameCat.includes(o))].slice(0, 3);
+  if (!picks.length) return '';
+  const cards = picks
+    .map(
+      (o) => `
+        <a href="/blog/${o.slug}/" class="related-card">
+          <div class="related-thumb">${
+            o.mainImage?.asset
+              ? `<img src="${esc(
+                  urlFor(o.mainImage).width(400).height(280).fit('crop').format('webp').quality(70).url()
+                )}" alt="${attr(o.mainImage.alt || o.title || '')}" width="400" height="280" loading="lazy">`
+              : ''
+          }</div>
+          <div class="related-card-title">${esc(o.title || '')}</div>
+          <div class="related-card-date">${esc(frDate(o.publishedAt))}</div>
+        </a>`
+    )
+    .join('');
+  return `
+      <section class="related-section reveal">
+        <div class="related-head">
+          <h2 class="related-title">À lire ensuite</h2>
+          <a href="/blog/" class="related-all">Tous les articles →</a>
+        </div>
+        <div class="related-grid">${cards}
+        </div>
+      </section>`;
+};
+
+export function postPage(p, posts = []) {
   const R = '../../';
   const url = `${SITE}/blog/${p.slug}/`;
   const title = p.seoTitle || p.title || '';
   const desc = truncateDesc(p.metaDescription || p.excerpt || '');
+  const mins = readingTime(p.body);
   const ogImage = p.mainImage?.asset
     ? urlFor(p.mainImage).width(1200).height(630).fit('crop').format('webp').quality(75).url()
     : LOGO_URL;
   const heroImg = p.mainImage?.asset
-    ? `<img class="article-hero-img" src="${esc(
+    ? `<figure class="article-hero-figure reveal"><img class="article-hero-img" src="${esc(
         urlFor(p.mainImage).width(1200).fit('max').format('webp').quality(75).url()
-      )}" alt="${attr(p.mainImage.alt || p.title || '')}"${sizeAttrs(p.mainImage, 1200)} fetchpriority="high">`
+      )}" alt="${attr(p.mainImage.alt || p.title || '')}"${sizeAttrs(p.mainImage, 1200)} fetchpriority="high"></figure>`
     : '';
   const cat = p.category?.title
     ? `<span class="article-cat-badge">${esc(p.category.title)}</span>`
-    : '';
-  const bodyHtml = renderBody(p.body);
+    : mins
+      ? `<span class="article-cat-badge">${esc(readingLabel(mins))}</span>`
+      : '';
+  const rendered = withHeadingIds(renderBody(p.body));
+  const bodyHtml = rendered.html;
+  // Below three headings a contents list is more chrome than help.
+  const toc =
+    rendered.toc.length >= 3
+      ? `
+      <nav class="article-toc reveal" aria-label="Sommaire">
+        <div class="article-toc-inner">
+          <div class="article-toc-title">Sommaire</div>
+          ${rendered.toc
+            .map((t) => `<a href="#${t.id}">${esc(t.text)}</a>`)
+            .join('\n          ')}
+        </div>
+      </nav>`
+      : '';
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -814,6 +1113,17 @@ export function postPage(p) {
       logo: { '@type': 'ImageObject', url: LOGO_URL },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    timeRequired: mins ? `PT${mins}M` : undefined,
+  };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE}/blog/` },
+      { '@type': 'ListItem', position: 3, name: p.title || '', item: url },
+    ],
   };
 
   return `<!DOCTYPE html>
@@ -843,31 +1153,51 @@ ${fontsHead(R)}
 <script type="application/ld+json">
 ${JSON.stringify(jsonLd, null, 2)}
 </script>
+<script type="application/ld+json">
+${JSON.stringify(breadcrumbLd, null, 2)}
+</script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KBCPKSJV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="read-progress" aria-hidden="true"><div class="read-progress-bar" id="readProgress"></div></div>
 <canvas id="global-starfield" aria-hidden="true"></canvas>
 ${navHtml(R)}
 
 <article class="projects-hero">
   <div class="container">
-    <div class="article-wrap">
+    <div class="article-shell">
       <div class="article-head reveal">
+        <nav class="article-crumbs" aria-label="Fil d'Ariane">
+          <a href="/">Accueil</a>
+          <span class="sep">/</span>
+          <a href="/blog/">Blog</a>
+          <span class="sep">/</span>
+          <span class="current">${esc(p.title || '')}</span>
+        </nav>
         ${cat}
         <h1 class="article-title">${esc(p.title || '')}</h1>
-        <div class="article-meta">${esc(frDate(p.publishedAt))}${p.category?.title ? ' · ' + esc(p.category.title) : ''}</div>
+        ${metaRow(p, 'article-meta')}
       </div>
-      ${heroImg}
+      ${heroImg}${toc}
       <div class="article-body reveal">
 ${bodyHtml}
       </div>
-    </div>
+${shareRow(url, p.title || title)}
+      <div class="article-author reveal">
+        <img src="${R}favicon-192.png" alt="Louiss Web Studio" width="48" height="48">
+        <div>
+          <div class="article-author-name">Louiss Web Studio</div>
+          <p class="article-author-bio">Studio web basé à Tanger. On conçoit des sites rapides et pensés pour convertir, pour des entreprises partout au Maroc.</p>
+        </div>
+      </div>
+${relatedPosts(p, posts)}
 
-    <div class="article-cta reveal">
-      <div class="glow-circle glow-c" style="opacity:0.10;"></div>
-      <h2>Besoin d'un site web professionnel ?</h2>
-      <p>On conçoit des sites rapides, modernes et pensés pour convertir vos visiteurs en clients. Parlons de votre projet.</p>${relatedLine(p.slug)}
-      <a href="/contact#cal-embed" class="btn-primary">Nous Contacter</a>
+      <div class="article-cta reveal">
+        <div class="glow-circle glow-c" style="opacity:0.10;"></div>
+        <h2>Besoin d'un site web professionnel ?</h2>
+        <p>On conçoit des sites rapides, modernes et pensés pour convertir vos visiteurs en clients. Parlons de votre projet.</p>${relatedLine(p.slug)}
+        <a href="/contact#cal-embed" class="btn-primary">Nous Contacter</a>
+      </div>
     </div>
   </div>
 </article>
@@ -876,6 +1206,7 @@ ${bodyHtml}
 ${footerHtml(R)}
 ${waFloat()}
 ${pageScripts(R)}
+${articleScripts()}
 <script defer src="${R}assets/theme-toggle.js"></script>
 </body>
 </html>
@@ -944,7 +1275,7 @@ async function main() {
     if (!p.slug) continue;
     const dir = path.join(blogDir, p.slug);
     await mkdir(dir, { recursive: true });
-    await writeFile(path.join(dir, 'index.html'), postPage(p), 'utf8');
+    await writeFile(path.join(dir, 'index.html'), postPage(p, posts), 'utf8');
     console.log(`✓ Wrote blog/${p.slug}/index.html`);
   }
 

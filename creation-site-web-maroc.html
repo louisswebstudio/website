@@ -56,7 +56,7 @@
 <style>
 /* ─── PAGE HEADER ────────────────────────────────────── */
 .city-hero {
-  padding: 160px 0 120px; position: relative;
+  padding: 160px 0 0; position: relative;
   background-image: radial-gradient(1100px 620px at 50% -10%, rgba(37,99,235,0.16), transparent 70%), linear-gradient(rgba(6,6,7,0.55), rgba(6,6,7,0.85));
   background-size: cover; background-position: center; background-repeat: no-repeat;
 }
@@ -268,16 +268,8 @@ html[dir="rtl"] .sector-pill { flex-direction: row-reverse; }
    specificity note at the top of assets/theme.css).
    ══════════════════════════════════════════════════════════════ */
 
-/* ── Hero: copy left, factual signal cards right ── */
-.city-hero--split .city-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: center;
-}
-.city-hero--split .city-page-title,
-.city-hero--split .city-hero-lead { text-align: left; margin-left: 0; margin-right: 0; }
-.city-hero--split .hero-actions { justify-content: flex-start; }
+/* ── Hero: centred, with the project strip running under it ── */
+.city-hero-copy { text-align: center; }
 
 .city-chip {
   display: inline-flex; align-items: center; gap: 8px;
@@ -290,12 +282,6 @@ html[dir="rtl"] .sector-pill { flex-direction: row-reverse; }
 .city-chip-dot {
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--blue); box-shadow: 0 0 0 3px rgba(59,130,246,.18);
-}
-
-.city-hero-shot img { display: block; width: 100%; height: auto; transform: scaleX(-1); }
-
-@media (min-width: 901px) {
-  .city-hero-shot img { width: 122%; max-width: 122%; margin-left: -22%; }
 }
 
 /* ── Numbered service cards ── */
@@ -377,10 +363,6 @@ html[data-theme="light"] .city-cta-band .svc-band-title { color: #fff; }
 html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,.62); }
 
 /* ── Responsive ── */
-@media (max-width: 900px) {
-  .city-hero--split .city-hero-grid { grid-template-columns: 1fr; }
-  .city-hero-shot { order: -1; }
-}
 @media (max-width: 560px) {
   .svc-num { font-size: 24px; top: 14px; right: 18px; }
 }
@@ -388,8 +370,6 @@ html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,
 /* RTL: the arrow and numbering flip with the document direction */
 [dir="rtl"] .svc-num { right: auto; left: 22px; }
 [dir="rtl"] .svc-card-more:hover svg { transform: translateX(-3px); }
-[dir="rtl"] .city-hero--split .city-page-title,
-[dir="rtl"] .city-hero--split .city-hero-lead,
 [dir="rtl"] .city-band .svc-band-title,
 [dir="rtl"] .city-band .svc-band-sub { text-align: right; }
 
@@ -434,26 +414,11 @@ html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,
 .step-t { display: block; font-size: 16px; font-weight: 650; margin-bottom: 8px; }
 .step-d { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
 
-/* ── Solo studio: two honest columns ── */
-.solo-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 18px; margin-top: 36px; text-align: left;
-}
-.solo-card {
-  padding: 28px 26px; border-radius: 18px;
-  border: 1px solid var(--border); background: var(--card);
-}
-.solo-card--limit { border-style: dashed; }
+/* Sole survivor of the "solo studio" block: the stack partial reuses it as a
+   column header. The grid, card and list rules went with that section. */
 .solo-card-h {
   display: block; font-size: 17px; font-weight: 650; margin-bottom: 16px;
 }
-.solo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.solo-list li {
-  display: flex; align-items: flex-start; gap: 11px;
-  font-size: 14.5px; line-height: 1.6; color: var(--muted);
-}
-.solo-list li svg { flex: none; margin-top: 4px; color: var(--blue); }
-.solo-card--limit .solo-list li svg { color: var(--muted2); }
 
 /* ── Budget drivers ── */
 .budget-grid {
@@ -469,61 +434,87 @@ html[data-theme="light"] .city-cta-band .svc-band-sub { color: rgba(255,255,255,
 
 /* ── Light mode ── */
 html[data-theme="light"] .step-card,
-html[data-theme="light"] .solo-card,
 html[data-theme="light"] .budget-item {
   background: #fff; border-color: rgba(17,24,39,.08);
   box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.05);
 }
-html[data-theme="light"] .solo-card--limit { border-style: dashed; box-shadow: none; }
 html[data-theme="light"] .step-d,
-html[data-theme="light"] .solo-list li,
 html[data-theme="light"] .budget-item-d { color: #4b5262; }
 /* The tech pills only ever sit inside .city-band, which stays dark in both themes. */
 
 /* ── RTL ── */
-[dir="rtl"] .solo-grid,
 [dir="rtl"] .budget-grid { text-align: right; }
-[dir="rtl"] .solo-list li { flex-direction: row-reverse; }
 
 /* ─── MARKET FIGURES ─────────────────────────────────────
-   Same meta bar the case study pages use for client / year /
-   scope (see adventure-keys.html); assets/theme.css already
-   carries its light-mode rules. --figures only enlarges the
-   value, since here it holds a headline number. */
-.cs-meta-bar {
-  border-top: 1px solid rgba(255,255,255,0.08);
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  padding: 24px 0; display: flex; align-items: center;
-  justify-content: space-between; gap: 24px; flex-wrap: wrap;
+   Was the flat meta bar the case study pages use for client /
+   year / scope. Rebuilt as three cards so each sourced figure
+   gets its own weight: the number counts up once the card
+   scrolls into view and the accent rule draws underneath it. */
+.fig-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 18px; margin-top: 8px;
 }
-.cs-meta-col { display: flex; flex-direction: column; gap: 4px; padding: 0 48px 0 0; }
-.cs-meta-col:first-child { padding-left: 0; }
-.cs-meta-label {
-  font-size: 10px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .14em; color: var(--muted2);
+.fig-card {
+  position: relative; overflow: hidden;
+  padding: 30px 28px 28px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color .3s ease, transform .3s cubic-bezier(.16,1,.3,1);
 }
-.cs-meta-value { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.85); }
-
-.cs-meta-bar--figures { align-items: flex-start; padding: 30px 0; }
-.cs-meta-bar--figures .cs-meta-col { flex: 1; min-width: 200px; padding-right: 32px; gap: 10px; }
-.cs-meta-bar--figures .cs-meta-value {
+.fig-card:hover { border-color: rgba(59,130,246,.32); transform: translateY(-4px); }
+/* Soft blue wash in the top corner, stronger on hover. */
+.fig-card::before {
+  content: ''; position: absolute; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px 200px at 100% 0%, rgba(59,130,246,.10), transparent 70%);
+  opacity: .7; transition: opacity .3s ease;
+}
+.fig-card:hover::before { opacity: 1; }
+.fig-card > * { position: relative; }
+.fig-value {
+  display: block;
   font-family: 'Satoshi', 'Inter', sans-serif;
-  font-size: clamp(32px, 4.4vw, 44px); font-weight: 700;
-  letter-spacing: -1.4px; line-height: 1; color: #fff;
+  font-size: clamp(34px, 4.4vw, 46px); font-weight: 700;
+  letter-spacing: -1.4px; line-height: 1;
+  background: linear-gradient(to bottom, #fff 35%, #93c5fd);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* Reserves the line box so the count-up cannot reflow the card. */
+  font-variant-numeric: tabular-nums;
 }
-.cs-meta-bar--figures .cs-meta-label {
+.fig-rule {
+  display: block; height: 2px; width: 46px;
+  margin: 16px 0 14px; border-radius: 2px;
+  background: linear-gradient(to right, var(--blue), rgba(59,130,246,0));
+  transform-origin: left center; transform: scaleX(0);
+}
+.reveal-group.visible .fig-rule { animation: lsDraw .7s cubic-bezier(.22,1,.36,1) .25s both; }
+.fig-label {
+  display: block;
   font-size: 13.5px; font-weight: 400; line-height: 1.6;
-  text-transform: none; letter-spacing: 0; color: var(--muted);
+  color: var(--muted);
 }
-html[data-theme="light"] .cs-meta-bar--figures .cs-meta-label { color: #4b5262; }
 
+/* ── Light mode ── */
+html[data-theme="light"] .fig-card {
+  background: #fff; border-color: rgba(17,24,39,.08);
+  box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.05);
+}
+html[data-theme="light"] .fig-value {
+  background: linear-gradient(to bottom, #111827 35%, #2563eb);
+  -webkit-background-clip: text; background-clip: text;
+}
+html[data-theme="light"] .fig-label { color: #4b5262; }
+
+@media (max-width: 900px) { .fig-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 700px) {
-  .cs-meta-bar--figures { gap: 26px; }
-  .cs-meta-bar--figures .cs-meta-col { flex: 1 1 100%; padding-right: 0; }
+  .fig-grid { grid-template-columns: 1fr; gap: 14px; }
+  .fig-card { padding: 24px 22px; }
 }
 
-[dir="rtl"] .cs-meta-col { padding: 0 0 0 48px; }
-[dir="rtl"] .cs-meta-bar--figures .cs-meta-col { padding-left: 32px; padding-right: 0; }
+/* ── RTL ── */
+[dir="rtl"] .fig-rule { transform-origin: right center; }
 
 /* ─── COMPARISON TABLE — Low-Cost vs Louiss Web Studio ──── */
 .vs-badge-wrap { display: flex; justify-content: center; }
@@ -574,10 +565,623 @@ html[data-theme="light"] .vs-head1 { background: rgba(17,24,39,0.05); color: #37
   .vs-table { min-width: 560px; }
 }
 
+/* ── Row-by-row spotlight on the studio column ──────
+   Each cell carries its own --sd delay inline so the highlight walks
+   down the column. Gated on .visible: the loop is infinite, and there
+   is no reason to composite it while the table is off screen. */
+.vs-table--cycle .vs-val2 { position: relative; }
+/* The overlay is the last child, so it would otherwise paint over the tick and
+   the label and mute them. Lift the real content above it. */
+.vs-table--cycle .vs-val2 > * { position: relative; z-index: 1; }
+.vs-table--cycle .vs-val2::after {
+  content: ''; position: absolute; inset: 0;
+  pointer-events: none; opacity: 0;
+  border-radius: inherit;
+  background: rgba(59,130,246,.16);
+  box-shadow: inset 0 0 0 1px rgba(59,130,246,.42);
+}
+.vs-table-wrap.visible .vs-table--cycle .vs-val2::after {
+  animation: lsSpotlight 13s ease-in-out infinite;
+  animation-delay: var(--sd, 0s);
+}
+html[data-theme="light"] .vs-table--cycle .vs-val2::after {
+  background: rgba(59,130,246,.13);
+  box-shadow: inset 0 0 0 1px rgba(59,130,246,.34);
+}
+
 /* ── RTL ── */
 [dir="rtl"] .vs-badge { flex-direction: row-reverse; }
 [dir="rtl"] .vs-row-label { text-align: right; }
 [dir="rtl"] .vs-val1, [dir="rtl"] .vs-val2 { flex-direction: row-reverse; text-align: right; }
+
+/* ══════════════════════════════════════════════════════════════
+   MOTION LAYER
+   Page-scoped on purpose. assets/site.css is shared with the nine
+   city pages and the homepage, so a rule added there would move
+   fifty pages at once; everything below stays in this file.
+
+   The hero runs on pure CSS that auto-plays at render — no JS
+   splits words at runtime. That is deliberate: the headline is the
+   LCP element, and the JS-driven per-word blur was already removed
+   from index.html for exactly that reason (see the heroTitleIn
+   note in assets/site.css). Baking the word spans into the
+   data-en/fr/ar attributes also means they survive a language
+   switch, which rewrites innerHTML wholesale.
+   ══════════════════════════════════════════════════════════════ */
+
+@keyframes lsWord {
+  from { opacity: 0; filter: blur(10px); transform: translateY(12px); }
+  to   { opacity: 1; filter: none;       transform: none; }
+}
+@keyframes lsRise {
+  from { opacity: 0; filter: blur(4px); transform: translateY(14px); }
+  to   { opacity: 1; filter: none;      transform: none; }
+}
+/* Cycles a soft blue highlight down the comparison rows. Drives an overlay's
+   opacity rather than the cell's own background-color, so the alternating
+   .vs-alt striping underneath survives the animation. */
+@keyframes lsSpotlight {
+  0%, 20%, 100% { opacity: 0; }
+  4%, 16%       { opacity: 1; }
+}
+/* Breathing ring on the "studio" chip dot. */
+@keyframes lsPing {
+  0%   { opacity: .5; transform: scale(1); }
+  70%  { opacity: 0;  transform: scale(2.6); }
+  100% { opacity: 0;  transform: scale(2.6); }
+}
+/* Accent rule under each figure, drawn on reveal. */
+@keyframes lsDraw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ─── Hero: word-by-word headline ──────────────────── */
+.city-page-title .w {
+  display: inline-block;
+  animation: lsWord .7s cubic-bezier(.22,1,.36,1) both;
+}
+.city-page-title .w:nth-child(1)  { animation-delay: .10s; }
+.city-page-title .w:nth-child(2)  { animation-delay: .17s; }
+.city-page-title .w:nth-child(3)  { animation-delay: .24s; }
+.city-page-title .w:nth-child(4)  { animation-delay: .31s; }
+.city-page-title .w:nth-child(5)  { animation-delay: .38s; }
+.city-page-title .w:nth-child(6)  { animation-delay: .45s; }
+.city-page-title .w:nth-child(7)  { animation-delay: .52s; }
+.city-page-title .w:nth-child(8)  { animation-delay: .59s; }
+.city-page-title .w:nth-child(n+9){ animation-delay: .66s; }
+/* A blur() over -webkit-background-clip:text blanks the gradient word on iOS
+   in-app browsers (Instagram/Facebook) — the same bug documented for the
+   homepage's blue "Clients". !important outranks the keyframe, so the accent
+   word still fades and slides in, it just never blurs. */
+.city-page-title .w.accent { filter: none !important; }
+
+/* ─── Hero: supporting elements rise in after the headline ─── */
+.city-hero .rise {
+  animation: lsRise .9s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: var(--d, 0s);
+}
+.city-chip-dot { position: relative; }
+.city-chip-dot::after {
+  content: ''; position: absolute; inset: 0;
+  border-radius: 50%; background: var(--blue);
+  animation: lsPing 2.4s cubic-bezier(0,0,.2,1) infinite;
+}
+
+/* ─── Staggered scroll reveal ───────────────────────
+   .reveal-group rides the existing IntersectionObserver in
+   assets/site-chrome.js (it still needs the .reveal hook), but the
+   group itself stays put and hands the motion to its children so
+   grid cards arrive one after another instead of as a slab. */
+.reveal.reveal-group { opacity: 1; transform: none; transition: none; }
+.reveal-group > * {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .62s cubic-bezier(.16,1,.3,1), transform .62s cubic-bezier(.16,1,.3,1);
+}
+.reveal-group.visible > * { opacity: 1; transform: none; }
+.reveal-group.visible > *:nth-child(1) { transition-delay: .00s; }
+.reveal-group.visible > *:nth-child(2) { transition-delay: .09s; }
+.reveal-group.visible > *:nth-child(3) { transition-delay: .18s; }
+.reveal-group.visible > *:nth-child(4) { transition-delay: .27s; }
+.reveal-group.visible > *:nth-child(5) { transition-delay: .36s; }
+.reveal-group.visible > *:nth-child(6) { transition-delay: .45s; }
+.reveal-group.visible > *:nth-child(7) { transition-delay: .54s; }
+.reveal-group.visible > *:nth-child(n+8) { transition-delay: .63s; }
+
+/* ─── Process: pipeline-style progress ──────────────
+   The fill's width is still driven by the step timer in JS; this only
+   restyles it, so the bar reads as something being filled rather than a
+   flat block growing. The lit leading edge is the whole point. */
+.process-step.active .step-progress-bar { height: 3px; }
+.process-step.active .step-progress-fill {
+  background: linear-gradient(to right, rgba(37,99,235,.35), var(--blue) 65%, #93c5fd);
+  box-shadow: 0 0 12px -1px rgba(59,130,246,.9);
+}
+.process-step.active::before { box-shadow: 0 0 18px -2px rgba(59,130,246,.85); }
+.process-step.active .step-num-circle { position: relative; }
+.process-step.active .step-num-circle::after {
+  content: ''; position: absolute; inset: -1px;
+  border-radius: 50%; border: 1px solid var(--blue);
+  animation: lsPing 2.8s cubic-bezier(0,0,.2,1) infinite;
+}
+
+/* ─── Card wash, matching the figure cards ──────────
+   Same radial highlight the .fig-card uses, so the service and project
+   cards pick up light from the same direction on hover. */
+.svc-card::after {
+  content: ''; position: absolute; inset: 0;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(420px 220px at 100% 0%, rgba(59,130,246,.12), transparent 70%);
+  transition: opacity .3s ease;
+}
+.svc-card:hover::after { opacity: 1; }
+.svc-card > * { position: relative; }
+
+/* ══════════════════════════════════════════════════════════════
+   BENTO — animated visuals
+   Each card illustrates the claim in its caption, and every visual
+   is pure CSS: a static size on each element plus a per-element
+   animation-delay ramp, no JS and no canvas. The stages are
+   aria-hidden, so assistive tech gets the caption and nothing else.
+
+   Nothing here asserts a figure the site cannot stand behind. The
+   SEO card shows this page's own real title, sitemap path and
+   schema type; the bars carry no numbers at all.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Connector line that fills left to right, then clears. */
+@keyframes lsPipeline {
+  0%   { opacity: 1; transform: scaleX(0); }
+  70%  { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+/* Checkmark popping in behind the fill. */
+@keyframes lsTick {
+  0%, 45%   { opacity: 0; transform: scale(.6); }
+  55%, 100% { opacity: 1; transform: none; }
+}
+/* Audio-meter style pulse for the speed bars. */
+@keyframes lsBeat {
+  0%, 100% { transform: scaleY(.28); }
+  8%       { transform: scaleY(1); }
+  45%      { transform: scaleY(.4); }
+}
+/* One-shot growth for the bars inside the phone frame. */
+@keyframes lsGrow {
+  0%       { transform: scaleY(.05); }
+  35%, 100%{ transform: scaleY(1); }
+}
+/* Row highlight travelling down a list. */
+@keyframes lsRowLight {
+  0%, 22%, 100% { background-color: rgba(255,255,255,.025); box-shadow: inset 0 0 0 1px rgba(59,130,246,0); }
+  4%, 18%       { background-color: rgba(59,130,246,.11);   box-shadow: inset 0 0 0 1px rgba(59,130,246,.45), 0 0 26px -10px rgba(59,130,246,.85); }
+}
+/* Ring drawing itself closed. --len is the circumference, set inline. */
+@keyframes lsRing {
+  from { stroke-dashoffset: var(--len); }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ─── Shell ─────────────────────────────────────────── */
+.bento-row { display: grid; gap: 18px; }
+.bento-row--2 { grid-template-columns: repeat(2, 1fr); }
+.bento-row--4 { grid-template-columns: repeat(4, 1fr); margin-top: 18px; }
+.bento-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  border-radius: 20px; border: 1px solid var(--border); background: var(--card);
+  transition: border-color .3s ease, transform .3s cubic-bezier(.16,1,.3,1);
+}
+.bento-card:hover { border-color: rgba(59,130,246,.3); transform: translateY(-4px); }
+.bento-card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(55% 60% at 15% 0%, rgba(59,130,246,.16), transparent 70%);
+  opacity: .75; transition: opacity .3s ease;
+}
+.bento-card:hover::before { opacity: 1; }
+.bento-stage {
+  position: relative; flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 26px 14px; min-height: 196px;
+}
+.bento-row--2 .bento-stage { min-height: 240px; }
+.bento-copy { position: relative; padding: 0 26px 26px; }
+.bento-t { display: block; font-size: 16px; font-weight: 650; color: #fff; margin-bottom: 7px; }
+.bento-d { margin: 0; font-size: 13.5px; line-height: 1.62; color: var(--muted); }
+
+/* ─── Card A: deploy pipeline + meter ───────────────── */
+.bp-wrap { width: 100%; max-width: 340px; }
+.bp-flow { position: relative; display: flex; align-items: center; justify-content: space-between; }
+.bp-track, .bp-fill { position: absolute; left: 12%; right: 12%; top: 50%; height: 1px; }
+.bp-track { background: rgba(255,255,255,.12); }
+.bp-fill {
+  transform-origin: left center;
+  background: linear-gradient(to right, #2563eb, #60a5fa, #dbeafe);
+  box-shadow: 0 0 12px rgba(59,130,246,.9);
+  animation: lsPipeline 3.6s cubic-bezier(.65,0,.35,1) infinite;
+}
+.bp-chip {
+  position: relative; display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px 5px 6px; border-radius: 999px;
+  background: #0a0a0c; border: 1px solid var(--border);
+  font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap;
+}
+.bp-chip--live { color: #fff; border-color: rgba(59,130,246,.5); }
+.bp-tick {
+  display: grid; place-items: center; flex: none;
+  width: 15px; height: 15px; border-radius: 50%;
+  background: rgba(255,255,255,.1); color: rgba(255,255,255,.75);
+}
+.bp-chip--live .bp-tick { background: var(--blue); color: #fff; }
+.bp-tick svg { animation: lsTick 3.6s ease-out infinite both; animation-delay: var(--td, 0s); }
+.bp-bars {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 3px;
+  height: 62px; margin-top: 30px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+.bp-bars i {
+  flex: 1; border-radius: 999px; transform-origin: center;
+  background: linear-gradient(to top, rgba(37,99,235,.35), rgba(147,197,253,.95));
+  animation: lsBeat 1.2s cubic-bezier(.2,.8,.3,1) infinite both;
+  animation-delay: var(--bd, 0s);
+}
+
+/* ─── Card B: this page's own SEO record ────────────── */
+.bl-wrap { width: 100%; }
+.bl-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 10px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--muted2);
+}
+.bl-badge {
+  padding: 3px 9px; border-radius: 999px;
+  background: rgba(255,255,255,.05); border: 1px solid var(--border);
+  letter-spacing: .04em; text-transform: none; font-weight: 600; color: var(--muted);
+}
+.bl-list { display: flex; flex-direction: column; gap: 8px; }
+.bl-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 11px;
+  border: 1px solid rgba(255,255,255,.06);
+  background: rgba(255,255,255,.025);
+  animation: lsRowLight 12s ease-in-out infinite;
+  animation-delay: var(--rd, 0s);
+}
+.bl-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex: none; }
+.bl-k { font-size: 12px; font-weight: 600; color: #e5e7eb; white-space: nowrap; }
+.bl-v {
+  margin-left: auto; min-width: 0;
+  font-size: 11.5px; color: var(--muted2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ─── Card C: SSL ring ──────────────────────────────── */
+.br-ring { position: relative; width: 116px; height: 116px; }
+.br-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.br-ring .br-bg { stroke: rgba(255,255,255,.08); }
+.br-ring .br-fg {
+  stroke: url(#bpGrad); stroke-linecap: round;
+  stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+  animation: lsRing 2.6s cubic-bezier(.22,1,.36,1) infinite alternate;
+}
+.br-mid {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px;
+}
+.br-mid svg { width: 19px; height: 19px; color: #93c5fd; }
+.br-mid span { font-size: 9.5px; font-weight: 700; letter-spacing: .13em; color: var(--muted2); }
+
+/* ─── Card D: language chips ────────────────────────── */
+.bg-langs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 210px; }
+.bg-lang {
+  padding: 7px 14px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.06);
+  background: rgba(255,255,255,.025);
+  font-size: 12.5px; font-weight: 600; color: #e5e7eb;
+  animation: lsRowLight 9s ease-in-out infinite;
+  animation-delay: var(--rd, 0s);
+}
+.bg-lang small { display: block; font-size: 9.5px; font-weight: 600; color: var(--muted2); letter-spacing: .1em; }
+.bg-lang--rtl { direction: rtl; font-family: 'Cairo', 'Inter', sans-serif; }
+
+/* ─── Card E: mobile-first frame ────────────────────── */
+.bm-phone {
+  width: 96px; height: 152px; border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.02);
+  padding: 13px 11px; display: flex; flex-direction: column; gap: 6px;
+  box-shadow: 0 0 34px -12px rgba(59,130,246,.75);
+}
+.bm-phone i {
+  display: block; border-radius: 3px; transform-origin: top center;
+  background: linear-gradient(to right, rgba(147,197,253,.85), rgba(37,99,235,.35));
+  animation: lsGrow 4.2s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--bd, 0s);
+}
+
+/* ─── Card F: speed meter ───────────────────────────── */
+.bs-meter { width: 100%; max-width: 190px; display: flex; flex-direction: column; gap: 13px; }
+.bs-line { display: flex; align-items: center; gap: 10px; }
+.bs-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--muted2); width: 30px; flex: none; }
+.bs-bar { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+.bs-bar b {
+  display: block; height: 100%; border-radius: 999px; transform-origin: left center;
+  background: linear-gradient(to right, #2563eb, #93c5fd);
+  box-shadow: 0 0 10px -1px rgba(59,130,246,.9);
+  animation: lsPipeline 4.4s cubic-bezier(.65,0,.35,1) infinite;
+  animation-delay: var(--bd, 0s);
+}
+
+/* ─── Light mode ────────────────────────────────────── */
+html[data-theme="light"] .bento-card {
+  background: #fff; border-color: rgba(17,24,39,.08);
+  box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 8px 24px rgba(17,24,39,.05);
+}
+html[data-theme="light"] .bento-t { color: #111827; }
+html[data-theme="light"] .bento-d { color: #4b5262; }
+html[data-theme="light"] .bp-chip { background: #fff; }
+html[data-theme="light"] .bp-tick { background: rgba(17,24,39,.08); color: #4b5262; }
+html[data-theme="light"] .bp-track { background: rgba(17,24,39,.12); }
+html[data-theme="light"] .bl-k { color: #111827; }
+html[data-theme="light"] .bg-lang { color: #111827; }
+html[data-theme="light"] .br-ring .br-bg { stroke: rgba(17,24,39,.09); }
+html[data-theme="light"] .bm-phone { border-color: rgba(17,24,39,.14); }
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .bento-row--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .bento-row--2, .bento-row--4 { grid-template-columns: 1fr; }
+  .bento-stage, .bento-row--2 .bento-stage { min-height: 176px; padding: 26px 20px 12px; }
+  .bento-copy { padding: 0 20px 22px; }
+}
+
+/* ─── RTL ───────────────────────────────────────────── */
+[dir="rtl"] .bp-fill,
+[dir="rtl"] .bs-bar b { transform-origin: right center; }
+[dir="rtl"] .bl-v { margin-left: 0; margin-right: auto; }
+
+
+/* ══════════════════════════════════════════════════════════════
+   PROJECT TYPES — tabbed showcase
+   One panel per kind of build. The right side of each panel is a
+   CSS browser mock-up, deliberately wider than its column so it
+   bleeds off the edge; it is illustrative wireframe only, never a
+   client's real screen, and carries no invented numbers.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Panel swapping in after a tab click. */
+@keyframes lsSwap {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tt-tabs {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px; margin: 0 0 34px;
+}
+.tt-tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  font-family: inherit; font-size: 14.5px; font-weight: 600;
+  color: var(--muted); cursor: pointer;
+  transition: border-color .22s ease, color .22s ease, background .22s ease, transform .22s cubic-bezier(.16,1,.3,1);
+}
+.tt-tab:hover { color: #fff; border-color: rgba(59,130,246,.35); transform: translateY(-2px); }
+.tt-tab svg { flex: none; opacity: .75; transition: opacity .22s ease; }
+.tt-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--blue), #2563eb);
+  border-color: transparent; color: #fff;
+  box-shadow: 0 8px 26px -10px rgba(37,99,235,.9);
+}
+.tt-tab[aria-selected="true"] svg { opacity: 1; }
+.tt-tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.tt-panel {
+  position: relative; overflow: hidden;
+  border-radius: 24px; border: 1px solid var(--border); background: var(--card);
+}
+.tt-panel::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 70% at 8% 0%, rgba(59,130,246,.16), transparent 70%);
+}
+/* display:grid below outranks the browser's own [hidden]{display:none}, so
+   without this the inactive panes stay in flow and all three stack up. */
+.tt-pane[hidden] { display: none; }
+.tt-pane {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 30px; align-items: center;
+  padding: 44px 0 44px 44px;
+  animation: lsSwap .26s cubic-bezier(.22,1,.36,1) both;
+}
+.tt-copy { min-width: 0; }
+.tt-h {
+  font-family: 'Satoshi', 'Inter', sans-serif;
+  font-size: 30px; font-weight: 700; color: #fff;
+  letter-spacing: -.8px; line-height: 1.15; margin: 0 0 14px;
+}
+.tt-d { margin: 0 0 22px; font-size: 15px; line-height: 1.7; color: var(--muted); }
+.tt-feats { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.tt-feats li {
+  display: flex; align-items: center; gap: 11px;
+  padding: 12px 15px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.06);
+  background: rgba(255,255,255,.025);
+  font-size: 14px; font-weight: 550; color: #e5e7eb;
+}
+.tt-feats svg { flex: none; color: var(--blue); }
+
+/* ── Browser mock-up shell ── */
+.tt-shot {
+  position: relative; min-width: 0;
+  /* Wider than the column on purpose, so it runs off the panel edge. */
+  width: 132%; max-width: 132%;
+}
+.mk {
+  border-radius: 14px 0 0 14px;
+  border: 1px solid rgba(255,255,255,.1); border-right: 0;
+  background: #0a0a0c; overflow: hidden;
+  box-shadow: -18px 24px 60px -30px rgba(0,0,0,.9);
+}
+.mk-bar {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,.07);
+  background: rgba(255,255,255,.028);
+}
+.mk-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.16); flex: none; }
+.mk-url {
+  margin-left: 6px; padding: 3px 11px; border-radius: 999px;
+  background: rgba(255,255,255,.05);
+  font-size: 9.5px; color: var(--muted2); letter-spacing: .02em;
+}
+.mk-body { padding: 15px; display: flex; flex-direction: column; gap: 11px; min-height: 258px; }
+
+/* shared mock atoms */
+.mk-line { display: block; height: 7px; border-radius: 3px; background: rgba(255,255,255,.1); }
+.mk-line--accent { background: linear-gradient(to right, rgba(59,130,246,.85), rgba(59,130,246,.2)); }
+.mk-btn {
+  display: inline-block; padding: 6px 14px; border-radius: 7px;
+  background: linear-gradient(135deg, var(--blue), #2563eb);
+  font-size: 9.5px; font-weight: 700; color: #fff;
+}
+.mk-card { border-radius: 9px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.03); padding: 11px; }
+
+/* 1 — showcase site */
+.mk-hero { border-radius: 10px; background: linear-gradient(135deg, rgba(37,99,235,.28), rgba(59,130,246,.06)); padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.mk-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.mk-contact { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 9px; border: 1px solid rgba(59,130,246,.3); background: rgba(59,130,246,.08); padding: 10px 13px; }
+
+/* 2 — e-commerce */
+.mk-shopbar { display: flex; align-items: center; justify-content: space-between; }
+.mk-cart {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03);
+  font-size: 9.5px; font-weight: 700; color: #e5e7eb;
+  animation: lsRowLight 6s ease-in-out infinite;
+}
+.mk-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.mk-prod { border-radius: 9px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.03); overflow: hidden; }
+.mk-prod span { display: block; height: 46px; background: linear-gradient(135deg, rgba(59,130,246,.3), rgba(147,197,253,.08)); }
+.mk-prod i { display: block; height: 5px; margin: 8px; border-radius: 3px; background: rgba(255,255,255,.14); }
+.mk-checkout { border-radius: 9px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.03); padding: 11px 13px; display: flex; flex-direction: column; gap: 9px; }
+.mk-progress { height: 5px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.mk-progress b {
+  display: block; height: 100%; border-radius: 999px; transform-origin: left center;
+  background: linear-gradient(to right, #2563eb, #93c5fd);
+  box-shadow: 0 0 10px -1px rgba(59,130,246,.9);
+  animation: lsPipeline 4s cubic-bezier(.65,0,.35,1) infinite;
+}
+
+/* 3 — custom build */
+.mk-app { display: grid; grid-template-columns: 62px 1fr; gap: 11px; }
+.mk-side { display: flex; flex-direction: column; gap: 7px; padding-right: 11px; border-right: 1px solid rgba(255,255,255,.07); }
+.mk-side i { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); }
+.mk-side i:first-child { background: rgba(59,130,246,.75); }
+.mk-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mk-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mk-chart { display: flex; align-items: flex-end; gap: 4px; height: 66px; padding: 9px; border-radius: 9px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.03); }
+.mk-chart i {
+  flex: 1; border-radius: 3px 3px 0 0; transform-origin: bottom center;
+  background: linear-gradient(to top, rgba(37,99,235,.4), rgba(147,197,253,.9));
+  animation: lsGrow 4.6s cubic-bezier(.22,1,.36,1) infinite both;
+  animation-delay: var(--bd, 0s);
+}
+.mk-rows { display: flex; flex-direction: column; gap: 6px; }
+.mk-rows div {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  border: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.025);
+  animation: lsRowLight 10s ease-in-out infinite;
+  animation-delay: var(--rd, 0s);
+}
+
+/* ── Light mode ── */
+html[data-theme="light"] .tt-panel,
+html[data-theme="light"] .tt-tab {
+  background: #fff; border-color: rgba(17,24,39,.08);
+}
+html[data-theme="light"] .tt-panel { box-shadow: 0 1px 2px rgba(17,24,39,.04), 0 10px 30px rgba(17,24,39,.06); }
+html[data-theme="light"] .tt-tab { color: #4b5262; }
+html[data-theme="light"] .tt-tab:hover { color: #111827; }
+/* Needs the background repeated: html[data-theme="light"] .tt-tab above is more
+   specific than .tt-tab[aria-selected="true"], so it was painting the active
+   pill white and hiding its white label. */
+html[data-theme="light"] .tt-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, var(--blue), #2563eb);
+  color: #fff; border-color: transparent;
+}
+html[data-theme="light"] .tt-h { color: #111827; }
+html[data-theme="light"] .tt-d { color: #4b5262; }
+html[data-theme="light"] .tt-feats li { color: #111827; border-color: rgba(17,24,39,.08); background: rgba(17,24,39,.02); }
+/* The mock-up stays a dark screenshot in both themes, the way a real
+   screenshot of a dark UI would. */
+
+/* ── Responsive ── */
+@media (max-width: 1000px) {
+  .tt-pane { grid-template-columns: 1fr; padding: 34px 28px; gap: 26px; }
+  .tt-shot { width: 100%; max-width: 100%; }
+  .mk { border-radius: 14px; border-right: 1px solid rgba(255,255,255,.1); }
+}
+@media (max-width: 700px) {
+  .tt-tabs { gap: 8px; margin-bottom: 26px; }
+  .tt-tab { padding: 9px 14px; font-size: 13.5px; }
+  .tt-pane { padding: 26px 20px; }
+  .tt-h { font-size: 24px; }
+  .mk-body { min-height: 0; padding: 12px; gap: 9px; }
+  .mk-grid4 { grid-template-columns: repeat(2, 1fr); }
+  .tt-feats li { font-size: 13.5px; padding: 10px 13px; }
+}
+
+/* ── RTL ── */
+[dir="rtl"] .tt-pane { padding: 44px 44px 44px 0; }
+[dir="rtl"] .mk { border-radius: 0 14px 14px 0; border-right: 1px solid rgba(255,255,255,.1); border-left: 0; }
+[dir="rtl"] .mk-url { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] .mk-side { padding-right: 0; padding-left: 11px; border-right: 0; border-left: 1px solid rgba(255,255,255,.07); }
+[dir="rtl"] .mk-progress b { transform-origin: right center; }
+@media (max-width: 1000px) {
+  [dir="rtl"] .tt-pane { padding: 34px 28px; }
+  [dir="rtl"] .mk { border-radius: 14px; }
+}
+
+/* ─── Reduced motion ────────────────────────────────
+   Entrance animations are removed rather than shortened, and the
+   ambient loops (sheen, ping, spotlight) stop entirely — they are
+   decorative and nothing depends on them finishing. */
+@media (prefers-reduced-motion: reduce) {
+  .city-page-title .w,
+  .city-hero .rise {
+    animation: none;
+    opacity: 1; filter: none; transform: none;
+  }
+  .city-chip-dot::after,
+  .process-step.active .step-num-circle::after,
+  .vs-table-wrap.visible .vs-table--cycle .vs-val2::after { animation: none; }
+  .city-chip-dot::after,
+  .process-step.active .step-num-circle::after { display: none; }
+  .reveal-group > * { transition-delay: 0s !important; }
+  /* The rule is drawn by an animation, so without it the element would sit
+     at its scaleX(0) start state and never appear. */
+  .reveal-group.visible .fig-rule { animation: none; transform: scaleX(1); }
+
+  /* Bento visuals: stopped, and parked in their finished state. Several of
+     these start at scale 0 or fully dash-offset, so switching the animation
+     off without also resting them would leave empty cards. */
+  .bl-row, .bg-lang, .bp-bars i { animation: none; }
+  .bp-fill, .bs-bar b { animation: none; transform: scaleX(1); }
+  .bp-tick svg, .bm-phone i { animation: none; opacity: 1; transform: none; }
+  .br-ring .br-fg { animation: none; stroke-dashoffset: 0; }
+  .mk-cart, .mk-chart i, .mk-rows div { animation: none; }
+  .mk-progress b { animation: none; transform: scaleX(1); }
+  .tt-pane { animation: none; }
+
+}
 </style>
 
 <!-- Structured data: ProfessionalService covering Morocco as a whole (the nine
@@ -799,38 +1403,62 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="city-hero city-hero--split">
+<section class="city-hero">
   <div class="glow-circle glow-c" style="opacity:0.13; width:700px; height:700px; --glow-peak:0.817; --glow-k:2.63;"></div>
   <div class="container">
-    <div class="city-hero-grid">
-
-      <div class="city-hero-copy">
-        <div class="city-chip reveal">
-          <span class="city-chip-dot"></span>
-          <span data-en="Studio · Morocco" data-fr="Studio · Maroc" data-ar="استوديو · المغرب">Studio · Maroc</span>
-        </div>
-
-        <h1 class="city-page-title reveal"
-          data-en="Website design across <span class='accent'>Morocco</span>"
-          data-fr="Création de site web au <span class='accent'>Maroc</span>"
-          data-ar="إنشاء موقع ويب في <span class='accent'>المغرب</span>">Création de site web au <span class="accent">Maroc</span></h1>
-
-        <p class="city-hero-lead reveal"
-          data-en="An independent studio, not a thirty-person agency. You talk to the person who designs your site and writes its code, from the first call to launch, so nothing gets lost between the brief and the finished product."
-          data-fr="Un studio indépendant, pas une agence de trente personnes. Vous parlez à la personne qui conçoit votre site et qui écrit son code, du premier appel à la mise en ligne : rien ne se perd entre le brief et le résultat."
-          data-ar="استوديو مستقل، وليس وكالة من ثلاثين شخصاً. أنت تتحدث مباشرة إلى من يصمم موقعك ويكتب شيفرته، من المكالمة الأولى إلى الإطلاق: لا شيء يضيع بين الفكرة والنتيجة.">Un studio indépendant, pas une agence de trente personnes. Vous parlez à la personne qui conçoit votre site et qui écrit son code, du premier appel à la mise en ligne : rien ne se perd entre le brief et le résultat.</p>
-
-        <div class="hero-actions reveal">
-          <a href="https://wa.me/212716490397" data-wa-type="generic" class="btn-primary" target="_blank" rel="noopener" data-en="Tell us about your project" data-fr="Parlez-nous de votre projet" data-ar="أخبرنا عن مشروعك">Parlez-nous de votre projet</a>
-          <a href="/projects" class="btn-secondary" data-en="View our work" data-fr="Voir nos réalisations" data-ar="شاهد أعمالنا">Voir nos réalisations</a>
-        </div>
+    <div class="city-hero-copy">
+      <div class="city-chip rise">
+        <span class="city-chip-dot"></span>
+        <span data-en="Studio · Morocco" data-fr="Studio · Maroc" data-ar="استوديو · المغرب">Studio · Maroc</span>
       </div>
 
-      <div class="city-hero-shot reveal">
-        <img src="./assets/images/hero mockup img site maroc.webp" width="1024" height="680" loading="eager" decoding="async"
-             alt="Aperçu d'un site web avec les outils de performance et sécurité utilisés : GTmetrix, HTTPS, SEO">
-      </div>
+      <!-- Each word is its own .w span so the headline can blur in one word at
+           a time. The spans live inside the data-* attributes because a
+           language switch replaces innerHTML wholesale (site-chrome.js), and
+           because splitting in JS would push back LCP on the biggest element
+           on the page. -->
+      <h1 class="city-page-title"
+        data-en="<span class='w'>Website</span> <span class='w'>design</span> <span class='w'>across</span> <span class='w accent'>Morocco</span>"
+        data-fr="<span class='w'>Création</span> <span class='w'>de</span> <span class='w'>site</span> <span class='w'>web</span> <span class='w'>au</span> <span class='w accent'>Maroc</span>"
+        data-ar="<span class='w'>إنشاء</span> <span class='w'>موقع</span> <span class='w'>ويب</span> <span class='w'>في</span> <span class='w accent'>المغرب</span>"><span class="w">Création</span> <span class="w">de</span> <span class="w">site</span> <span class="w">web</span> <span class="w">au</span> <span class="w accent">Maroc</span></h1>
 
+      <p class="city-hero-lead rise" style="--d:.55s"
+        data-en="An independent studio, not a thirty-person agency. You talk to the person who designs your site and writes its code, from the first call to launch, so nothing gets lost between the brief and the finished product."
+        data-fr="Un studio indépendant, pas une agence de trente personnes. Vous parlez à la personne qui conçoit votre site et qui écrit son code, du premier appel à la mise en ligne : rien ne se perd entre le brief et le résultat."
+        data-ar="استوديو مستقل، وليس وكالة من ثلاثين شخصاً. أنت تتحدث مباشرة إلى من يصمم موقعك ويكتب شيفرته، من المكالمة الأولى إلى الإطلاق: لا شيء يضيع بين الفكرة والنتيجة.">Un studio indépendant, pas une agence de trente personnes. Vous parlez à la personne qui conçoit votre site et qui écrit son code, du premier appel à la mise en ligne : rien ne se perd entre le brief et le résultat.</p>
+
+      <div class="hero-actions rise" style="--d:.68s">
+        <a href="https://wa.me/212716490397" data-wa-type="generic" class="btn-primary" target="_blank" rel="noopener" data-en="Tell us about your project" data-fr="Parlez-nous de votre projet" data-ar="أخبرنا عن مشروعك">Parlez-nous de votre projet</a>
+        <a href="/projects" class="btn-secondary" data-en="View our work" data-fr="Voir nos réalisations" data-ar="شاهد أعمالنا">Voir nos réalisations</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project strip, full-bleed outside the container. Same component as the
+       homepage hero (.hero-bottom-mockups in assets/site.css, light-mode rules
+       in assets/theme.css), so it inherits the edge fades, the RTL direction
+       flip and the slower reduced-motion timing for free. The second set is the
+       duplicate the 48s loop scrolls into; it is aria-hidden so screen readers
+       hear each preview once. Every image is lazy here, unlike the homepage,
+       so nothing competes with the headline for LCP. -->
+  <div class="hero-bottom-mockups">
+    <div class="hero-bmock-track">
+        <div class="hero-bmock-item"><img src="./assets/images/card-1.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 1" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item"><img src="./assets/images/card-2.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 2" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item"><img src="./assets/images/card-3.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 3" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item"><img src="./assets/images/card-4.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 4" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item"><img src="./assets/images/card-5.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 5" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item"><img src="./assets/images/card 6.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 6" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item"><img src="./assets/images/card 8.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 8" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item"><img src="./assets/images/card-7.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 7" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-1.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 1" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-2.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 2" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-3.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 3" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-4.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 4" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-5.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 5" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card 6.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 6" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card 8.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 8" width="650" height="368" loading="lazy" decoding="async"></div>
+        <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-7.webp" alt="Aperçu de site web réalisé par Louiss Web Studio : visuel 7" width="650" height="368" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -851,24 +1479,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-fr="Le Maroc est aujourd'hui l'un des marchés les plus connectés du continent. La quasi-totalité des personnes qui cherchent un prestataire comme vous le font depuis un téléphone — et une page Facebook ne suffit plus à installer la confiance avant le premier appel."
       data-ar="المغرب اليوم من أكثر الأسواق اتصالاً في القارة. معظم من يبحثون عن مزوّد مثلك يفعلون ذلك من هواتفهم — وصفحة فيسبوك لم تعد كافية لبناء الثقة قبل المكالمة الأولى.">Le Maroc est aujourd'hui l'un des marchés les plus connectés du continent. La quasi-totalité des personnes qui cherchent un prestataire comme vous le font depuis un téléphone — et une page Facebook ne suffit plus à installer la confiance avant le premier appel.</p>
 
-    <div class="cs-meta-bar cs-meta-bar--figures reveal">
-      <div class="cs-meta-col">
-        <span class="cs-meta-value" data-en="92.2%" data-fr="92,2 %" data-ar="92,2 %">92,2 %</span>
-        <span class="cs-meta-label"
+    <div class="fig-grid reveal reveal-group">
+      <div class="fig-card">
+        <span class="fig-value" data-count data-en="92.2%" data-fr="92,2 %" data-ar="92,2 %">92,2 %</span>
+        <span class="fig-rule" aria-hidden="true"></span>
+        <span class="fig-label"
           data-en="of the Moroccan population were internet users in October 2025"
           data-fr="de la population marocaine utilisait internet en octobre 2025"
           data-ar="من سكان المغرب كانوا يستعملون الإنترنت في أكتوبر 2025">de la population marocaine utilisait internet en octobre 2025</span>
       </div>
-      <div class="cs-meta-col">
-        <span class="cs-meta-value" data-en="35.5M" data-fr="35,5 M" data-ar="35,5 M">35,5 M</span>
-        <span class="cs-meta-label"
+      <div class="fig-card">
+        <span class="fig-value" data-count data-en="35.5M" data-fr="35,5 M" data-ar="35,5 M">35,5 M</span>
+        <span class="fig-rule" aria-hidden="true"></span>
+        <span class="fig-label"
           data-en="internet users in Morocco, around 749 000 more than a year earlier"
           data-fr="d'internautes au Maroc, soit environ 749 000 de plus qu'un an plus tôt"
           data-ar="مستخدم إنترنت في المغرب، بزيادة نحو 749 ألفاً عن السنة السابقة">d'internautes au Maroc, soit environ 749 000 de plus qu'un an plus tôt</span>
       </div>
-      <div class="cs-meta-col">
-        <span class="cs-meta-value" data-en="+48%" data-fr="+48 %" data-ar="+48 %">+48 %</span>
-        <span class="cs-meta-label"
+      <div class="fig-card">
+        <span class="fig-value" data-count data-en="+48%" data-fr="+48 %" data-ar="+48 %">+48 %</span>
+        <span class="fig-rule" aria-hidden="true"></span>
+        <span class="fig-label"
           data-en="mobile data used per customer in a year, now above 60 GB a month"
           data-fr="de data mobile consommée par client en un an, désormais au-dessus de 60 Go par mois"
           data-ar="زيادة في استهلاك البيانات المتنقلة لكل عميل في سنة، بما يتجاوز 60 غيغابايت شهرياً">de data mobile consommée par client en un an, désormais au-dessus de 60 Go par mois</span>
@@ -899,7 +1530,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-fr="Des outils standards et largement utilisés, pas des technologies exotiques. N'importe quel développeur peut reprendre votre site plus tard, et c'est bien l'objectif."
       data-ar="أدوات معيارية وواسعة الاستعمال، لا تقنيات غريبة. أي مطوّر يمكنه استلام موقعك لاحقاً، وهذا هو المقصود.">Des outils standards et largement utilisés, pas des technologies exotiques. N'importe quel développeur peut reprendre votre site plus tard, et c'est bien l'objectif.</p>
 
-    <div class="reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:start;text-align:left;">
+    <!-- reveal-group staggers the four columns in one after another. Only
+         creation-site-web-maroc.html defines that class today (its motion
+         layer is page-scoped), so on the other pages carrying this partial
+         the class is inert and .reveal alone still drives the section. -->
+    <div class="reveal reveal-group" style="display:grid;grid-template-columns:repeat(4,1fr);gap:28px;align-items:start;text-align:left;">
       <div>
         <span class="solo-card-h" style="padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border);" data-en="Frontend" data-fr="Frontend" data-ar="الواجهة الأمامية">Frontend</span>
         <div style="display:flex;flex-direction:column;gap:10px;">
@@ -1091,107 +1726,132 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-fr="La plupart des projets au Maroc entrent dans l'une de ces trois catégories. Si le vôtre n'y rentre pas, dites-le : nous vous dirons honnêtement si nous sommes le bon interlocuteur."
       data-ar="معظم المشاريع في المغرب تندرج ضمن إحدى هذه الفئات الثلاث. إن لم يكن مشروعك كذلك، أخبرنا: سنقول لك بصراحة إن كنا الجهة المناسبة.">La plupart des projets au Maroc entrent dans l'une de ces trois catégories. Si le vôtre n'y rentre pas, dites-le : nous vous dirons honnêtement si nous sommes le bon interlocuteur.</p>
 
-    <div class="svc-grid svc-grid--numbered">
-      <div class="svc-card reveal">
-        <span class="svc-num" aria-hidden="true">01</span>
-        <h3 class="svc-card-title" data-en="Showcase site" data-fr="Site vitrine" data-ar="موقع تعريفي">Site vitrine</h3>
-        <p class="svc-card-desc"
-          data-en="Your digital business card. Built for professionals who close on the phone or in a meeting: the site has to establish credibility, answer the obvious questions, and make getting in touch effortless."
-          data-fr="Votre carte de visite digitale. Pensé pour les pros qui concluent au téléphone ou en rendez-vous : le site doit installer la crédibilité, répondre aux questions évidentes et rendre la prise de contact immédiate."
-          data-ar="بطاقتك التعريفية الرقمية. مصمم للمهنيين الذين يبرمون الصفقات عبر الهاتف أو في اللقاءات: على الموقع أن يبني المصداقية ويجيب عن الأسئلة البديهية ويجعل التواصل فورياً.">Votre carte de visite digitale. Pensé pour les pros qui concluent au téléphone ou en rendez-vous : le site doit installer la crédibilité, répondre aux questions évidentes et rendre la prise de contact immédiate.</p>
-        <a href="/creation-site-vitrine-maroc" class="btn-secondary svc-card-cta" data-en="See what is included" data-fr="Voir ce qui est inclus" data-ar="اطّلع على ما يشمله">Voir ce qui est inclus</a>
-      </div>
-      <div class="svc-card reveal" style="transition-delay:.06s">
-        <span class="svc-num" aria-hidden="true">02</span>
-        <h3 class="svc-card-title" data-en="E-commerce site" data-fr="Site e-commerce" data-ar="متجر إلكتروني">Site e-commerce</h3>
-        <p class="svc-card-desc"
-          data-en="Selling online, around the clock. Catalogue, product pages, a purchase journey that does not lose people at checkout, and a back office you can actually run yourself."
-          data-fr="Vendre en ligne, 24h/24. Catalogue, fiches produits, un parcours d'achat qui ne perd personne au moment de payer, et un back-office que vous pouvez réellement gérer vous-même."
-          data-ar="البيع عبر الإنترنت على مدار الساعة. كتالوج وصفحات منتجات ورحلة شراء لا تُفقد العميل عند الدفع، ولوحة تحكم يمكنك إدارتها بنفسك فعلاً.">Vendre en ligne, 24h/24. Catalogue, fiches produits, un parcours d'achat qui ne perd personne au moment de payer, et un back-office que vous pouvez réellement gérer vous-même.</p>
-        <a href="/creation-site-e-commerce-maroc" class="btn-secondary svc-card-cta" data-en="How we build it" data-fr="Comment nous le construisons" data-ar="كيف ننجزه">Comment nous le construisons</a>
-      </div>
-      <div class="svc-card reveal" style="transition-delay:.12s">
-        <span class="svc-num" aria-hidden="true">03</span>
-        <h3 class="svc-card-title" data-en="Custom build" data-fr="Site sur mesure" data-ar="موقع حسب الطلب">Site sur mesure</h3>
-        <p class="svc-card-desc"
-          data-en="Web apps, back offices and specific integrations: online booking, property management, client areas, dashboards. For businesses with a real flow to automate rather than a brochure to publish."
-          data-fr="Applications web, back-office et intégrations spécifiques : réservation en ligne, gestion de biens, espace client, tableau de bord. Pour les activités qui ont un vrai flux à automatiser, pas une plaquette à publier."
-          data-ar="تطبيقات ويب ولوحات إدارة وتكاملات خاصة: الحجز عبر الإنترنت، إدارة العقارات، فضاء العملاء، لوحات المعلومات. لأنشطة لديها تدفق حقيقي للأتمتة، لا مجرد كتيّب للنشر.">Applications web, back-office et intégrations spécifiques : réservation en ligne, gestion de biens, espace client, tableau de bord. Pour les activités qui ont un vrai flux à automatiser, pas une plaquette à publier.</p>
-        <a href="/el-majdoub" class="btn-secondary svc-card-cta" data-en="See a custom project" data-fr="Voir un projet sur mesure" data-ar="شاهد مشروعاً حسب الطلب">Voir un projet sur mesure</a>
-      </div>
+    <div class="tt-tabs reveal" role="tablist" aria-label="Types de site">
+        <button type="button" class="tt-tab" role="tab" id="tt-tab-vitrine" aria-controls="tt-pane-vitrine" aria-selected="true" tabindex="0">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-en="Showcase site" data-fr="Site vitrine" data-ar="موقع تعريفي">Site vitrine</span>
+        </button>
+        <button type="button" class="tt-tab" role="tab" id="tt-tab-ecommerce" aria-controls="tt-pane-ecommerce" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-en="E-commerce site" data-fr="Site e-commerce" data-ar="متجر إلكتروني">Site e-commerce</span>
+        </button>
+        <button type="button" class="tt-tab" role="tab" id="tt-tab-surmesure" aria-controls="tt-pane-surmesure" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span data-en="Custom build" data-fr="Site sur mesure" data-ar="موقع حسب الطلب">Site sur mesure</span>
+        </button>
     </div>
-  </div>
-</section>
 
-<!-- ════ INDEPENDENT STUDIO vs AGENCY ════ -->
-<section class="svc-section" id="studio">
-  <div class="container">
-    <div class="section-label section-label--center reveal" style="justify-content:center;">
-      <span class="section-label-dot"></span>
-      <span data-en="Independent studio" data-fr="Studio indépendant" data-ar="استوديو مستقل">Studio indépendant</span>
-    </div>
-    <h2 class="svc-band-title reveal"
-      data-en="A studio, <em>not</em> an agency"
-      data-fr="Un studio, <em>pas</em> une agence"
-      data-ar="استوديو، <em>وليس</em> وكالة">Un studio, <em>pas</em> une agence</h2>
-    <p class="svc-band-sub reveal"
-      data-en="Worth saying plainly, because it changes how the project runs — in your favour on most points, and against you on one."
-      data-fr="Autant le dire clairement, parce que cela change la façon dont le projet se déroule : en votre faveur sur la plupart des points, et en votre défaveur sur un seul."
-      data-ar="من الأفضل قول ذلك بوضوح، لأنه يغيّر طريقة سير المشروع: لصالحك في معظم النقاط، وضدك في نقطة واحدة.">Autant le dire clairement, parce que cela change la façon dont le projet se déroule : en votre faveur sur la plupart des points, et en votre défaveur sur un seul.</p>
-
-    <div class="solo-grid">
-      <div class="solo-card reveal">
-        <span class="solo-card-h" data-en="What you gain" data-fr="Ce que vous y gagnez" data-ar="ما تكسبه">Ce que vous y gagnez</span>
-        <ul class="solo-list">
-          <li>
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-en="One person from start to finish. The person who takes your brief is the person who designs the screens and writes the code — nothing is relayed through a project manager and reinterpreted along the way."
-                  data-fr="Un seul interlocuteur du début à la fin. La personne qui prend votre brief est celle qui dessine les écrans et écrit le code : rien ne transite par un chef de projet pour être réinterprété en chemin."
-                  data-ar="متحدث واحد من البداية إلى النهاية. من يتلقى طلبك هو نفسه من يصمم الشاشات ويكتب الشيفرة: لا شيء يمر عبر مدير مشروع ليُعاد تفسيره.">Un seul interlocuteur du début à la fin. La personne qui prend votre brief est celle qui dessine les écrans et écrit le code : rien ne transite par un chef de projet pour être réinterprété en chemin.</span>
-          </li>
-          <li>
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-en="A more controlled cost. You are not paying for a sales team, an account manager and an open-plan office on top of your website."
-                  data-fr="Un coût plus maîtrisé. Vous ne payez pas, en plus de votre site, une équipe commerciale, un account manager et des bureaux."
-                  data-ar="تكلفة أكثر انضباطاً. أنت لا تدفع، إضافة إلى موقعك، ثمن فريق مبيعات ومدير حسابات ومكاتب.">Un coût plus maîtrisé. Vous ne payez pas, en plus de votre site, une équipe commerciale, un account manager et des bureaux.</span>
-          </li>
-          <li>
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-en="Decisions in hours, not in meetings. A change of direction mid-project does not need to go around a committee first."
-                  data-fr="Des décisions en quelques heures, pas en réunions. Un changement de cap en cours de projet n'a pas besoin de passer par un comité."
-                  data-ar="قرارات في ساعات، لا في اجتماعات. تغيير الاتجاه أثناء المشروع لا يحتاج المرور على لجنة.">Des décisions en quelques heures, pas en réunions. Un changement de cap en cours de projet n'a pas besoin de passer par un comité.</span>
-          </li>
-          <li>
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-en="Someone who still knows your site a year later, rather than a team that has since rotated twice."
-                  data-fr="Quelqu'un qui connaît encore votre site un an plus tard, plutôt qu'une équipe qui a changé deux fois entre-temps."
-                  data-ar="شخص لا يزال يعرف موقعك بعد سنة، بدل فريق تغيّر مرتين في الأثناء.">Quelqu'un qui connaît encore votre site un an plus tard, plutôt qu'une équipe qui a changé deux fois entre-temps.</span>
-          </li>
-        </ul>
+    <div class="tt-panel reveal">
+      <div class="tt-pane" role="tabpanel" id="tt-pane-vitrine" aria-labelledby="tt-tab-vitrine">
+        <div class="tt-copy">
+          <h3 class="tt-h" data-en="Showcase site" data-fr="Site vitrine" data-ar="موقع تعريفي">Site vitrine</h3>
+          <p class="tt-d" data-en="Your digital business card. Built for professionals who close on the phone or in a meeting: the site has to establish credibility, answer the obvious questions, and make getting in touch effortless." data-fr="Votre carte de visite digitale. Pensé pour les pros qui concluent au téléphone ou en rendez-vous : le site doit installer la crédibilité, répondre aux questions évidentes et rendre la prise de contact immédiate." data-ar="بطاقتك التعريفية الرقمية. مصمم للمهنيين الذين يبرمون الصفقات عبر الهاتف أو في اللقاءات: على الموقع أن يبني المصداقية ويجيب عن الأسئلة البديهية ويجعل التواصل فورياً.">Votre carte de visite digitale. Pensé pour les pros qui concluent au téléphone ou en rendez-vous : le site doit installer la crédibilité, répondre aux questions évidentes et rendre la prise de contact immédiate.</p>
+          <ul class="tt-feats">
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Credibility from the first screen" data-fr="Crédibilité installée dès le premier écran" data-ar="مصداقية من الشاشة الأولى">Crédibilité installée dès le premier écran</span></li>
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="The obvious questions, already answered" data-fr="Les questions évidentes, déjà répondues" data-ar="الأسئلة البديهية، مُجاب عنها">Les questions évidentes, déjà répondues</span></li>
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Getting in touch, immediate" data-fr="Prise de contact immédiate" data-ar="تواصل فوري">Prise de contact immédiate</span></li>
+          </ul>
+          <a href="/creation-site-vitrine-maroc" class="btn-primary" data-en="See what is included" data-fr="Voir ce qui est inclus" data-ar="اطّلع على ما يشمله">Voir ce qui est inclus</a>
+        </div>
+        <div class="tt-shot" aria-hidden="true">
+          <div class="mk">
+            <div class="mk-bar">
+              <span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span>
+              <span class="mk-url">votre-cabinet.ma</span>
+            </div>
+            <div class="mk-body">
+              <div class="mk-hero">
+                <span class="mk-line mk-line--accent" style="width:58%"></span>
+                <span class="mk-line" style="width:76%;height:5px"></span>
+                <span class="mk-btn">Nous contacter</span>
+              </div>
+              <div class="mk-row3">
+                <div class="mk-card"><span class="mk-line" style="width:70%"></span><span class="mk-line" style="width:90%;height:5px;margin-top:7px"></span></div>
+                <div class="mk-card"><span class="mk-line" style="width:64%"></span><span class="mk-line" style="width:86%;height:5px;margin-top:7px"></span></div>
+                <div class="mk-card"><span class="mk-line" style="width:74%"></span><span class="mk-line" style="width:82%;height:5px;margin-top:7px"></span></div>
+              </div>
+              <div class="mk-contact">
+                <span class="mk-line mk-line--accent" style="width:38%"></span>
+                <span class="mk-btn">+212</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="solo-card solo-card--limit reveal" style="transition-delay:.08s">
-        <span class="solo-card-h" data-en="Where the limit is" data-fr="Où est la limite" data-ar="أين تكمن الحدود">Où est la limite</span>
-        <ul class="solo-list">
-          <li>
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.6v3.8M6 8.8v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2"/></svg>
-            <span data-en="A studio this size does not replace a thirty-person agency. A project needing a dedicated team on parallel tracks for a year is not one we would take on, and we would rather say so at the first call than halfway through."
-                  data-fr="Un studio de cette taille ne remplace pas une agence de trente personnes. Un projet qui demande une équipe dédiée sur plusieurs chantiers parallèles pendant un an, nous ne le prenons pas — et nous préférons le dire au premier appel plutôt qu'à mi-parcours."
-                  data-ar="استوديو بهذا الحجم لا يعوّض وكالة من ثلاثين شخصاً. المشروع الذي يتطلب فريقاً مخصصاً على عدة مسارات متوازية طوال سنة لا نقبله، ونفضّل قول ذلك في المكالمة الأولى لا في منتصف الطريق.">Un studio de cette taille ne remplace pas une agence de trente personnes. Un projet qui demande une équipe dédiée sur plusieurs chantiers parallèles pendant un an, nous ne le prenons pas — et nous préférons le dire au premier appel plutôt qu'à mi-parcours.</span>
-          </li>
-          <li>
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M6 2.6v3.8M6 8.8v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="6" r="4.6" stroke="currentColor" stroke-width="1.2"/></svg>
-            <span data-en="We are not a media agency either: we do not run your ad campaigns or manage your social accounts. We build the site those campaigns point to."
-                  data-fr="Nous ne sommes pas non plus une agence média : nous ne gérons ni vos campagnes publicitaires ni vos réseaux sociaux. Nous construisons le site vers lequel ces campagnes envoient."
-                  data-ar="ولسنا وكالة إعلامية أيضاً: لا ندير حملاتك الإعلانية ولا حساباتك الاجتماعية. نحن نبني الموقع الذي توجّه إليه تلك الحملات.">Nous ne sommes pas non plus une agence média : nous ne gérons ni vos campagnes publicitaires ni vos réseaux sociaux. Nous construisons le site vers lequel ces campagnes envoient.</span>
-          </li>
-          <li>
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-en="So who is this for? PMEs, independent professionals and small structures across Morocco, plus agencies looking for a reliable build partner behind their own designs."
-                  data-fr="Alors pour qui ? Les PME, les indépendants et les petites structures partout au Maroc, ainsi que les agences qui cherchent un partenaire fiable pour développer leurs maquettes."
-                  data-ar="إذن لمن هذا؟ للشركات الصغيرة والمتوسطة والمستقلين والهياكل الصغيرة في كل المغرب، وللوكالات التي تبحث عن شريك موثوق لتطوير تصاميمها.">Alors pour qui ? Les PME, les indépendants et les petites structures partout au Maroc, ainsi que les agences qui cherchent un partenaire fiable pour développer leurs maquettes.</span>
-          </li>
-        </ul>
+      <div class="tt-pane" role="tabpanel" id="tt-pane-ecommerce" aria-labelledby="tt-tab-ecommerce" hidden>
+        <div class="tt-copy">
+          <h3 class="tt-h" data-en="E-commerce site" data-fr="Site e-commerce" data-ar="متجر إلكتروني">Site e-commerce</h3>
+          <p class="tt-d" data-en="Selling online, around the clock. Catalogue, product pages, a purchase journey that does not lose people at checkout, and a back office you can actually run yourself." data-fr="Vendre en ligne, 24h/24. Catalogue, fiches produits, un parcours d'achat qui ne perd personne au moment de payer, et un back-office que vous pouvez réellement gérer vous-même." data-ar="البيع عبر الإنترنت على مدار الساعة. كتالوج وصفحات منتجات ورحلة شراء لا تُفقد العميل عند الدفع، ولوحة تحكم يمكنك إدارتها بنفسك فعلاً.">Vendre en ligne, 24h/24. Catalogue, fiches produits, un parcours d'achat qui ne perd personne au moment de payer, et un back-office que vous pouvez réellement gérer vous-même.</p>
+          <ul class="tt-feats">
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Catalogue and product pages" data-fr="Catalogue et fiches produits" data-ar="كتالوج وصفحات منتجات">Catalogue et fiches produits</span></li>
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="A checkout that does not lose people" data-fr="Un parcours d'achat qui va au bout" data-ar="رحلة شراء تصل إلى النهاية">Un parcours d'achat qui va au bout</span></li>
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="A back office you run yourself" data-fr="Un back-office que vous gérez vous-même" data-ar="لوحة تحكم تديرها بنفسك">Un back-office que vous gérez vous-même</span></li>
+          </ul>
+          <a href="/creation-site-e-commerce-maroc" class="btn-primary" data-en="How we build it" data-fr="Comment nous le construisons" data-ar="كيف ننجزه">Comment nous le construisons</a>
+        </div>
+        <div class="tt-shot" aria-hidden="true">
+          <div class="mk">
+            <div class="mk-bar">
+              <span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span>
+              <span class="mk-url">votre-boutique.ma</span>
+            </div>
+            <div class="mk-body">
+              <div class="mk-shopbar">
+                <span class="mk-line mk-line--accent" style="width:34%"></span>
+                <span class="mk-cart">Panier</span>
+              </div>
+              <div class="mk-grid4">
+                <div class="mk-prod"><span></span><i></i></div>
+                <div class="mk-prod"><span></span><i></i></div>
+                <div class="mk-prod"><span></span><i></i></div>
+                <div class="mk-prod"><span></span><i></i></div>
+              </div>
+              <div class="mk-checkout">
+                <span class="mk-line" style="width:46%"></span>
+                <div class="mk-progress"><b></b></div>
+                <span class="mk-line" style="width:30%;height:5px"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tt-pane" role="tabpanel" id="tt-pane-surmesure" aria-labelledby="tt-tab-surmesure" hidden>
+        <div class="tt-copy">
+          <h3 class="tt-h" data-en="Custom build" data-fr="Site sur mesure" data-ar="موقع حسب الطلب">Site sur mesure</h3>
+          <p class="tt-d" data-en="Web apps, back offices and specific integrations: online booking, property management, client areas, dashboards. For businesses with a real flow to automate rather than a brochure to publish." data-fr="Applications web, back-office et intégrations spécifiques : réservation en ligne, gestion de biens, espace client, tableau de bord. Pour les activités qui ont un vrai flux à automatiser, pas une plaquette à publier." data-ar="تطبيقات ويب ولوحات إدارة وتكاملات خاصة: الحجز عبر الإنترنت، إدارة العقارات، فضاء العملاء، لوحات المعلومات. لأنشطة لديها تدفق حقيقي للأتمتة، لا مجرد كتيّب للنشر.">Applications web, back-office et intégrations spécifiques : réservation en ligne, gestion de biens, espace client, tableau de bord. Pour les activités qui ont un vrai flux à automatiser, pas une plaquette à publier.</p>
+          <ul class="tt-feats">
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Online booking and client areas" data-fr="Réservation en ligne et espace client" data-ar="الحجز وفضاء العملاء">Réservation en ligne et espace client</span></li>
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Dashboard and back office" data-fr="Tableau de bord et back-office" data-ar="لوحة معلومات ولوحة إدارة">Tableau de bord et back-office</span></li>
+            <li><svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="8.4" stroke="currentColor" stroke-width="1.4" opacity=".4"/><path d="M6.4 10.3l2.4 2.4 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Custom integrations" data-fr="Intégrations sur mesure" data-ar="تكاملات حسب الطلب">Intégrations sur mesure</span></li>
+          </ul>
+          <a href="/el-majdoub" class="btn-primary" data-en="See a custom project" data-fr="Voir un projet sur mesure" data-ar="شاهد مشروعاً حسب الطلب">Voir un projet sur mesure</a>
+        </div>
+        <div class="tt-shot" aria-hidden="true">
+          <div class="mk">
+            <div class="mk-bar">
+              <span class="mk-dot"></span><span class="mk-dot"></span><span class="mk-dot"></span>
+              <span class="mk-url">app.votre-activite.ma</span>
+            </div>
+            <div class="mk-body">
+              <div class="mk-app">
+                <div class="mk-side"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="mk-main">
+                  <div class="mk-kpis">
+                    <div class="mk-card"><span class="mk-line mk-line--accent" style="width:56%"></span></div>
+                    <div class="mk-card"><span class="mk-line" style="width:64%"></span></div>
+                    <div class="mk-card"><span class="mk-line" style="width:48%"></span></div>
+                  </div>
+                  <div class="mk-chart"><i style="height:38%;--bd:0.00s"></i><i style="height:55%;--bd:0.07s"></i><i style="height:44%;--bd:0.14s"></i><i style="height:70%;--bd:0.21s"></i><i style="height:52%;--bd:0.28s"></i><i style="height:81%;--bd:0.35s"></i><i style="height:63%;--bd:0.42s"></i><i style="height:92%;--bd:0.49s"></i><i style="height:58%;--bd:0.56s"></i><i style="height:74%;--bd:0.63s"></i></div>
+                  <div class="mk-rows">
+                    <div style="--rd:0s"><span class="mk-line" style="width:44%;height:5px"></span></div>
+                    <div style="--rd:2.5s"><span class="mk-line" style="width:56%;height:5px"></span></div>
+                    <div style="--rd:5s"><span class="mk-line" style="width:38%;height:5px"></span></div>
+                    <div style="--rd:7.5s"><span class="mk-line" style="width:50%;height:5px"></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1246,31 +1906,131 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-fr="Pas une liste d'options à cocher et à payer. Ce sont les fondations de chaque projet que nous livrons, sur le plus petit site vitrine comme sur une plateforme de réservation :"
       data-ar="ليست قائمة خيارات تُحدَّد ويُدفع ثمنها. إنها أسس كل مشروع نسلّمه، من أصغر موقع تعريفي إلى منصة حجز:">Pas une liste d'options à cocher et à payer. Ce sont les fondations de chaque projet que nous livrons, sur le plus petit site vitrine comme sur une plateforme de réservation :</p>
 
-    <div class="benefit-grid reveal">
-      <div class="benefit-item">
-        <span class="svc-feature-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span data-en="Fast hosting set up on Vercel's global network, billed separately by Vercel" data-fr="Hébergement rapide configuré sur le réseau mondial de Vercel, facturé séparément par Vercel" data-ar="استضافة سريعة تُعدّ على شبكة Vercel العالمية، وتُفوتَر بشكل منفصل من Vercel">Hébergement rapide configuré sur le réseau mondial de Vercel, facturé séparément par Vercel</span>
-      </div>
-      <div class="benefit-item">
-        <span class="svc-feature-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span data-en="SSL certificate issued and renewed automatically" data-fr="Certificat SSL émis et renouvelé automatiquement" data-ar="شهادة SSL تُصدر وتُجدَّد تلقائياً">Certificat SSL émis et renouvelé automatiquement</span>
-      </div>
-      <div class="benefit-item">
-        <span class="svc-feature-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span data-en="Designed on mobile first, then tablet and desktop" data-fr="Conçu sur mobile d'abord, puis tablette et desktop" data-ar="مصمم للجوال أولاً، ثم اللوحي والحاسوب">Conçu sur mobile d'abord, puis tablette et desktop</span>
-      </div>
-      <div class="benefit-item">
-        <span class="svc-feature-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span data-en="Page weight and loading speed watched from the first screen" data-fr="Poids des pages et vitesse de chargement surveillés dès le premier écran" data-ar="وزن الصفحات وسرعة التحميل مراقبان منذ الشاشة الأولى">Poids des pages et vitesse de chargement surveillés dès le premier écran</span>
-      </div>
-      <div class="benefit-item">
-        <span class="svc-feature-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span data-en="French, Arabic and English with real right-to-left support" data-fr="Français, arabe et anglais avec un vrai support droite-à-gauche" data-ar="الفرنسية والعربية والإنجليزية بدعم حقيقي للكتابة من اليمين إلى اليسار">Français, arabe et anglais avec un vrai support droite-à-gauche</span>
-      </div>
-      <div class="benefit-item">
-        <span class="svc-feature-icon"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span data-en="SEO structure, meta tags, sitemap and structured data from the start" data-fr="Structure SEO, balises meta, sitemap et données structurées dès le départ" data-ar="بنية SEO ووسوم ميتا وخريطة موقع وبيانات مهيكلة منذ البداية">Structure SEO, balises meta, sitemap et données structurées dès le départ</span>
-      </div>
+    <div class="bento-row bento-row--2 reveal reveal-group">
+
+      <!-- Deploy pipeline: build, preview, live -->
+      <article class="bento-card">
+        <div class="bento-stage" aria-hidden="true">
+          <div class="bp-wrap">
+            <div class="bp-flow">
+              <span class="bp-track"></span>
+              <span class="bp-fill"></span>
+              <span class="bp-chip"><span class="bp-tick" style="--td:0s"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-en="Build" data-fr="Build" data-ar="بناء">Build</span></span>
+              <span class="bp-chip"><span class="bp-tick" style="--td:.25s"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-en="Preview" data-fr="Préversion" data-ar="معاينة">Préversion</span></span>
+              <span class="bp-chip bp-chip--live"><span class="bp-tick" style="--td:.5s"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-en="Live" data-fr="En ligne" data-ar="مباشر">En ligne</span></span>
+            </div>
+            <div class="bp-bars"><i style="height:22%;--bd:0.840s"></i><i style="height:40%;--bd:0.810s"></i><i style="height:31%;--bd:0.780s"></i><i style="height:68%;--bd:0.750s"></i><i style="height:49%;--bd:0.720s"></i><i style="height:83%;--bd:0.690s"></i><i style="height:37%;--bd:0.660s"></i><i style="height:58%;--bd:0.630s"></i><i style="height:92%;--bd:0.600s"></i><i style="height:44%;--bd:0.570s"></i><i style="height:26%;--bd:0.540s"></i><i style="height:71%;--bd:0.510s"></i><i style="height:55%;--bd:0.480s"></i><i style="height:88%;--bd:0.450s"></i><i style="height:34%;--bd:0.420s"></i><i style="height:63%;--bd:0.390s"></i><i style="height:47%;--bd:0.360s"></i><i style="height:79%;--bd:0.330s"></i><i style="height:29%;--bd:0.300s"></i><i style="height:52%;--bd:0.270s"></i><i style="height:86%;--bd:0.240s"></i><i style="height:41%;--bd:0.210s"></i><i style="height:67%;--bd:0.180s"></i><i style="height:33%;--bd:0.150s"></i><i style="height:74%;--bd:0.120s"></i><i style="height:45%;--bd:0.090s"></i><i style="height:60%;--bd:0.060s"></i><i style="height:24%;--bd:0.030s"></i></div>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <span class="bento-t" data-en="Hosting" data-fr="Hébergement" data-ar="الاستضافة">Hébergement</span>
+          <p class="bento-d" data-en="Fast hosting set up on Vercel's global network, billed separately by Vercel" data-fr="Hébergement rapide configuré sur le réseau mondial de Vercel, facturé séparément par Vercel" data-ar="استضافة سريعة تُعدّ على شبكة Vercel العالمية، وتُفوتَر بشكل منفصل من Vercel">Hébergement rapide configuré sur le réseau mondial de Vercel, facturé séparément par Vercel</p>
+        </div>
+      </article>
+
+      <!-- Card B lists this page's own tags, not a mock-up -->
+      <article class="bento-card">
+        <div class="bento-stage" aria-hidden="true">
+          <div class="bl-wrap">
+            <div class="bl-head">
+              <span data-en="Indexed tags" data-fr="Balises indexées" data-ar="الوسوم المفهرسة">Balises indexées</span>
+              <span class="bl-badge" data-en="This page" data-fr="Cette page" data-ar="هذه الصفحة">Cette page</span>
+            </div>
+            <div class="bl-list">
+          <div class="bl-row" style="--rd:0s">
+            <span class="bl-dot"></span>
+            <span class="bl-k" data-en="Title" data-fr="Titre" data-ar="العنوان">Titre</span>
+            <span class="bl-v">Création de Site Web au Maroc</span>
+          </div>
+          <div class="bl-row" style="--rd:3s">
+            <span class="bl-dot"></span>
+            <span class="bl-k" data-en="Description" data-fr="Description" data-ar="الوصف">Description</span>
+            <span class="bl-v">Studio indépendant de création…</span>
+          </div>
+          <div class="bl-row" style="--rd:6s">
+            <span class="bl-dot"></span>
+            <span class="bl-k" data-en="Sitemap" data-fr="Sitemap" data-ar="خريطة الموقع">Sitemap</span>
+            <span class="bl-v">/sitemap.xml</span>
+          </div>
+          <div class="bl-row" style="--rd:9s">
+            <span class="bl-dot"></span>
+            <span class="bl-k" data-en="Schema" data-fr="Schéma" data-ar="البيانات المهيكلة">Schéma</span>
+            <span class="bl-v">ProfessionalService</span>
+          </div>
+            </div>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <span class="bento-t" data-en="Technical SEO" data-fr="SEO technique" data-ar="SEO تقني">SEO technique</span>
+          <p class="bento-d" data-en="SEO structure, meta tags, sitemap and structured data from the start" data-fr="Structure SEO, balises meta, sitemap et données structurées dès le départ" data-ar="بنية SEO ووسوم ميتا وخريطة موقع وبيانات مهيكلة منذ البداية">Structure SEO, balises meta, sitemap et données structurées dès le départ</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="bento-row bento-row--4 reveal reveal-group">
+
+      <!-- SSL: the ring draws itself closed -->
+      <article class="bento-card">
+        <div class="bento-stage" aria-hidden="true">
+          <div class="br-ring" style="--len:301.6">
+            <svg viewBox="0 0 108 108">
+              <defs><linearGradient id="bpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#93c5fd"/></linearGradient></defs>
+              <circle class="br-bg" cx="54" cy="54" r="48" fill="none" stroke-width="6"/>
+              <circle class="br-fg" cx="54" cy="54" r="48" fill="none" stroke-width="6"/>
+            </svg>
+            <span class="br-mid">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+              <span>HTTPS</span>
+            </span>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <span class="bento-t" data-en="SSL certificate" data-fr="Certificat SSL" data-ar="شهادة SSL">Certificat SSL</span>
+          <p class="bento-d" data-en="SSL certificate issued and renewed automatically" data-fr="Certificat SSL émis et renouvelé automatiquement" data-ar="شهادة SSL تُصدر وتُجدَّد تلقائياً">Certificat SSL émis et renouvelé automatiquement</p>
+        </div>
+      </article>
+
+      <!-- Three languages, one of them right-to-left -->
+      <article class="bento-card">
+        <div class="bento-stage" aria-hidden="true">
+          <div class="bg-langs">
+          <span class="bg-lang" style="--rd:0s">Français<small>FR</small></span>
+          <span class="bg-lang bg-lang--rtl" style="--rd:3s">العربية<small>AR</small></span>
+          <span class="bg-lang" style="--rd:6s">English<small>EN</small></span>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <span class="bento-t" data-en="Trilingual" data-fr="Trilingue" data-ar="ثلاث لغات">Trilingue</span>
+          <p class="bento-d" data-en="French, Arabic and English with real right-to-left support" data-fr="Français, arabe et anglais avec un vrai support droite-à-gauche" data-ar="الفرنسية والعربية والإنجليزية بدعم حقيقي للكتابة من اليمين إلى اليسار">Français, arabe et anglais avec un vrai support droite-à-gauche</p>
+        </div>
+      </article>
+
+      <!-- Mobile frame, content stacking in -->
+      <article class="bento-card">
+        <div class="bento-stage" aria-hidden="true">
+          <div class="bm-phone"><i style="height:16px;--bd:0.00s"></i><i style="height:34px;--bd:0.12s"></i><i style="height:10px;--bd:0.24s"></i><i style="height:26px;--bd:0.36s"></i><i style="height:14px;--bd:0.48s"></i></div>
+        </div>
+        <div class="bento-copy">
+          <span class="bento-t" data-en="Mobile-first" data-fr="Mobile-first" data-ar="الجوال أولاً">Mobile-first</span>
+          <p class="bento-d" data-en="Designed on mobile first, then tablet and desktop" data-fr="Conçu sur mobile d'abord, puis tablette et desktop" data-ar="مصمم للجوال أولاً، ثم اللوحي والحاسوب">Conçu sur mobile d'abord, puis tablette et desktop</p>
+        </div>
+      </article>
+
+      <!-- Core Web Vitals, named but deliberately unscored: the site does not
+           publish measured numbers, so the bars carry none. -->
+      <article class="bento-card">
+        <div class="bento-stage" aria-hidden="true">
+          <div class="bs-meter">
+          <div class="bs-line"><span class="bs-label">LCP</span><span class="bs-bar"><b style="--bd:0.0s"></b></span></div>
+          <div class="bs-line"><span class="bs-label">CLS</span><span class="bs-bar"><b style="--bd:0.5s"></b></span></div>
+          <div class="bs-line"><span class="bs-label">INP</span><span class="bs-bar"><b style="--bd:1.0s"></b></span></div>
+          </div>
+        </div>
+        <div class="bento-copy">
+          <span class="bento-t" data-en="Performance" data-fr="Performance" data-ar="الأداء">Performance</span>
+          <p class="bento-d" data-en="Page weight and loading speed watched from the first screen" data-fr="Poids des pages et vitesse de chargement surveillés dès le premier écran" data-ar="وزن الصفحات وسرعة التحميل مراقبان منذ الشاشة الأولى">Poids des pages et vitesse de chargement surveillés dès le premier écran</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1294,7 +2054,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-ar="كلا النهجين ينتج موقعاً. لكنهما لا ينتجان النتيجة نفسها بعد ثلاثة أشهر، حين تبحث عن سبب غياب الاتصالات.">Les deux approches produisent un site web. Elles ne produisent pas le même résultat trois mois plus tard, au moment où vous cherchez pourquoi personne n'appelle.</p>
 
     <div class="vs-table-wrap reveal">
-      <div class="vs-table">
+      <div class="vs-table vs-table--cycle">
 
         <div class="vs-row-label" aria-hidden="true"></div>
         <div class="vs-cell vs-head1">
@@ -1308,35 +2068,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="vs-row-label" data-en="Design" data-fr="Design" data-ar="التصميم">Design</div>
         <div class="vs-cell vs-val1"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Generic templates" data-fr="Templates génériques" data-ar="قوالب عامة جاهزة">Templates génériques</span></div>
-        <div class="vs-cell vs-val2"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Custom-designed in Figma" data-fr="Sur-mesure, dessiné dans Figma" data-ar="تصميم حصري عبر Figma">Sur-mesure, dessiné dans Figma</span></div>
+        <div class="vs-cell vs-val2" style="--sd:0.0s"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Custom-designed in Figma" data-fr="Sur-mesure, dessiné dans Figma" data-ar="تصميم حصري عبر Figma">Sur-mesure, dessiné dans Figma</span></div>
 
         <div class="vs-row-label" data-en="Performance" data-fr="Performance" data-ar="الأداء">Performance</div>
         <div class="vs-cell vs-val1 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Slow, unoptimized loading" data-fr="Chargement lent, non optimisé" data-ar="تحميل بطيء وغير محسّن">Chargement lent, non optimisé</span></div>
-        <div class="vs-cell vs-val2 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Speed optimized from day one" data-fr="Vitesse optimisée dès la conception" data-ar="سرعة محسّنة منذ التصميم">Vitesse optimisée dès la conception</span></div>
+        <div class="vs-cell vs-val2 vs-alt" style="--sd:1.6s"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Speed optimized from day one" data-fr="Vitesse optimisée dès la conception" data-ar="سرعة محسّنة منذ التصميم">Vitesse optimisée dès la conception</span></div>
 
         <div class="vs-row-label" data-en="SEO" data-fr="SEO" data-ar="تحسين محركات البحث">SEO</div>
         <div class="vs-cell vs-val1"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Basic, bolted on later" data-fr="Basique, ajouté après coup" data-ar="أساسي، يُضاف لاحقاً">Basique, ajouté après coup</span></div>
-        <div class="vs-cell vs-val2"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Structure and data from the start" data-fr="Structure et données dès le départ" data-ar="بنية وبيانات منذ البداية">Structure et données dès le départ</span></div>
+        <div class="vs-cell vs-val2" style="--sd:3.2s"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Structure and data from the start" data-fr="Structure et données dès le départ" data-ar="بنية وبيانات منذ البداية">Structure et données dès le départ</span></div>
 
         <div class="vs-row-label" data-en="Security" data-fr="Sécurité" data-ar="الأمان">Sécurité</div>
         <div class="vs-cell vs-val1 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Standard setup" data-fr="Configuration standard" data-ar="إعداد قياسي">Configuration standard</span></div>
-        <div class="vs-cell vs-val2 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="HTTPS and best practices applied" data-fr="HTTPS et bonnes pratiques appliquées" data-ar="HTTPS وأفضل الممارسات مطبّقة">HTTPS et bonnes pratiques appliquées</span></div>
+        <div class="vs-cell vs-val2 vs-alt" style="--sd:4.8s"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="HTTPS and best practices applied" data-fr="HTTPS et bonnes pratiques appliquées" data-ar="HTTPS وأفضل الممارسات مطبّقة">HTTPS et bonnes pratiques appliquées</span></div>
 
         <div class="vs-row-label" data-en="Support" data-fr="Support" data-ar="الدعم">Support</div>
         <div class="vs-cell vs-val1"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Email ticket only" data-fr="Ticket e-mail uniquement" data-ar="عبر تذكرة بريد فقط">Ticket e-mail uniquement</span></div>
-        <div class="vs-cell vs-val2"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Direct WhatsApp with the developer" data-fr="WhatsApp direct avec le développeur" data-ar="واتساب مباشر مع المطوّر">WhatsApp direct avec le développeur</span></div>
+        <div class="vs-cell vs-val2" style="--sd:6.4s"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Direct WhatsApp with the developer" data-fr="WhatsApp direct avec le développeur" data-ar="واتساب مباشر مع المطوّر">WhatsApp direct avec le développeur</span></div>
 
         <div class="vs-row-label" data-en="Technologies" data-fr="Technologies" data-ar="التقنيات">Technologies</div>
         <div class="vs-cell vs-val1 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Generic WordPress/Wix" data-fr="WordPress/Wix générique" data-ar="ووردبريس أو ويكس عام">WordPress/Wix générique</span></div>
-        <div class="vs-cell vs-val2 vs-alt"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Next.js, Tailwind, or native HTML/CSS/JS" data-fr="Next.js, Tailwind ou HTML/CSS/JS natif" data-ar="Next.js أو Tailwind أو HTML/CSS/JS خالص">Next.js, Tailwind ou HTML/CSS/JS natif</span></div>
+        <div class="vs-cell vs-val2 vs-alt" style="--sd:8.0s"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Next.js, Tailwind, or native HTML/CSS/JS" data-fr="Next.js, Tailwind ou HTML/CSS/JS natif" data-ar="Next.js أو Tailwind أو HTML/CSS/JS خالص">Next.js, Tailwind ou HTML/CSS/JS natif</span></div>
 
         <div class="vs-row-label" data-en="Mobile" data-fr="Mobile" data-ar="الجوال">Mobile</div>
         <div class="vs-cell vs-val1"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Basic responsive" data-fr="Responsive basique" data-ar="تجاوب أساسي">Responsive basique</span></div>
-        <div class="vs-cell vs-val2"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Built mobile-first" data-fr="Pensé mobile-first" data-ar="مصمم أولاً للجوال">Pensé mobile-first</span></div>
+        <div class="vs-cell vs-val2" style="--sd:9.6s"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Built mobile-first" data-fr="Pensé mobile-first" data-ar="مصمم أولاً للجوال">Pensé mobile-first</span></div>
 
         <div class="vs-row-label" data-en="Scalability" data-fr="Évolutivité" data-ar="قابلية التطور">Évolutivité</div>
         <div class="vs-cell vs-val1 vs-alt vs-last"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-en="Limited, means starting over" data-fr="Limitée, il faut recommencer" data-ar="محدودة، تتطلب البدء من جديد">Limitée, il faut recommencer</span></div>
-        <div class="vs-cell vs-val2 vs-alt vs-last"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Built to grow with you" data-fr="Pensé pour évoluer avec vous" data-ar="مصمم للتطور معك">Pensé pour évoluer avec vous</span></div>
+        <div class="vs-cell vs-val2 vs-alt vs-last" style="--sd:11.2s"><svg width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Built to grow with you" data-fr="Pensé pour évoluer avec vous" data-ar="مصمم للتطور معك">Pensé pour évoluer avec vous</span></div>
 
       </div>
     </div>
@@ -1359,8 +2119,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-fr="Des projets réels pour des entreprises marocaines et internationales, du site vitrine à la plateforme de réservation."
       data-ar="مشاريع حقيقية لشركات مغربية ودولية، من الموقع التعريفي إلى منصة الحجز.">Des projets réels pour des entreprises marocaines et internationales, du site vitrine à la plateforme de réservation.</p>
 
-    <div class="cs-proj-grid">
-      <a href="/adventure-keys" class="cs-proj-card reveal">
+    <div class="cs-proj-grid reveal reveal-group">
+      <a href="/adventure-keys" class="cs-proj-card">
         <div class="cs-proj-card-img">
           <img src="./assets/images/projects/adventue-keys/1.webp" width="932" height="640" alt="Adventure Keys" loading="lazy">
           <img class="cs-proj-hover-img" src="./assets/images/projects/adventue-keys/2.webp" width="932" height="640" alt="Aperçu du projet Adventure Keys" loading="lazy">
@@ -1378,7 +2138,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
 
-      <a href="/maison-monchef" class="cs-proj-card reveal" style="transition-delay:.08s">
+      <a href="/maison-monchef" class="cs-proj-card" style="transition-delay:.08s">
         <div class="cs-proj-card-img">
           <img src="./assets/images/projects/maison-monchef/1.webp" width="932" height="640" alt="Maison Monchef" loading="lazy">
           <img class="cs-proj-hover-img" src="./assets/images/projects/maison-monchef/2.webp" width="932" height="641" alt="Aperçu du projet Maison Monchef" loading="lazy">
@@ -1396,7 +2156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </a>
 
-      <a href="/el-majdoub" class="cs-proj-card reveal" style="transition-delay:.16s">
+      <a href="/el-majdoub" class="cs-proj-card" style="transition-delay:.16s">
         <div class="cs-proj-card-img">
           <img src="./assets/images/majdoub project.webp" width="675" height="420" alt="El Majdoub Immobilier" loading="lazy">
           <img class="cs-proj-hover-img" src="./assets/images/majdoiub project hover.webp" width="675" height="420" alt="Aperçu du projet Majdoub Immobilier" loading="lazy">
@@ -1456,7 +2216,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         data-ar="الأسئلة الأكثر تكراراً حول إنشاء موقع ويب في المغرب.">Les questions qu'on nous pose le plus souvent sur la création d'un site web au Maroc.</p>
     </div>
 
-    <div class="faq-list reveal" id="faqList">
+    <div class="faq-list reveal reveal-group" id="faqList">
       <div class="faq-item open">
         <div class="faq-question">
           <span class="faq-q-text"
@@ -1515,9 +2275,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
-            data-en="Yes, in French, English and Arabic, and also as a build partner for agencies. Maison Monchef, a trilingual real estate platform, was delivered for a Dubai-based client. See our &lt;a class='inline-link' href='/international-web-design'&gt;international page&lt;/a&gt;."
-            data-fr="Oui, en français, anglais et arabe, et également en sous-traitance pour des agences. Maison Monchef, une plateforme immobilière trilingue, a été livrée pour un client basé à Dubaï. Voir notre &lt;a class='inline-link' href='/international-web-design'&gt;page international&lt;/a&gt;."
-            data-ar="نعم، بالفرنسية والإنجليزية والعربية، وكذلك كشريك تنفيذ للوكالات. Maison Monchef، منصة عقارية ثلاثية اللغات، أُنجزت لعميل مقره دبي. اطّلع على &lt;a class='inline-link' href='/international-web-design'&gt;صفحتنا الدولية&lt;/a&gt;.">Oui, en français, anglais et arabe, et également en sous-traitance pour des agences. Maison Monchef, une plateforme immobilière trilingue, a été livrée pour un client basé à Dubaï. Voir notre <a class="inline-link" href="/international-web-design">page international</a>.</p>
+            data-en="Yes, in French, English and Arabic, and also as a build partner for agencies. Maison Monchef, a trilingual real estate platform, was delivered for a Dubai-based client."
+            data-fr="Oui, en français, anglais et arabe, et également en sous-traitance pour des agences. Maison Monchef, une plateforme immobilière trilingue, a été livrée pour un client basé à Dubaï."
+            data-ar="نعم، بالفرنسية والإنجليزية والعربية، وكذلك كشريك تنفيذ للوكالات. Maison Monchef، منصة عقارية ثلاثية اللغات، أُنجزت لعميل مقره دبي.">Oui, en français, anglais et arabe, et également en sous-traitance pour des agences. Maison Monchef, une plateforme immobilière trilingue, a été livrée pour un client basé à Dubaï.</p>
         </div>
       </div>
 
@@ -1579,45 +2339,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
-            data-en="Yes. We are based in Tanger and work with businesses across Morocco — Casablanca, Rabat, Marrakech, Agadir, Fès and beyond. The whole process runs on calls, Figma and WhatsApp, so the city changes nothing to the timeline. Each of those cities has its own &lt;a class='inline-link' href='#couverture'&gt;dedicated page&lt;/a&gt;."
-            data-fr="Oui. Nous sommes basés à Tanger et travaillons avec des entreprises partout au Maroc — Casablanca, Rabat, Marrakech, Agadir, Fès et au-delà. Tout le processus se déroule par appels, Figma et WhatsApp : la ville ne change rien aux délais. Chacune de ces villes a sa &lt;a class='inline-link' href='#couverture'&gt;page dédiée&lt;/a&gt;."
-            data-ar="نعم. مقرّنا طنجة ونعمل مع شركات في كل المغرب — الدار البيضاء والرباط ومراكش وأكادير وفاس وغيرها. تجري العملية كلها عبر المكالمات وFigma وواتساب: المدينة لا تغيّر شيئاً في الآجال. لكل مدينة من هذه المدن &lt;a class='inline-link' href='#couverture'&gt;صفحتها الخاصة&lt;/a&gt;.">Oui. Nous sommes basés à Tanger et travaillons avec des entreprises partout au Maroc — Casablanca, Rabat, Marrakech, Agadir, Fès et au-delà. Tout le processus se déroule par appels, Figma et WhatsApp : la ville ne change rien aux délais. Chacune de ces villes a sa <a class="inline-link" href="#couverture">page dédiée</a>.</p>
+            data-en="Yes. We are based in Tanger and work with businesses across Morocco — Casablanca, Rabat, Marrakech, Agadir, Fès and beyond. The whole process runs on calls, Figma and WhatsApp, so the city changes nothing to the timeline."
+            data-fr="Oui. Nous sommes basés à Tanger et travaillons avec des entreprises partout au Maroc — Casablanca, Rabat, Marrakech, Agadir, Fès et au-delà. Tout le processus se déroule par appels, Figma et WhatsApp : la ville ne change rien aux délais."
+            data-ar="نعم. مقرّنا طنجة ونعمل مع شركات في كل المغرب — الدار البيضاء والرباط ومراكش وأكادير وفاس وغيرها. تجري العملية كلها عبر المكالمات وFigma وواتساب: المدينة لا تغيّر شيئاً في الآجال.">Oui. Nous sommes basés à Tanger et travaillons avec des entreprises partout au Maroc — Casablanca, Rabat, Marrakech, Agadir, Fès et au-delà. Tout le processus se déroule par appels, Figma et WhatsApp : la ville ne change rien aux délais.</p>
         </div>
       </div>
     </div>
 
   </div>
-  </div>
-</section>
-
-<!-- ════ NATIONAL COVERAGE ════ -->
-<section class="svc-section svc-section--tint" id="couverture">
-  <div class="container">
-    <h2 class="svc-band-title reveal"
-      data-en="City by <em>city</em>"
-      data-fr="Ville par <em>ville</em>"
-      data-ar="مدينة تلو <em>الأخرى</em>">Ville par <em>ville</em></h2>
-    <p class="svc-band-sub svc-band-sub--tight reveal"
-      data-en="Each city has its own page, with the local economy, the sectors we work with there and the questions businesses in that city actually ask."
-      data-fr="Chaque ville a sa propre page, avec son économie locale, les secteurs dans lesquels nous y intervenons et les questions que s'y posent réellement les entreprises."
-      data-ar="لكل مدينة صفحتها الخاصة، باقتصادها المحلي والقطاعات التي نشتغل فيها هناك والأسئلة التي تطرحها شركاتها فعلاً.">Chaque ville a sa propre page, avec son économie locale, les secteurs dans lesquels nous y intervenons et les questions que s'y posent réellement les entreprises.</p>
-
-    <div class="city-cover-list reveal">
-      <a href="/creation-site-web-tanger" class="city-cover-link" data-en="Tanger" data-fr="Tanger" data-ar="طنجة">Tanger</a>
-      <a href="/creation-site-web-casablanca" class="city-cover-link" data-en="Casablanca" data-fr="Casablanca" data-ar="الدار البيضاء">Casablanca</a>
-      <a href="/creation-site-web-rabat" class="city-cover-link" data-en="Rabat" data-fr="Rabat" data-ar="الرباط">Rabat</a>
-      <a href="/creation-site-web-marrakech" class="city-cover-link" data-en="Marrakech" data-fr="Marrakech" data-ar="مراكش">Marrakech</a>
-      <a href="/creation-site-web-agadir" class="city-cover-link" data-en="Agadir" data-fr="Agadir" data-ar="أكادير">Agadir</a>
-      <a href="/creation-site-web-fes" class="city-cover-link" data-en="Fès" data-fr="Fès" data-ar="فاس">Fès</a>
-      <a href="/creation-site-web-essaouira" class="city-cover-link" data-en="Essaouira" data-fr="Essaouira" data-ar="الصويرة">Essaouira</a>
-      <a href="/creation-site-web-kenitra" class="city-cover-link" data-en="Kénitra" data-fr="Kénitra" data-ar="القنيطرة">Kénitra</a>
-      <a href="/creation-site-web-oujda" class="city-cover-link" data-en="Oujda" data-fr="Oujda" data-ar="وجدة">Oujda</a>
-    </div>
-
-    <p class="svc-band-note reveal"
-      data-en="Choosing who to trust with the project matters as much as the city you are in. Our guide walks through it: <a href='/blog/creation-site-web-maroc/'>how to choose a web agency in Morocco</a>."
-      data-fr="Le choix de la personne à qui confier le projet compte autant que la ville où vous êtes. Notre guide le détaille : <a href='/blog/creation-site-web-maroc/'>comment choisir une agence web au Maroc</a>."
-      data-ar="اختيار من تعهد إليه بالمشروع لا يقل أهمية عن المدينة التي توجد فيها. دليلنا يفصّل ذلك: <a href='/blog/creation-site-web-maroc/'>كيف تختار وكالة ويب في المغرب</a>.">Le choix de la personne à qui confier le projet compte autant que la ville où vous êtes. Notre guide le détaille : <a href="/blog/creation-site-web-maroc/">comment choisir une agence web au Maroc</a>.</p>
   </div>
 </section>
 
@@ -1688,36 +2417,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="footer-col">
         <a href="/services" class="footer-col-title" style="display:block; color:inherit; text-decoration:none;" data-en="Services" data-fr="Services" data-ar="خدماتنا">Services</a>
         <div class="footer-col-links">
+          <a href="/creation-site-web-maroc" data-en="Website design Morocco" data-fr="Création site web Maroc" data-ar="إنشاء موقع ويب بالمغرب">Création site web Maroc</a>
           <a href="/refonte-site-web-maroc" data-en="Website Redesign" data-fr="Refonte de Site Web" data-ar="إعادة تصميم الموقع">Refonte de Site Web</a>
           <a href="/developpement-web-sur-mesure-maroc" data-en="Custom Web Development" data-fr="Développement Sur-Mesure" data-ar="تطوير حسب الطلب">Développement Sur-Mesure</a>
           <a href="/creation-site-e-commerce-maroc" data-en="E-commerce website Morocco" data-fr="Création site e-commerce Maroc" data-ar="إنشاء متجر إلكتروني بالمغرب">Création site e-commerce Maroc</a>
           <a href="/creation-site-vitrine-maroc" data-en="Showcase website Morocco" data-fr="Création site vitrine Maroc" data-ar="إنشاء موقع تعريفي بالمغرب">Création site vitrine Maroc</a>
           <a href="/referencement-seo-geo-maroc" data-en="SEO & GEO" data-fr="Référencement SEO & GEO" data-ar="تحسين محركات البحث SEO و GEO">Référencement SEO &amp; GEO</a>
-          <a href="/real-estate-web-design" data-en="Real Estate" data-fr="Immobilier" data-ar="عقارات">Immobilier</a>
-          <a href="/tourism-web-design" data-en="Tourism" data-fr="Tourisme" data-ar="سياحة">Tourisme</a>
-          <a href="/international-web-design" data-en="International" data-fr="International" data-ar="دولي">International</a>
-          <a href="/tarifs" data-en="Packages" data-fr="Packages" data-ar="الأسعار">Packages</a>
         </div>
       </div>
 
-      <!-- Col 3: cities -->
-      <div class="footer-col">
-        <div class="footer-col-title" data-en="Cities" data-fr="Villes" data-ar="المدن">Villes</div>
-        <div class="footer-col-links">
-          <a href="/creation-site-web-maroc" data-en="Website design Morocco" data-fr="Création site web Maroc" data-ar="إنشاء موقع ويب بالمغرب">Création site web Maroc</a>
-          <a href="/creation-site-web-casablanca" data-en="Website design Casablanca" data-fr="Création site web Casablanca" data-ar="تصميم مواقع الويب بالدار البيضاء">Création site web Casablanca</a>
-          <a href="/creation-site-web-rabat" data-en="Website design Rabat" data-fr="Création site web Rabat" data-ar="تصميم مواقع الويب بالرباط">Création site web Rabat</a>
-          <a href="/creation-site-web-marrakech" data-en="Website design Marrakech" data-fr="Création site web Marrakech" data-ar="تصميم مواقع الويب بمراكش">Création site web Marrakech</a>
-          <a href="/creation-site-web-tanger" data-en="Website design Tanger" data-fr="Création site web Tanger" data-ar="تصميم مواقع الويب بطنجة">Création site web Tanger</a>
-          <a href="/locations" data-en="See all cities →" data-fr="Voir toutes les villes →" data-ar="مشاهدة كل المدن ←">Voir toutes les villes →</a>
-        </div>
-      </div>
-
-      <!-- Col 4: studio -->
+<!-- Col 3: studio -->
       <div class="footer-col">
         <div class="footer-col-title" data-en="Studio" data-fr="Studio" data-ar="الاستوديو">Studio</div>
         <div class="footer-col-links">
           <a href="/projects" data-en="Projects" data-fr="Projets" data-ar="مشاريعنا">Projets</a>
+          <a href="/tarifs" data-en="Packages" data-fr="Packages" data-ar="الأسعار">Packages</a>
           <a href="/blog/" data-en="Blog" data-fr="Blog" data-ar="المدونة">Blog</a>
           <a href="/faq" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
           <a href="/contact" data-en="Contact" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
@@ -1760,6 +2474,107 @@ document.querySelectorAll('.faq-question').forEach(function (q) {
 </script>
 
 <script defer src="assets/site-chrome.js"></script>
+<script defer>
+/* ══ PROJECT TYPES — tab switcher ══
+   Panel copy lives in the DOM with its data-en/fr/ar attributes, so a
+   language switch is handled by applyTranslations on its own and this
+   never has to re-render (unlike the process steps below, which build
+   their markup from a JS array). */
+(function () {
+  var tablist = document.querySelector('.tt-tabs');
+  if (!tablist) return;
+  var tabs = Array.prototype.slice.call(tablist.querySelectorAll('.tt-tab'));
+
+  function select(i, focus) {
+    tabs.forEach(function (tab, n) {
+      var on = n === i;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      var pane = document.getElementById(tab.getAttribute('aria-controls'));
+      if (!pane) return;
+      pane.hidden = !on;
+      // Restart the swap-in animation on every switch, not just the first.
+      if (on) { pane.style.animation = 'none'; void pane.offsetWidth; pane.style.animation = ''; }
+    });
+    if (focus) tabs[i].focus();
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i); });
+    tab.addEventListener('keydown', function (e) {
+      var rtl = document.documentElement.dir === 'rtl';
+      var last = tabs.length - 1, next = null;
+      if (e.key === 'ArrowRight') next = rtl ? i - 1 : i + 1;
+      else if (e.key === 'ArrowLeft') next = rtl ? i + 1 : i - 1;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = last;
+      if (next === null) return;
+      e.preventDefault();
+      select(next < 0 ? last : next > last ? 0 : next, true);
+    });
+  });
+})();
+</script>
+<script defer>
+/* ══ FIGURE COUNT-UP ══
+   Counts each sourced figure up from zero the first time its card scrolls
+   into view. The target is read from the rendered text rather than hardcoded,
+   so it follows whichever language is active: "92,2 %" in FR/AR and "92.2%"
+   in EN both animate and land back on their exact original string. */
+(function () {
+  var els = document.querySelectorAll('[data-count]');
+  if (!els.length) return;
+
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) return;   // leave the static value in place
+
+  var DURATION = 1400;
+
+  function run(el) {
+    var original = el.textContent;
+    var m = original.match(/\d+(?:[.,]\d+)?/);
+    if (!m) return;
+
+    var prefix = original.slice(0, m.index);
+    var suffix = original.slice(m.index + m[0].length);
+    var sep = m[0].indexOf(',') > -1 ? ',' : '.';
+    var dot = m[0].replace(',', '.');
+    var target = parseFloat(dot);
+    var decimals = dot.indexOf('.') > -1 ? dot.split('.')[1].length : 0;
+    if (!isFinite(target)) return;
+
+    // A language switch rewrites textContent from data-fr/en/ar. If that lands
+    // mid-count the frame loop would keep overwriting it with the old locale's
+    // formatting, so bail out and let the translation stand.
+    var lang = document.documentElement.lang;
+    var start = null;
+
+    function frame(now) {
+      if (document.documentElement.lang !== lang) return;
+      if (start === null) start = now;
+      var t = Math.min((now - start) / DURATION, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      if (t < 1) {
+        el.textContent = prefix + (target * eased).toFixed(decimals).replace('.', sep) + suffix;
+        requestAnimationFrame(frame);
+      } else {
+        el.textContent = original;   // land on the exact source string
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      obs.unobserve(e.target);
+      run(e.target);
+    });
+  }, { threshold: 0.4 });
+
+  els.forEach(function (el) { obs.observe(el); });
+})();
+</script>
 <script defer>
 /* ══ PROCESS — auto-advancing steps + image panel (mirrors index-main.js) ══ */
 (function () {

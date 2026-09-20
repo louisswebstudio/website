@@ -173,6 +173,13 @@ html[data-theme="light"] .svc-band-note a { color: #111827; }
   flex-shrink: 0; margin-top: 1px;
 }
 .svc-feature-icon svg { color: var(--blue); }
+/* Medium variant: same component, sized up for sections that were reading
+   flat/empty with only the 20px dot — Results, Method, Other services. */
+.svc-feature-icon--md {
+  width: 44px; height: 44px; border-radius: 14px;
+  margin-top: 0;
+}
+.svc-feature-icon--md svg { width: 22px; height: 22px; stroke-width: 1.6; }
 
 /* ─── NUMBERED SIGNAL CARDS (mirrors the e-commerce page) ── */
 .svc-grid {
@@ -215,9 +222,13 @@ html[data-theme="light"] .svc-card-title { color: #111827; }
   border-radius: 16px; border: 1px solid var(--border);
   background: var(--card);
 }
+.step-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
 .step-n {
   display: inline-grid; place-items: center;
-  width: 30px; height: 30px; border-radius: 9px; margin-bottom: 14px;
+  width: 30px; height: 30px; border-radius: 9px;
   background: rgba(59,130,246,.14); color: var(--blue);
   font-family: 'Satoshi','Inter',sans-serif;
   font-size: 14px; font-weight: 700;
@@ -529,6 +540,43 @@ html[data-theme="light"] .geo-cite { background: #fff; }
 [dir="rtl"] .geo-card-title { flex-direction: row-reverse; }
 [dir="rtl"] .geo-card, [dir="rtl"] .geo-answer { text-align: right; }
 
+/* ─── GEO SECTION: DARK TREATMENT ────────────────────
+   GEO is the one section this page exists for, so it has to read as
+   different from the light-gray card rhythm everywhere else — not just
+   another tinted band. Every value below is literal (not --card/--border/
+   --muted) and scoped through the #geo id, which outranks the existing
+   html[data-theme="light"] .foo overrides on specificity alone, so the
+   section stays this dark navy in both the light (default) and dark
+   themes instead of flipping with the toggle. */
+#geo {
+  background: #0a0e1a;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+#geo .svc-band-title,
+#geo .geo-card-title,
+#geo .geo-stat-value,
+#geo .geo-bubble {
+  color: #fff;
+}
+#geo .svc-band-sub,
+#geo .geo-mock-note,
+#geo .geo-stat-label,
+#geo .geo-cite-url {
+  color: rgba(255,255,255,0.6);
+}
+#geo .geo-axis { fill: rgba(255,255,255,0.5); }
+#geo .geo-card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.09); }
+#geo .geo-stat-row { border-top-color: rgba(255,255,255,0.09); }
+#geo .geo-tab:not(.is-active) {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6);
+}
+#geo .geo-bubble { background: rgba(255,255,255,0.07); }
+#geo .geo-answer { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.09); }
+#geo .geo-line { background: rgba(255,255,255,0.14); }
+#geo .geo-cite { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.09); }
+
 /* ─── QUALITATIVE RESULTS (section 7) ───────────────
    Deliberately number-free: see .results-note, which says why. */
 .results-note {
@@ -536,23 +584,99 @@ html[data-theme="light"] .geo-cite { background: #fff; }
   font-size: 14.5px; line-height: 1.7; color: var(--muted);
 }
 
-/* ─── CROSS-SELL STRIP (section 8) ──────────────────── */
-.xsell-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.xsell-item {
-  display: flex; align-items: center; gap: 14px;
-  padding: 20px 22px; border-radius: 14px;
-  border: 1px solid var(--border); background: var(--card);
-  text-decoration: none; transition: border-color .25s, transform .25s;
+/* ─── GRADIENT CARD CAROUSEL (shared component) ──────
+   Large gradient cards on a horizontal scroll-snap track, mirroring the
+   testimonial carousel's nav pattern (assets/site.css .testi-nav/.testi-arrow)
+   but scoped locally since this page carries no shared carousel JS.
+   Used by both "Other services" (section 8) and "Four levers" (section 4).
+   Theme-aware, not fixed-dark: a forced-dark card read muddy against the
+   light (default) page and diluted GEO's status as the one section built
+   to look different. Base rules below are the dark-theme values;
+   html[data-theme="light"] overrides further down repaint them to match
+   the page (white/--card surface, ink text, --blue icon). Wire-up is
+   generic: assets JS below binds every [data-carousel] root, so adding
+   another carousel section needs no new script. */
+.gcard-nav {
+  display: flex; justify-content: flex-end; align-items: center;
+  gap: 12px; margin: -8px 0 24px;
 }
-.xsell-item:hover { border-color: rgba(59,130,246,.32); transform: translateY(-3px); }
-.xsell-name { font-size: 15px; font-weight: 600; color: #fff; line-height: 1.35; }
-html[data-theme="light"] .xsell-name { color: #111827; }
-.xsell-arrow { margin-left: auto; color: var(--muted); flex: none; transition: color .25s; }
-.xsell-item:hover .xsell-arrow { color: var(--blue); }
-[dir="rtl"] .xsell-item { flex-direction: row-reverse; }
-[dir="rtl"] .xsell-arrow { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
-@media (max-width: 1100px) { .xsell-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px)  { .xsell-grid { grid-template-columns: 1fr; } }
+.gcard-nav-btn {
+  width: 44px; height: 44px; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer;
+  transition: background .25s, border-color .25s, color .25s, opacity .25s, transform .15s;
+}
+.gcard-nav-btn svg { width: 18px; height: 18px; }
+.gcard-nav-btn:hover:not(:disabled) { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,.4); color: var(--blue); }
+.gcard-nav-btn:active:not(:disabled) { transform: scale(0.94); }
+.gcard-nav-btn:disabled { opacity: 0.35; cursor: default; }
+[dir="rtl"] .gcard-nav { justify-content: flex-start; }
+
+.gcard-track {
+  display: flex; gap: 20px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; -ms-overflow-style: none;
+  padding-block: 6px; margin-block: -6px;
+}
+.gcard-track::-webkit-scrollbar { display: none; }
+.gcard {
+  scroll-snap-align: start; flex: 0 0 272px;
+  min-height: 340px; border-radius: 28px;
+  padding: 30px 26px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  text-decoration: none;
+  background: linear-gradient(155deg, rgba(59,130,246,.22), rgba(10,10,14,.94));
+  border: 1px solid rgba(255,255,255,.07);
+  transition: border-color .3s, transform .3s;
+}
+.gcard:hover { border-color: rgba(59,130,246,.4); transform: translateY(-5px); }
+.gcard-index {
+  font-family: 'Satoshi','Inter',monospace;
+  font-size: 13px; letter-spacing: .5px; color: rgba(255,255,255,.4);
+}
+.gcard-icon {
+  width: 52px; height: 52px; border-radius: 16px;
+  margin-top: 20px; margin-bottom: auto;
+  background: rgba(59,130,246,.18);
+  display: flex; align-items: center; justify-content: center;
+}
+.gcard-icon svg { width: 26px; height: 26px; color: #fff; stroke-width: 1.6; }
+.gcard-title {
+  font-family: 'Satoshi','Inter',sans-serif;
+  font-size: 18px; font-weight: 700; letter-spacing: -.2px;
+  color: #fff; margin: 26px 0 8px;
+}
+.gcard-desc { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.62); }
+.gcard-arrow {
+  position: absolute; top: 26px; right: 26px;
+  width: 34px; height: 34px; border-radius: 9999px;
+  background: rgba(255,255,255,.06); color: rgba(255,255,255,.7);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .25s, color .25s;
+}
+.gcard-arrow svg { width: 15px; height: 15px; }
+.gcard:hover .gcard-arrow { background: var(--blue); color: #fff; }
+[dir="rtl"] .gcard-arrow { right: auto; left: 26px; }
+[dir="rtl"] .gcard-arrow svg { transform: scaleX(-1); }
+[dir="rtl"] .gcard { text-align: right; }
+@media (max-width: 700px) { .gcard { flex-basis: 240px; min-height: 320px; } }
+
+html[data-theme="light"] .gcard {
+  background: linear-gradient(155deg, rgba(37,99,235,.07), #ffffff 55%);
+  border-color: rgba(17,24,39,.08);
+}
+html[data-theme="light"] .gcard:hover { border-color: rgba(37,99,235,.3); }
+html[data-theme="light"] .gcard-index { color: rgba(17,24,39,.35); }
+html[data-theme="light"] .gcard-icon { background: rgba(37,99,235,.1); }
+html[data-theme="light"] .gcard-icon svg { color: var(--blue); }
+html[data-theme="light"] .gcard-title { color: #111827; }
+html[data-theme="light"] .gcard-desc { color: var(--muted); }
+html[data-theme="light"] .gcard-arrow { background: rgba(17,24,39,.05); color: rgba(17,24,39,.5); }
+html[data-theme="light"] .gcard:hover .gcard-arrow { background: var(--blue); color: #fff; }
+html[data-theme="light"] .gcard-nav-btn { background: rgba(17,24,39,.03); }
+html[data-theme="light"] .gcard-nav-btn:hover:not(:disabled) { background: rgba(37,99,235,.1); border-color: rgba(37,99,235,.35); }
 
 /* ─── CAL.COM EMBED (section 10) ─────────────────────
    Copied from contact.html so the booking step looks identical on both pages,
@@ -1101,7 +1225,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="step-grid">
       <div class="step-card reveal">
-        <span class="step-n" aria-hidden="true">1</span>
+        <div class="step-head">
+          <span class="step-n" aria-hidden="true">1</span>
+          <span class="svc-feature-icon svc-feature-icon--md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+        </div>
         <span class="step-t" data-en="Visibility audit" data-fr="Audit de visibilité" data-ar="تدقيق الظهور">Audit de visibilité</span>
         <p class="step-d"
           data-en="Where you actually stand today: what you rank for, what you do not, what competitors take instead, and what the technical state of the site allows. This is also where we say plainly if SEO is not your bottleneck."
@@ -1109,7 +1236,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           data-ar="أين تقف فعلاً اليوم: على أي كلمات تظهر، وعلى أيها لا، وما يأخذه المنافسون بدلاً منك، وما تسمح به الحالة التقنية للموقع. وهنا أيضاً نقول لك بصراحة إن لم يكن SEO هو عنق الزجاجة الحقيقي.">Où vous en êtes réellement : sur quoi vous ressortez, sur quoi non, ce que les concurrents prennent à votre place, et ce que l'état technique du site autorise. C'est aussi là qu'on vous dit franchement si le SEO n'est pas votre vrai goulot.</p>
       </div>
       <div class="step-card reveal" style="transition-delay:.06s">
-        <span class="step-n" aria-hidden="true">2</span>
+        <div class="step-head">
+          <span class="step-n" aria-hidden="true">2</span>
+          <span class="svc-feature-icon svc-feature-icon--md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
+        </div>
         <span class="step-t" data-en="Structured content" data-fr="Contenu structuré" data-ar="محتوى مهيكل">Contenu structuré</span>
         <p class="step-d"
           data-en="One page per real intent, written to be read by a human and parsed by a machine: clear headings, self-contained answers, internal links that follow how visitors actually move. This is the part that serves Google and the answer engines at the same time."
@@ -1117,7 +1247,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           data-ar="صفحة لكل نية بحث حقيقية، مكتوبة ليقرأها إنسان وتحللها آلة: عناوين واضحة، أجوبة مكتملة، روابط داخلية تتبع تنقل الزوار الفعلي. هذا الجزء يخدم جوجل ومحركات الأجوبة في الوقت نفسه.">Une page par intention réelle, écrite pour être lue par un humain et analysée par une machine : titres clairs, réponses autonomes, liens internes qui suivent le cheminement réel des visiteurs. C'est la partie qui sert Google et les moteurs de réponse en même temps.</p>
       </div>
       <div class="step-card reveal" style="transition-delay:.12s">
-        <span class="step-n" aria-hidden="true">3</span>
+        <div class="step-head">
+          <span class="step-n" aria-hidden="true">3</span>
+          <span class="svc-feature-icon svc-feature-icon--md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        </div>
         <span class="step-t" data-en="Technical &amp; trust" data-fr="Technique &amp; confiance" data-ar="التقني والثقة">Technique &amp; confiance</span>
         <p class="step-d"
           data-en="Speed, structured data, mobile, clean indexing. Then the trust signals: the Google Business Profile, reviews, and consistent mentions of your business, which is what both the local pack and an answer engine lean on to decide you are real."
@@ -1125,7 +1258,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           data-ar="السرعة، البيانات المهيكلة، الجوال، فهرسة نظيفة. ثم إشارات الثقة: بطاقة Google Business Profile، التقييمات، واتساق ذكر مقاولتك، وهو ما تعتمد عليه الحزمة المحلية ومحرك الأجوبة معاً ليحكما بأنك موجود فعلاً.">Vitesse, données structurées, mobile, indexation propre. Puis les signaux de confiance : la fiche Google Business Profile, les avis, la cohérence des mentions de votre entreprise, sur quoi s'appuient à la fois le pack local et un moteur de réponse pour juger que vous existez vraiment.</p>
       </div>
       <div class="step-card reveal" style="transition-delay:.18s">
-        <span class="step-n" aria-hidden="true">4</span>
+        <div class="step-head">
+          <span class="step-n" aria-hidden="true">4</span>
+          <span class="svc-feature-icon svc-feature-icon--md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>
+        </div>
         <span class="step-t" data-en="Ongoing monitoring" data-fr="Suivi continu" data-ar="متابعة مستمرة">Suivi continu</span>
         <p class="step-d"
           data-en="Search Console and analytics read every month, on your own data: which queries bring people in, which pages convert, what to write next. SEO is not delivered once, it is corrected as the results come back."
@@ -1154,19 +1290,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="benefit-grid">
       <div class="benefit-item reveal">
-        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
         <span data-en="Sites that started from zero Google visibility and now show up in the first local results for their trade queries."
           data-fr="Des sites partis de zéro visibilité Google, aujourd'hui présents dans les premiers résultats locaux sur les requêtes de leur métier."
           data-ar="مواقع انطلقت من غياب تام على جوجل، وهي اليوم حاضرة في النتائج المحلية الأولى على استعلامات مجالها.">Des sites partis de zéro visibilité Google, aujourd'hui présents dans les premiers résultats locaux sur les requêtes de leur métier.</span>
       </div>
       <div class="benefit-item reveal" style="transition-delay:.06s">
-        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
         <span data-en="Google Business Profiles completed and kept active, appearing on Maps where previously there was nothing to find."
           data-fr="Des fiches Google Business Profile complétées et tenues actives, qui apparaissent sur Maps là où il n'y avait rien à trouver."
           data-ar="بطاقات Google Business Profile مكتملة ومحدَّثة، تظهر على خرائط جوجل حيث لم يكن هناك ما يُعثر عليه.">Des fiches Google Business Profile complétées et tenues actives, qui apparaissent sur Maps là où il n'y avait rien à trouver.</span>
       </div>
       <div class="benefit-item reveal" style="transition-delay:.12s">
-        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="svc-feature-icon svc-feature-icon--md"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
         <span data-en="Journeys rebuilt so a visit ends on WhatsApp or a phone call, which is the only part of a ranking the client feels."
           data-fr="Des parcours refaits pour que la visite se termine sur WhatsApp ou un appel, la seule partie d'un classement que le client ressent."
           data-ar="رحلات مُعاد بناؤها لتنتهي الزيارة على واتساب أو بمكالمة، وهو الجزء الوحيد من الترتيب الذي يلمسه العميل.">Des parcours refaits pour que la visite se termine sur WhatsApp ou un appel, la seule partie d'un classement que le client ressent.</span>
@@ -1196,27 +1332,66 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       data-fr="Référencer un site inutilisable, c'est payer deux fois. Si la base doit d'abord être construite ou refaite, c'est le même studio."
       data-ar="تحسين موقع غير قابل للاستخدام يعني الدفع مرتين. وإن كان الأساس يحتاج إلى بناء أو إعادة بناء أولاً، فالاستوديو هو نفسه.">Référencer un site inutilisable, c'est payer deux fois. Si la base doit d'abord être construite ou refaite, c'est le même studio.</p>
 
-    <div class="xsell-grid reveal">
-      <a href="/creation-site-vitrine-maroc" class="xsell-item">
-        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg></span>
-        <span class="xsell-name" data-en="Showcase website" data-fr="Site vitrine" data-ar="موقع تعريفي">Site vitrine</span>
-        <svg class="xsell-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="/creation-site-e-commerce-maroc" class="xsell-item">
-        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>
-        <span class="xsell-name" data-en="E-commerce" data-fr="Site e-commerce" data-ar="متجر إلكتروني">Site e-commerce</span>
-        <svg class="xsell-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="/developpement-web-sur-mesure-maroc" class="xsell-item">
-        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
-        <span class="xsell-name" data-en="Custom development" data-fr="Développement sur-mesure" data-ar="تطوير حسب الطلب">Développement sur-mesure</span>
-        <svg class="xsell-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a href="/refonte-site-web-maroc" class="xsell-item">
-        <span class="svc-feature-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
-        <span class="xsell-name" data-en="Website redesign" data-fr="Refonte de site" data-ar="إعادة تصميم الموقع">Refonte de site</span>
-        <svg class="xsell-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+    <div class="reveal" data-carousel>
+      <div class="gcard-nav">
+        <button type="button" class="gcard-nav-btn" data-role="prev" aria-label="Précédent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" class="gcard-nav-btn" data-role="next" aria-label="Suivant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="gcard-track">
+        <a href="/creation-site-vitrine-maroc" class="gcard">
+          <div class="gcard-index">( 01 )</div>
+          <span class="gcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></span>
+          <span class="gcard-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg></span>
+          <div>
+            <div class="gcard-title" data-en="Showcase website" data-fr="Site vitrine" data-ar="موقع تعريفي">Site vitrine</div>
+            <p class="gcard-desc"
+              data-en="A showcase that builds trust and turns visitors into clients."
+              data-fr="Une vitrine qui inspire confiance et convertit vos visiteurs."
+              data-ar="واجهة تعرض عملك وتحول الزوار إلى عملاء.">Une vitrine qui inspire confiance et convertit vos visiteurs.</p>
+          </div>
+        </a>
+        <a href="/creation-site-e-commerce-maroc" class="gcard">
+          <div class="gcard-index">( 02 )</div>
+          <span class="gcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></span>
+          <span class="gcard-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21 7H6"/></svg></span>
+          <div>
+            <div class="gcard-title" data-en="E-commerce" data-fr="Site e-commerce" data-ar="متجر إلكتروني">Site e-commerce</div>
+            <p class="gcard-desc"
+              data-en="An online store ready to sell, from cart to checkout."
+              data-fr="Une boutique en ligne prête à vendre, du panier au paiement."
+              data-ar="متجر إلكتروني جاهز للبيع، من السلة إلى الدفع.">Une boutique en ligne prête à vendre, du panier au paiement.</p>
+          </div>
+        </a>
+        <a href="/developpement-web-sur-mesure-maroc" class="gcard">
+          <div class="gcard-index">( 03 )</div>
+          <span class="gcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></span>
+          <span class="gcard-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+          <div>
+            <div class="gcard-title" data-en="Custom development" data-fr="Développement sur-mesure" data-ar="تطوير حسب الطلب">Développement sur-mesure</div>
+            <p class="gcard-desc"
+              data-en="Tools built to fit your exact needs."
+              data-fr="Des outils construits sur mesure pour vos besoins précis."
+              data-ar="أدوات مبنية خصيصاً لاحتياجاتك.">Des outils construits sur mesure pour vos besoins précis.</p>
+          </div>
+        </a>
+        <a href="/refonte-site-web-maroc" class="gcard">
+          <div class="gcard-index">( 04 )</div>
+          <span class="gcard-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></span>
+          <span class="gcard-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+          <div>
+            <div class="gcard-title" data-en="Website redesign" data-fr="Refonte de site" data-ar="إعادة تصميم الموقع">Refonte de site</div>
+            <p class="gcard-desc"
+              data-en="Start over with a faster, clearer, better-ranked site."
+              data-fr="Repartez d'un site plus rapide, plus clair, mieux référencé."
+              data-ar="موقع أسرع وأوضح وأفضل في الترتيب.">Repartez d'un site plus rapide, plus clair, mieux référencé.</p>
+          </div>
+        </a>
+      </div>
     </div>
 
     <p class="svc-band-note reveal">
@@ -1435,36 +1610,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="footer-col">
         <a href="/services" class="footer-col-title" style="display:block; color:inherit; text-decoration:none;" data-en="Services" data-fr="Services" data-ar="خدماتنا">Services</a>
         <div class="footer-col-links">
+          <a href="/creation-site-web-maroc" data-en="Website design Morocco" data-fr="Création site web Maroc" data-ar="إنشاء موقع ويب بالمغرب">Création site web Maroc</a>
           <a href="/refonte-site-web-maroc" data-en="Website Redesign" data-fr="Refonte de Site Web" data-ar="إعادة تصميم الموقع">Refonte de Site Web</a>
           <a href="/developpement-web-sur-mesure-maroc" data-en="Custom Web Development" data-fr="Développement Sur-Mesure" data-ar="تطوير حسب الطلب">Développement Sur-Mesure</a>
           <a href="/creation-site-e-commerce-maroc" data-en="E-commerce website Morocco" data-fr="Création site e-commerce Maroc" data-ar="إنشاء متجر إلكتروني بالمغرب">Création site e-commerce Maroc</a>
           <a href="/creation-site-vitrine-maroc" data-en="Showcase website Morocco" data-fr="Création site vitrine Maroc" data-ar="إنشاء موقع تعريفي بالمغرب">Création site vitrine Maroc</a>
           <a href="/referencement-seo-geo-maroc" data-en="SEO & GEO" data-fr="Référencement SEO & GEO" data-ar="تحسين محركات البحث SEO و GEO">Référencement SEO &amp; GEO</a>
-          <a href="/real-estate-web-design" data-en="Real Estate" data-fr="Immobilier" data-ar="عقارات">Immobilier</a>
-          <a href="/tourism-web-design" data-en="Tourism" data-fr="Tourisme" data-ar="سياحة">Tourisme</a>
-          <a href="/international-web-design" data-en="International" data-fr="International" data-ar="دولي">International</a>
-          <a href="/tarifs" data-en="Packages" data-fr="Packages" data-ar="الأسعار">Packages</a>
         </div>
       </div>
 
-      <!-- Col 3: cities -->
-      <div class="footer-col">
-        <div class="footer-col-title" data-en="Cities" data-fr="Villes" data-ar="المدن">Villes</div>
-        <div class="footer-col-links">
-          <a href="/creation-site-web-maroc" data-en="Website design Morocco" data-fr="Création site web Maroc" data-ar="إنشاء موقع ويب بالمغرب">Création site web Maroc</a>
-          <a href="/creation-site-web-casablanca" data-en="Website design Casablanca" data-fr="Création site web Casablanca" data-ar="تصميم مواقع الويب بالدار البيضاء">Création site web Casablanca</a>
-          <a href="/creation-site-web-rabat" data-en="Website design Rabat" data-fr="Création site web Rabat" data-ar="تصميم مواقع الويب بالرباط">Création site web Rabat</a>
-          <a href="/creation-site-web-marrakech" data-en="Website design Marrakech" data-fr="Création site web Marrakech" data-ar="تصميم مواقع الويب بمراكش">Création site web Marrakech</a>
-          <a href="/creation-site-web-tanger" data-en="Website design Tanger" data-fr="Création site web Tanger" data-ar="تصميم مواقع الويب بطنجة">Création site web Tanger</a>
-          <a href="/locations" data-en="See all cities →" data-fr="Voir toutes les villes →" data-ar="مشاهدة كل المدن ←">Voir toutes les villes →</a>
-        </div>
-      </div>
-
-      <!-- Col 4: studio -->
+<!-- Col 3: studio -->
       <div class="footer-col">
         <div class="footer-col-title" data-en="Studio" data-fr="Studio" data-ar="الاستوديو">Studio</div>
         <div class="footer-col-links">
           <a href="/projects" data-en="Projects" data-fr="Projets" data-ar="مشاريعنا">Projets</a>
+          <a href="/tarifs" data-en="Packages" data-fr="Packages" data-ar="الأسعار">Packages</a>
           <a href="/blog/" data-en="Blog" data-fr="Blog" data-ar="المدونة">Blog</a>
           <a href="/faq" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
           <a href="/contact" data-en="Contact" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
@@ -1503,6 +1663,34 @@ document.querySelectorAll('.faq-question').forEach(function (q) {
     document.querySelectorAll('.faq-item.open').forEach(function (el) { el.classList.remove('open'); });
     if (!wasOpen) item.classList.add('open');
   });
+});
+
+/* ══ GRADIENT CARD CAROUSEL nav (mirrors the testimonial carousel's
+   prev/next logic in assets/index-main.js, scoped locally since this
+   page loads no shared carousel script). Binds every [data-carousel]
+   root on the page, so a new carousel section needs no new script. ══ */
+document.querySelectorAll('[data-carousel]').forEach(function (root) {
+  var track = root.querySelector('.gcard-track');
+  var prevBtn = root.querySelector('[data-role="prev"]');
+  var nextBtn = root.querySelector('[data-role="next"]');
+  if (!track || !prevBtn || !nextBtn) return;
+  var isRTL = function () { return document.documentElement.getAttribute('dir') === 'rtl'; };
+  var step = function () {
+    var card = track.querySelector('.gcard');
+    var gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+    return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+  var updateArrows = function () {
+    var maxScroll = track.scrollWidth - track.clientWidth - 1;
+    var pos = Math.abs(track.scrollLeft);
+    prevBtn.disabled = pos <= 1;
+    nextBtn.disabled = pos >= maxScroll || maxScroll <= 0;
+  };
+  nextBtn.addEventListener('click', function () { track.scrollBy({ left: (isRTL() ? -1 : 1) * step(), behavior: 'smooth' }); });
+  prevBtn.addEventListener('click', function () { track.scrollBy({ left: (isRTL() ? 1 : -1) * step(), behavior: 'smooth' }); });
+  track.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  setTimeout(updateArrows, 50);
 });
 </script>
 

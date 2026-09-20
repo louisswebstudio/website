@@ -1024,8 +1024,94 @@ html[data-theme="light"] .article-cta {
   border: 1px solid var(--l-border);
   box-shadow: var(--l-shadow-md);
 }
+html[data-theme="light"] .article-cta {
+  background: var(--l-surface);
+  border: 1px solid var(--l-border);
+  box-shadow: var(--l-shadow-md);
+}
 html[data-theme="light"] .article-cta p { color: var(--muted); }
 html[data-theme="light"] .article-cta p a { color: var(--l-blue-text); }
+
+/* ── Blog listing: lead card + eyebrow ── */
+html[data-theme="light"] .eyebrow { color: var(--l-blue-text); }
+html[data-theme="light"] .meta-row { color: var(--muted2); }
+html[data-theme="light"] .blog-featured {
+  background: var(--l-surface);
+  border: 1px solid var(--l-border);
+  box-shadow: var(--l-shadow-sm);
+}
+html[data-theme="light"] .blog-featured:hover {
+  border-color: rgba(37,99,235,0.30);
+  box-shadow: var(--l-shadow-lg);
+}
+/* The photo feathered into a near-black panel on dark; on white it has to
+   fade to the surface colour instead or it reads as a bruise on the card. */
+html[data-theme="light"] .blog-featured-media::after {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 62%, rgba(255,255,255,0.92) 100%);
+}
+html[data-theme="light"] .blog-featured-title { color: var(--l-text); }
+html[data-theme="light"] .blog-featured-excerpt { color: var(--muted); }
+html[data-theme="light"] .blog-card { background: var(--l-surface); }
+html[data-theme="light"] .blog-thumb::after { display: none; }
+html[data-theme="light"] .blog-card-foot { border-top-color: var(--l-border); }
+
+/* ── Article: crumbs, contents, share, author, related ── */
+html[data-theme="light"] .article-crumbs,
+html[data-theme="light"] .article-crumbs a { color: var(--muted2); }
+html[data-theme="light"] .article-crumbs a:hover { color: var(--l-text); }
+html[data-theme="light"] .article-crumbs .current { color: var(--l-text-soft); }
+html[data-theme="light"] .article-hero-figure {
+  border-color: var(--l-border);
+  box-shadow: var(--l-shadow-md);
+}
+html[data-theme="light"] .article-toc-inner {
+  border-color: var(--l-border);
+  background: var(--l-surface);
+}
+html[data-theme="light"] .article-toc-title { color: var(--muted2); }
+html[data-theme="light"] .article-toc a {
+  color: var(--l-text-soft);
+  border-left-color: var(--l-border);
+}
+html[data-theme="light"] .article-toc a:hover,
+html[data-theme="light"] .article-toc a.active { color: var(--l-text); }
+html[data-theme="light"] .article-body > p:first-of-type { color: var(--l-text); }
+html[data-theme="light"] .article-body h2 { border-top-color: var(--l-border); }
+html[data-theme="light"] .article-body a { color: var(--l-blue-text); }
+html[data-theme="light"] .article-body img { border-color: var(--l-border); }
+html[data-theme="light"] .article-share { border-top-color: var(--l-border); }
+html[data-theme="light"] .article-share-label { color: var(--muted2); }
+html[data-theme="light"] .share-btn {
+  border-color: var(--l-border-str);
+  background: var(--l-surface);
+  color: var(--l-text-soft);
+}
+html[data-theme="light"] .share-btn:hover {
+  color: var(--l-blue-text);
+  border-color: rgba(37,99,235,0.4);
+  background: rgba(37,99,235,0.08);
+}
+html[data-theme="light"] .share-copied { color: var(--l-blue-text); }
+html[data-theme="light"] .article-author {
+  border-color: var(--l-border);
+  background: var(--l-surface);
+  box-shadow: var(--l-shadow-sm);
+}
+html[data-theme="light"] .article-author-name { color: var(--l-text); }
+html[data-theme="light"] .article-author-bio { color: var(--muted); }
+html[data-theme="light"] .related-title { color: var(--l-text); }
+html[data-theme="light"] .related-all { color: var(--l-blue-text); }
+html[data-theme="light"] .related-card {
+  background: var(--l-surface);
+  border-color: var(--l-border);
+  box-shadow: var(--l-shadow-sm);
+}
+html[data-theme="light"] .related-card:hover {
+  border-color: rgba(37,99,235,0.30);
+  box-shadow: var(--l-shadow-md);
+}
+html[data-theme="light"] .related-card-title { color: var(--l-text); }
+html[data-theme="light"] .related-card-date { color: var(--muted2); }
 
 /* ══ 404 ═════════════════════════════════════════════════════════════════ */
 html[data-theme="light"] .nf-wrap h1,
@@ -1044,7 +1130,7 @@ html[data-theme="light"] .nf-links { border-color: var(--l-border); }
   html[data-theme="light"] nav { background: rgba(255,255,255,0.97); }
 }
 
-/* ── FOOTER: 4-column grid (light) ──
+/* ── FOOTER: 5-column grid (light) ──
    .footer-col-title is #fff in the dark theme, which is invisible on the
    light band. Flip it to the standard dark text colour, and give the
    round social buttons + the contact/nav divider the same neutral
