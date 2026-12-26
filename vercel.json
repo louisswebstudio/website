@@ -3,6 +3,23 @@
   "buildCommand": "npm run build",
   "outputDirectory": ".",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/tarifs{.html}?{/}?", "destination": "/contact", "permanent": true },
+    { "source": "/services{.html}?{/}?", "destination": "/", "permanent": true },
+    { "source": "/blog/prix-creation-site-web-maroc{/}?", "destination": "/contact", "permanent": true },
+    { "source": "/blog/creation-site-web-maroc{/}?", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/blog/delai-creation-site-web-maroc{/}?", "destination": "/creation-site-web-maroc", "permanent": true },
+    { "source": "/blog/fiche-google-business-maroc{/}?", "destination": "/referencement-seo-geo-maroc", "permanent": true },
+    { "source": "/blog/referencement-google-cabinet-dentaire-maroc{/}?", "destination": "/referencement-seo-geo-maroc", "permanent": true },
+    { "source": "/blog/site-web-agence-immobiliere-maroc{/}?", "destination": "/real-estate-web-design", "permanent": true },
+    { "source": "/blog/reservation-directe-riad-maroc-sans-booking{/}?", "destination": "/tourism-web-design", "permanent": true },
+    { "source": "/blog/site-web-location-voiture-maroc{/}?", "destination": "/tourism-web-design", "permanent": true },
+    { "source": "/blog/site-web-restaurant-maroc-plus-de-clients{/}?", "destination": "/creation-site-vitrine-maroc", "permanent": true },
+    { "source": "/blog/site-web-salon-coiffure-esthetique-maroc{/}?", "destination": "/creation-site-vitrine-maroc", "permanent": true },
+    { "source": "/blog/site-web-ou-instagram-business-maroc{/}?", "destination": "/creation-site-vitrine-maroc", "permanent": true },
+    { "source": "/blog{/}?", "destination": "/", "permanent": true },
+    { "source": "/blog/:path*{/}?", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/((?!index\\.html$).+)",

@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<!-- lang="fr" because French is what both the crawler and a first-time visitor
-     render (see assets/index-lang.js). The EN/AR switcher updates this at
-     runtime. -->
-<html lang="fr">
+<!-- lang is this page's default language: what crawlers and first-time visitors
+     get. The EN/FR switcher updates it at runtime (assets/index-lang.js). -->
+<html lang="en">
 <head>
 <!-- Google Tag Manager (externalized for strict CSP; deferred + loads gtm.js on
      first interaction so it never blocks rendering — see assets/gtm-init.js) -->
@@ -12,15 +11,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- The data-* attributes are the single source of truth for the localized
      title/description; assets/index-lang.js reads them instead of hardcoding
-     its own strings. Keep the French copy first — it is what gets indexed. -->
+     its own strings. The static text must match <html lang>. -->
 <title data-en="Premium Websites for Businesses in Morocco | Louiss Web Studio"
-       data-fr="Création de Sites Web Premium au Maroc | Louiss Web Studio"
-       data-ar="تصميم مواقع إلكترونية احترافية بالمغرب | Louiss Web Studio">Création de Sites Web Premium au Maroc | Louiss Web Studio</title>
+       data-fr="Création de Sites Web Premium au Maroc | Louiss Web Studio">Premium Websites for Businesses in Morocco | Louiss Web Studio</title>
 <meta name="description"
       data-en="Premium, fast websites for businesses that want more customers and credibility. Based in Tanger, working across Morocco. Free quote within 24h."
       data-fr="Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise. Devis gratuit sous 24h, livraison en 7 à 14 jours."
-      data-ar="استوديو ويب بطنجة: مواقع عصرية وسريعة مصممة لتحويل الزوار إلى عملاء. عرض سعر مجاني خلال 24 ساعة."
-      content="Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise. Devis gratuit sous 24h, livraison en 7 à 14 jours.">
+      content="Premium, fast websites for businesses that want more customers and credibility. Based in Tanger, working across Morocco. Free quote within 24h.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.louisswebstudio.com/">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -36,29 +33,24 @@
 <meta property="og:title"
       data-en="Premium Websites for Businesses in Morocco | Louiss Web Studio"
       data-fr="Création de Sites Web Premium au Maroc | Louiss Web Studio"
-      data-ar="تصميم مواقع إلكترونية احترافية بالمغرب | Louiss Web Studio"
-      content="Création de Sites Web Premium au Maroc | Louiss Web Studio">
+      content="Premium Websites for Businesses in Morocco | Louiss Web Studio">
 <meta property="og:description"
       data-en="Premium, fast websites for businesses that want more customers and credibility. Based in Tanger, working across Morocco. Free quote within 24h."
       data-fr="Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise. Devis gratuit sous 24h, livraison en 7 à 14 jours."
-      data-ar="استوديو ويب بطنجة: مواقع عصرية وسريعة مصممة لتحويل الزوار إلى عملاء. عرض سعر مجاني خلال 24 ساعة."
-      content="Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise. Devis gratuit sous 24h, livraison en 7 à 14 jours.">
+      content="Premium, fast websites for businesses that want more customers and credibility. Based in Tanger, working across Morocco. Free quote within 24h.">
 <meta property="og:image" content="https://www.louisswebstudio.com/logo.png">
-<meta property="og:locale" content="fr_MA">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:locale:alternate" content="ar_MA">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_MA">
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
       data-en="Premium Websites for Businesses in Morocco | Louiss Web Studio"
       data-fr="Création de Sites Web Premium au Maroc | Louiss Web Studio"
-      data-ar="تصميم مواقع إلكترونية احترافية بالمغرب | Louiss Web Studio"
-      content="Création de Sites Web Premium au Maroc | Louiss Web Studio">
+      content="Premium Websites for Businesses in Morocco | Louiss Web Studio">
 <meta name="twitter:description"
       data-en="Premium, fast websites for businesses that want more customers and credibility. Based in Tanger, working across Morocco. Free quote within 24h."
       data-fr="Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise. Devis gratuit sous 24h, livraison en 7 à 14 jours."
-      data-ar="استوديو ويب بطنجة: مواقع عصرية وسريعة مصممة لتحويل الزوار إلى عملاء. عرض سعر مجاني خلال 24 ساعة."
-      content="Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise. Devis gratuit sous 24h, livraison en 7 à 14 jours.">
+      content="Premium, fast websites for businesses that want more customers and credibility. Based in Tanger, working across Morocco. Free quote within 24h.">
 <meta name="twitter:image" content="https://www.louisswebstudio.com/logo.png">
 <!-- Preconnect to font + asset origins so the handshake (DNS/TCP/TLS) happens early -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,11 +67,11 @@
      (non-blocking) and activated by assets/fonts.js once loaded. <noscript> keeps
      them working when JS is disabled. -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" media="print" data-async-font>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet" media="print" data-async-font>
 <noscript>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
 </noscript>
 <script defer src="assets/fonts.js"></script>
@@ -103,6 +95,10 @@
      for dark-mode visitors. See assets/theme-init.js for how the attribute is
      set before paint. -->
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/work-cards.css">
+<link rel="stylesheet" href="assets/testimonials.css">
+<link rel="stylesheet" href="assets/booking.css">
+<!-- <link rel="stylesheet" href="assets/booking-orbit.css"> -->
 <!-- Structured data: tells Google this domain IS the "Louiss Web Studio" brand,
      links the Instagram/Dribbble profiles as the same entity (sameAs), and
      exposes the business name/logo/area served for branded search + knowledge
@@ -120,8 +116,7 @@
       "url": "https://www.louisswebstudio.com/",
       "logo": "https://www.louisswebstudio.com/logo.png",
       "image": "https://www.louisswebstudio.com/logo.png",
-      "description": "Studio de web design au Maroc. Sites web modernes, rapides et sur-mesure pour les entreprises marocaines.",
-      "email": "louiss.webstudio@gmail.com",
+      "description": "Web design studio in Morocco. Modern, fast, custom websites for Moroccan businesses.",
       "telephone": "+212716490397",
       "priceRange": "$$",
       "areaServed": [
@@ -143,12 +138,12 @@
         "addressCountry": "MA"
       },
       "makesOffer": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Création de site web (web design)", "serviceType": "Web design" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Développement de site web sur-mesure", "serviceType": "Web development" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Site e-commerce", "serviceType": "E-commerce development" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Système de réservation en ligne", "serviceType": "Booking system development" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Référencement (SEO)", "serviceType": "Search engine optimization" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maintenance et support de site web", "serviceType": "Website maintenance" } }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website creation (web design)", "serviceType": "Web design" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom website development", "serviceType": "Web development" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce website", "serviceType": "E-commerce development" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Online booking system", "serviceType": "Booking system development" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Search engine optimization (SEO)", "serviceType": "Search engine optimization" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website maintenance and support", "serviceType": "Website maintenance" } }
       ],
       "contactPoint": {
         "@type": "ContactPoint",
@@ -157,20 +152,20 @@
         "availableLanguage": ["French", "Arabic", "English"]
       },
       "knowsAbout": [
-        "Création de sites web",
-        "Création de sites web au Maroc",
+        "Website creation",
+        "Website creation in Morocco",
         "Web design",
-        "Développement web",
-        "Sites web sur mesure",
-        "Sites web e-commerce",
-        "Systèmes de réservation en ligne",
-        "Référencement naturel (SEO)",
-        "Sites web multilingues (français, anglais, arabe)",
-        "Interfaces RTL en arabe",
+        "Web development",
+        "Custom websites",
+        "E-commerce websites",
+        "Online booking systems",
+        "Search engine optimization (SEO)",
+        "Multilingual websites (French, English, Arabic)",
+        "Arabic RTL interfaces",
         "Next.js",
         "Sanity CMS",
-        "Intégration de maquettes Figma en code",
-        "Identité visuelle et image de marque"
+        "Figma design to code",
+        "Visual identity and branding"
       ],
       "sameAs": [
         "https://www.instagram.com/louiss.webstudio/",
@@ -215,9 +210,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </a>
 
     <div class="nav-links">
-      <a href="/projects" class="nav-link" data-en="Projects" data-fr="Projets" data-ar="المشاريع">Projets</a>
-      <a href="#faq" class="nav-link" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
-      <a href="/contact" class="nav-link" data-en="Contact Us" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
+      <a href="/projects" class="nav-link" data-en="Projects" data-fr="Projets">Projects</a>
+      <a href="#faq" class="nav-link" data-en="FAQ" data-fr="FAQ">FAQ</a>
+      <a href="/contact" class="nav-link" data-en="Contact Us" data-fr="Contact">Contact Us</a>
     </div>
 
     <div class="nav-right">
@@ -238,7 +233,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Language Switcher -->
       <div class="lang-switcher" id="langSwitcher">
         <div class="lang-btn">
-          <div class="lang-flag" id="activeLangFlag"><img id="activeFlagImg" src="https://flagcdn.com/w40/gb.png" alt="EN" width="40" height="30" class="flag-img"></div>
+          <div class="lang-flag" id="activeLangFlag"><img id="activeFlagImg" src="https://flagcdn.com/w40/us.png" alt="EN" width="40" height="30" class="flag-img"></div>
           <span class="lang-code" id="activeLangCode">EN</span>
           <span class="lang-chevron">
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="#a3a3a3" stroke-width="1.4" stroke-linecap="round"/></svg>
@@ -246,7 +241,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="lang-dropdown">
           <div class="lang-option active" id="opt-en">
-            <div class="lang-opt-flag"><img src="https://flagcdn.com/w40/gb.png" alt="EN" width="40" height="30" loading="lazy" class="flag-img"></div>
+            <div class="lang-opt-flag"><img src="https://flagcdn.com/w40/us.png" alt="EN" width="40" height="30" loading="lazy" class="flag-img"></div>
             <span class="lang-opt-code">English</span>
           </div>
           <div class="lang-divider"></div>
@@ -254,11 +249,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="lang-opt-flag"><img src="https://flagcdn.com/w40/fr.png" alt="FR" width="40" height="30" loading="lazy" class="flag-img"></div>
             <span class="lang-opt-code">Français</span>
           </div>
-          <div class="lang-divider"></div>
-          <div class="lang-option" id="opt-ar">
-            <div class="lang-opt-flag"><img src="https://flagcdn.com/w40/sa.png" alt="AR" width="40" height="30" loading="lazy" class="flag-img"></div>
-            <span class="lang-opt-code">العربية</span>
-          </div>
+          
         </div>
       </div>
 
@@ -269,7 +260,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="hamburger-bar"></span>
       </button>
 
-      <a href="/contact" class="btn-primary" data-en="Book a Call" data-fr="Réserver un Appel" data-ar="احجز مكالمة">Réserver un Appel</a>
+      <a href="/contact" class="btn-primary" data-en="Book a Call" data-fr="Réserver un Appel">Book a Call</a>
     </div>
   </div>
 </nav>
@@ -285,9 +276,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">&#x2715;</button>
   </div>
   <div class="menu-center">
-    <a href="/projects" class="mobile-menu-link" data-en="Projects" data-fr="Projets" data-ar="المشاريع">Projets</a>
-    <a href="#faq"      class="mobile-menu-link" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
-    <a href="/contact"      class="mobile-menu-link" data-en="Contact Us"    data-fr="Contact" data-ar="تواصل معنا">Contact</a>
+    <a href="/projects" class="mobile-menu-link" data-en="Projects" data-fr="Projets">Projects</a>
+    <a href="#faq"      class="mobile-menu-link" data-en="FAQ" data-fr="FAQ">FAQ</a>
+    <a href="/contact"      class="mobile-menu-link" data-en="Contact Us"    data-fr="Contact">Contact Us</a>
 
     <!-- Theme toggle (mobile nav). Same .theme-toggle class as the navbar
          button, so assets/theme-toggle.js binds both and keeps them in sync.
@@ -306,8 +297,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
   <div class="menu-bottom">
-    <a href="/contact#cal-embed" class="mobile-menu-cta"
-       data-en="Start a Project" data-fr="Démarrer un Projet" data-ar="ابدأ مشروعك">Démarrer un Projet</a>
+    <a href="#book" class="mobile-menu-cta"
+       data-en="Start a Project" data-fr="Démarrer un Projet">Start a Project</a>
   </div>
 </div>
 
@@ -321,16 +312,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="hero-title-block">
       <h1 class="hero-h1">
-        <span class="hero-h1-line1" data-en="We Build Websites" data-fr="On Crée des Sites" data-ar="نبني مواقع">On Crée des Sites</span><span class="hero-h1-blue" data-en="" data-fr="" data-ar=""></span>
-        <span class="hero-h1-line3" data-en="that Bring You <span class='hero-h1-blue'>Clients</span>" data-fr="qui Attirent des <span class='hero-h1-blue'>Clients</span>" data-ar="تجلب لك <span class='hero-h1-blue'>العملاء</span>">qui Attirent des <span class="hero-h1-blue">Clients</span></span>
+        <span class="hero-h1-line1" data-en="We Build Websites" data-fr="On Crée des Sites">We Build Websites</span><span class="hero-h1-blue" data-en="" data-fr=""></span>
+        <span class="hero-h1-line3" data-en="that Bring You <span class='hero-h1-blue'>Clients</span>" data-fr="qui Attirent des <span class='hero-h1-blue'>Clients</span>">that Bring You <span class='hero-h1-blue'>Clients</span></span>
       </h1>
 
-        <p class="hero-desc" data-en="From Figma to live in 7 to 14 days. Clean, fast, custom-built websites for businesses that want to stand out" data-fr="De Figma à votre site en 7 à 14 jours. Rapide, soigné, sur-mesure, pour les entreprises qui veulent se démarquer." data-ar="من Figma إلى الإنترنت خلال 7 إلى 14 يوماً. مواقع نظيفة وسريعة ومخصصة للشركات التي تريد التميز">De Figma à votre site en 7 à 14 jours. Rapide, soigné, sur-mesure, pour les entreprises qui veulent se démarquer.</p>
+        <p class="hero-desc" data-en="From Figma to live in 7 to 14 days. Clean, fast, custom-built websites for businesses that want to stand out" data-fr="De Figma à votre site en 7 à 14 jours. Rapide, soigné, sur-mesure, pour les entreprises qui veulent se démarquer.">From Figma to live in 7 to 14 days. Clean, fast, custom-built websites for businesses that want to stand out</p>
 
 
         <div class="hero-ctas">
-          <a href="/contact#cal-embed" class="btn-primary" data-en="Start Your Project" data-fr="Démarrer Votre Projet" data-ar="ابدأ مشروعك">Démarrer Votre Projet</a>
-          <a href="#work" class="btn-secondary" data-en="View Portfolio" data-fr="Voir nos réalisations" data-ar="اعرض أعمالنا">Voir nos réalisations</a>
+          <a href="#book" class="btn-primary" data-en="Start Your Project" data-fr="Démarrer Votre Projet">Start Your Project</a>
+          <a href="#work" class="btn-secondary" data-en="View Portfolio" data-fr="Voir nos réalisations">View Portfolio</a>
         </div>
     </div>
 
@@ -344,22 +335,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Hero image strip — outside container, full viewport width -->
   <div class="hero-bottom-mockups">
     <div class="hero-bmock-track">
-      <div class="hero-bmock-item"><img src="./assets/images/card-1.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 1" width="650" height="368" fetchpriority="high"></div>
-      <div class="hero-bmock-item"><img src="./assets/images/card-2.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 2" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item"><img src="./assets/images/card-3.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 3" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item"><img src="./assets/images/card-4.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 4" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item"><img src="./assets/images/card-5.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 5" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item"><img src="./assets/images/card 6.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 6" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item"><img src="./assets/images/card 8.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 8" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item"><img src="./assets/images/card-7.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 7" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-1.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 1" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-2.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 2" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-3.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 3" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-4.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 4" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-5.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 5" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card 6.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 6" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card 8.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 8" width="650" height="368" loading="lazy"></div>
-      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-7.webp" alt="Aperçu de site web réalisé par Louiss Web Studio — visuel 7" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-1.webp" alt="Website preview by Louiss Web Studio, image 1" data-en="Website preview by Louiss Web Studio, image 1" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 1" width="650" height="368" fetchpriority="high"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-2.webp" alt="Website preview by Louiss Web Studio, image 2" data-en="Website preview by Louiss Web Studio, image 2" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 2" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-3.webp" alt="Website preview by Louiss Web Studio, image 3" data-en="Website preview by Louiss Web Studio, image 3" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 3" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-4.webp" alt="Website preview by Louiss Web Studio, image 4" data-en="Website preview by Louiss Web Studio, image 4" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 4" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-5.webp" alt="Website preview by Louiss Web Studio, image 5" data-en="Website preview by Louiss Web Studio, image 5" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 5" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card 6.webp" alt="Website preview by Louiss Web Studio, image 6" data-en="Website preview by Louiss Web Studio, image 6" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 6" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card 8.webp" alt="Website preview by Louiss Web Studio, image 8" data-en="Website preview by Louiss Web Studio, image 8" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 8" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item"><img src="./assets/images/card-7.webp" alt="Website preview by Louiss Web Studio, image 7" data-en="Website preview by Louiss Web Studio, image 7" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 7" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-1.webp" alt="Website preview by Louiss Web Studio, image 1" data-en="Website preview by Louiss Web Studio, image 1" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 1" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-2.webp" alt="Website preview by Louiss Web Studio, image 2" data-en="Website preview by Louiss Web Studio, image 2" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 2" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-3.webp" alt="Website preview by Louiss Web Studio, image 3" data-en="Website preview by Louiss Web Studio, image 3" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 3" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-4.webp" alt="Website preview by Louiss Web Studio, image 4" data-en="Website preview by Louiss Web Studio, image 4" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 4" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-5.webp" alt="Website preview by Louiss Web Studio, image 5" data-en="Website preview by Louiss Web Studio, image 5" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 5" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card 6.webp" alt="Website preview by Louiss Web Studio, image 6" data-en="Website preview by Louiss Web Studio, image 6" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 6" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card 8.webp" alt="Website preview by Louiss Web Studio, image 8" data-en="Website preview by Louiss Web Studio, image 8" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 8" width="650" height="368" loading="lazy"></div>
+      <div class="hero-bmock-item" aria-hidden="true"><img src="./assets/images/card-7.webp" alt="Website preview by Louiss Web Studio, image 7" data-en="Website preview by Louiss Web Studio, image 7" data-fr="Aperçu de site web réalisé par Louiss Web Studio — visuel 7" width="650" height="368" loading="lazy"></div>
     </div>
   </div>
 
@@ -373,132 +364,79 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Work section heading -->
   <div class="work-header work-header--centered reveal">
     <div class="work-heading">
-      <span class="work-h-see" data-en="See Our Latest Creative " data-fr="Des sites qui génèrent des " data-ar="مواقع تجلب ">Des sites qui génèrent des </span><span class="work-h-accent" data-en="Websites" data-fr="clients" data-ar="العملاء">clients</span>
+      <span class="work-h-see" data-en="See Our Latest Creative " data-fr="Des sites qui génèrent des ">See Our Latest Creative </span><span class="work-h-accent" data-en="Websites" data-fr="clients">Websites</span>
     </div>
-    <p class="work-desc" data-en="From Figma to live in 7 to 14 days. Real websites built to bring you clients." data-fr="Chaque projet est pensé pour inspirer confiance, clarifier votre offre et transformer vos visiteurs en demandes qualifiées." data-ar="كل مشروع مصمم لبناء الثقة وتوضيح عرضك وتحويل زوارك إلى طلبات مؤهلة.">Chaque projet est pensé pour inspirer confiance, clarifier votre offre et transformer vos visiteurs en demandes qualifiées.</p>
+    <p class="work-desc" data-en="From Figma to live in 7 to 14 days. Real websites built to bring you clients." data-fr="Chaque projet est pensé pour inspirer confiance, clarifier votre offre et transformer vos visiteurs en demandes qualifiées.">From Figma to live in 7 to 14 days. Real websites built to bring you clients.</p>
   </div>
-  <!-- Portfolio Bento Grid — exact Figma layout -->
-  <div class="bento-grid">
-
-    <!-- Card 1: El Majdoub Immobilier — col 6–12, row 1 -->
-    <a href="/el-majdoub" class="bento-card bento-card-1 glow-card" data-hover-img="./assets/images/majdoiub project hover.webp">
-      <div class="bento-thumb">
-        <img src="./assets/images/majdoub project.webp" alt="Majdoub Immobilier" width="675" height="420" loading="lazy" class="bento-pos-6">
-        <img class="bento-hover-img" src="./assets/images/majdoiub project hover.webp" alt="Aperçu du projet Majdoub Immobilier" width="500" height="548" loading="lazy">
-      </div>
-      <div class="bento-info">
-        <div>
-          <div class="bento-cat">Immobilier · Location</div>
-          <div class="bento-title">El Majdoub Immobilier</div>
-          <div class="bento-result">Plateforme dynamique de gestion de biens</div>
-        </div>
-        <div class="bento-btn-expand">
-          <span>View project</span>
-          <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-      </div>
+  <!-- Project cards: assets/work-cards.css -->
+  <div class="wk-grid">
+    <a href="/kesh-majestic-mobility" class="wk-card">
+      <img src="assets/images/covers/kesh.webp" srcset="assets/images/covers/kesh-640.webp 640w, assets/images/covers/kesh.webp 1200w" sizes="(max-width: 699px) calc(100vw - 40px), 480px" width="1200" height="938" alt="Kesh Majestic Mobility, private chauffeur website in Marrakech" data-en="Kesh Majestic Mobility, private chauffeur website in Marrakech" data-fr="Kesh Majestic Mobility, site de chauffeur privé à Marrakech" loading="lazy" decoding="async">
+      <div class="wk-meta"><span>Kesh Majestic Mobility</span><span>2026</span></div>
     </a>
-
-    <!-- Card 2: Supreme Toiture — col 8–12, row 2 -->
-    <a href="/supreme-toiture" class="bento-card bento-card-2 glow-card" data-hover-img="./assets/images/hover sup toiture.webp">
-      <div class="bento-thumb">
-        <img src="./assets/images/figma-roofing.webp" alt="Supreme Toiture" width="720" height="1100" loading="lazy" class="bento-pos-2">
-        <img class="bento-hover-img" src="./assets/images/hover sup toiture.webp" alt="Aperçu du projet Supreme Toiture" width="500" height="548" loading="lazy">
-      </div>
-      <div class="bento-info">
-        <div>
-          <div class="bento-cat">Construction · Roofing</div>
-          <div class="bento-title">Supreme Toiture</div>
-          <div class="bento-result">Structure pensée pour générer des demandes</div>
-        </div>
-        <div class="bento-btn-expand">
-          <span>View project</span>
-          <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-      </div>
+    <a href="/la-manufacture-du-metal" class="wk-card">
+      <img src="assets/images/covers/metal.webp" srcset="assets/images/covers/metal-640.webp 640w, assets/images/covers/metal.webp 1200w" sizes="(max-width: 699px) calc(100vw - 40px), 480px" width="1200" height="938" alt="La Manufacture du Métal, website for metal structures and industrial buildings" data-en="La Manufacture du Métal, website for metal structures and industrial buildings" data-fr="La Manufacture du Métal, site de structures métalliques et bâtiments industriels" loading="lazy" decoding="async">
+      <div class="wk-meta"><span>La Manufacture du Métal</span><span>2026</span></div>
     </a>
-
-    <!-- Card 3 slot: Maison Monchef — col 1–5, row 1 -->
-    <a href="/maison-monchef" class="bento-card bento-card-3 dark2 glow-card" data-hover-img="./assets/images/hover maison monchef.webp">
-      <div class="bento-thumb">
-        <img src="./assets/images/projects/maison-monchef/1.webp" alt="Maison Monchef" width="932" height="640" loading="lazy" class="bento-pos-5">
-        <img class="bento-hover-img" src="./assets/images/hover maison monchef.webp" alt="Aperçu du projet Maison Monchef" width="466" height="420" loading="lazy">
-      </div>
-      <div class="bento-info">
-        <div>
-          <div class="bento-cat">Immobilier · Multilingue</div>
-          <div class="bento-title">Maison Monchef</div>
-          <div class="bento-result">Plateforme immobilière en trois langues</div>
-        </div>
-        <div class="bento-btn-expand">
-          <span>View project</span>
-          <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-      </div>
+    <a href="/cafea" class="wk-card">
+      <img src="assets/images/covers/cafea.webp" srcset="assets/images/covers/cafea-640.webp 640w, assets/images/covers/cafea.webp 1200w" sizes="(max-width: 699px) calc(100vw - 40px), 480px" width="1200" height="938" alt="Caféa, green coffee importer website in Morocco" data-en="Caféa, green coffee importer website in Morocco" data-fr="Caféa, site d'importateur de café vert au Maroc" loading="lazy" decoding="async">
+      <div class="wk-meta"><span>Caféa</span><span>2026</span></div>
     </a>
-
-    <!-- Card 4: Adventure Keys — col 1–7, row 2 -->
-    <a href="/adventure-keys" class="bento-card bento-card-4 dark2 glow-card" data-hover-img="./assets/images/hover adventure keys.webp">
-      <div class="bento-thumb">
-        <img src="./assets/images/figma-adventure.webp" alt="Adventure Keys" width="541" height="742" loading="lazy" class="bento-pos-1">
-        <img class="bento-hover-img" src="./assets/images/hover adventure keys.webp" alt="Aperçu du projet Adventure Keys" width="500" height="548" loading="lazy">
-      </div>
-      <div class="bento-info">
-        <div>
-          <div class="bento-cat">Travel · Tourism</div>
-          <div class="bento-title">Adventure Keys</div>
-          <div class="bento-result">Site vitrine plus clair et plus crédible</div>
-        </div>
-        <div class="bento-btn-expand">
-          <span>View project</span>
-          <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-      </div>
+    <a href="/mr-vip-driver" class="wk-card">
+      <img src="assets/images/covers/mrvip.webp" srcset="assets/images/covers/mrvip-640.webp 640w, assets/images/covers/mrvip.webp 1200w" sizes="(max-width: 699px) calc(100vw - 40px), 480px" width="1200" height="938" alt="MR VIP Driver, private chauffeur website in Tangier" data-en="MR VIP Driver, private chauffeur website in Tangier" data-fr="MR VIP Driver, site de chauffeur privé à Tanger" loading="lazy" decoding="async">
+      <div class="wk-meta"><span>MR VIP Driver</span><span>2026</span></div>
     </a>
-
-
-  </div><!-- /bento-grid -->
+    <a href="/checoffee" class="wk-card">
+      <img src="assets/images/covers/checoffee.webp" srcset="assets/images/covers/checoffee-640.webp 640w, assets/images/covers/checoffee.webp 1200w" sizes="(max-width: 699px) calc(100vw - 40px), 480px" width="1200" height="938" alt="Checoffee, coffee roaster website in Rabat" data-en="Checoffee, coffee roaster website in Rabat" data-fr="Checoffee, site de torréfacteur de café à Rabat" loading="lazy" decoding="async">
+      <div class="wk-meta"><span>Checoffee</span><span>2026</span></div>
+    </a>
+    <a href="/centre-dentaire-rahmaoui" class="wk-card">
+      <img src="assets/images/covers/rahmaoui.webp" srcset="assets/images/covers/rahmaoui-640.webp 640w, assets/images/covers/rahmaoui.webp 1200w" sizes="(max-width: 699px) calc(100vw - 40px), 480px" width="1200" height="938" alt="Centre Dentaire Rahmaoui, dental clinic website in Tangier" data-en="Centre Dentaire Rahmaoui, dental clinic website in Tangier" data-fr="Centre Dentaire Rahmaoui, site de cabinet dentaire à Tanger" loading="lazy" decoding="async">
+      <div class="wk-meta"><span>Centre Dentaire Rahmaoui</span><span>2026</span></div>
+    </a>
+  </div>
 
   <!-- Section CTA -->
   <div class="section-cta-bar reveal">
-    <a href="/projects" class="btn-primary" data-en="View More" data-fr="Voir Plus" data-ar="عرض المزيد">Voir Plus</a>
+    <a href="/projects" class="btn-primary" data-en="View More" data-fr="Voir Plus">View More</a>
   </div>
   </div><!-- /container -->
 </section>
 
 <!-- ════ MARQUEE ════ -->
-<div class="marquee-section">
+<!-- HIDDEN for now. To restore, delete the hidden attribute and inline style. -->
+<div class="marquee-section" hidden style="display:none">
   <div class="marquee-inner" id="marqueeTrack">
     <div class="marquee-item">
-      <span class="marquee-text" data-en="Web Design" data-fr="Web Design" data-ar="تصميم المواقع">Web Design</span>
+      <span class="marquee-text" data-en="Web Design" data-fr="Web Design">Web Design</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text outline" data-en="UI/UX Design" data-fr="UI/UX Design" data-ar="تصميم UI/UX">UI/UX Design</span>
+      <span class="marquee-text outline" data-en="UI/UX Design" data-fr="UI/UX Design">UI/UX Design</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text" data-en="Figma to Code" data-fr="Figma to Code" data-ar="فيغما إلى كود">Figma to Code</span>
+      <span class="marquee-text" data-en="Figma to Code" data-fr="Figma to Code">Figma to Code</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text outline" data-en="E-commerce" data-fr="E-commerce" data-ar="تجارة إلكترونية">E-commerce</span>
+      <span class="marquee-text outline" data-en="E-commerce" data-fr="E-commerce">E-commerce</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text" data-en="Mobile First" data-fr="Mobile First" data-ar="الهاتف أولاً">Mobile First</span>
+      <span class="marquee-text" data-en="Mobile First" data-fr="Mobile First">Mobile First</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text outline" data-en="SEO Ready" data-fr="SEO Ready" data-ar="محسّن لـ SEO">SEO Ready</span>
+      <span class="marquee-text outline" data-en="SEO Ready" data-fr="SEO Ready">SEO Ready</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text" data-en="Branding" data-fr="Branding" data-ar="هوية بصرية">Branding</span>
+      <span class="marquee-text" data-en="Branding" data-fr="Branding">Branding</span>
       <span class="marquee-star">✦</span>
     </div>
     <div class="marquee-item">
-      <span class="marquee-text" data-en="Web Design" data-fr="Web Design" data-ar="تصميم المواقع">Web Design</span>
+      <span class="marquee-text" data-en="Web Design" data-fr="Web Design">Web Design</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text outline" data-en="UI/UX Design" data-fr="UI/UX Design" data-ar="تصميم UI/UX">UI/UX Design</span>
+      <span class="marquee-text outline" data-en="UI/UX Design" data-fr="UI/UX Design">UI/UX Design</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text" data-en="Figma to Code" data-fr="Figma to Code" data-ar="فيغما إلى كود">Figma to Code</span>
+      <span class="marquee-text" data-en="Figma to Code" data-fr="Figma to Code">Figma to Code</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text outline" data-en="E-commerce" data-fr="E-commerce" data-ar="تجارة إلكترونية">E-commerce</span>
+      <span class="marquee-text outline" data-en="E-commerce" data-fr="E-commerce">E-commerce</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text" data-en="Mobile First" data-fr="Mobile First" data-ar="الهاتف أولاً">Mobile First</span>
+      <span class="marquee-text" data-en="Mobile First" data-fr="Mobile First">Mobile First</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text outline" data-en="SEO Ready" data-fr="SEO Ready" data-ar="محسّن لـ SEO">SEO Ready</span>
+      <span class="marquee-text outline" data-en="SEO Ready" data-fr="SEO Ready">SEO Ready</span>
       <span class="marquee-star">✦</span>
-      <span class="marquee-text" data-en="Branding" data-fr="Branding" data-ar="هوية بصرية">Branding</span>
+      <span class="marquee-text" data-en="Branding" data-fr="Branding">Branding</span>
       <span class="marquee-star">✦</span>
     </div>
   </div>
@@ -506,26 +444,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <!-- ════ TRANSFORMATION ════ -->
-<section class="transformation-section" id="transformation">
+<!-- HIDDEN for now. To restore, delete the hidden attribute and the inline
+     style on the section below. -->
+<section class="transformation-section" id="transformation" hidden style="display:none">
   <div class="glow-circle glow-tl glow-tl-soft"></div>
   <div class="container">
 
     <div class="transformation-header reveal">
       <div class="section-label section-label--center">
         <span class="section-label-dot"></span>
-        <span data-en="Results" data-fr="Résultats" data-ar="النتائج">Résultats</span>
+        <span data-en="Results" data-fr="Résultats">Results</span>
       </div>
-      <h2 class="transformation-h" data-en="See the <em>transformation</em>" data-fr="Voyez la <em>transformation</em>" data-ar="شاهد <em>التحول</em>">Voyez la <em>transformation</em></h2>
-      <p class="transformation-sub" data-en="From a confusing website to a clear booking experience" data-fr="D'un site confus à une expérience de réservation claire" data-ar="من موقع مربك إلى تجربة حجز واضحة">D'un site confus à une expérience de réservation claire</p>
+      <h2 class="transformation-h" data-en="See the <em>transformation</em>" data-fr="Voyez la <em>transformation</em>">See the <em>transformation</em></h2>
+      <p class="transformation-sub" data-en="From a confusing website to a clear booking experience" data-fr="D'un site confus à une expérience de réservation claire">From a confusing website to a clear booking experience</p>
     </div>
 
     <!-- Before/After swipe comparison — mobile only -->
     <div class="ba-slider-wrap" id="baSlider">
       <div class="ba-before">
-        <img src="./assets/images/new.webp" alt="Après" width="494" height="278" loading="lazy">
+        <img src="./assets/images/new.webp" alt="After" data-en="After" data-fr="Après" width="494" height="278" loading="lazy">
       </div>
       <div class="ba-after" id="baAfter">
-        <img src="./assets/images/old.webp" alt="Avant" width="494" height="278" loading="lazy">
+        <img src="./assets/images/old.webp" alt="Before" data-en="Before" data-fr="Avant" width="494" height="278" loading="lazy">
       </div>
       <div class="ba-handle" id="baHandle">
         <div class="ba-handle-line"></div>
@@ -537,8 +477,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="ba-handle-line"></div>
       </div>
       <div class="ba-labels">
-        <span class="ba-label ba-label-before" data-en="Before ❌" data-fr="Avant ❌" data-ar="قبل ❌">Avant ❌</span>
-        <span class="ba-label ba-label-after" data-en="After ✅" data-fr="Après ✅" data-ar="بعد ✅">Après ✅</span>
+        <span class="ba-label ba-label-before" data-en="Before ❌" data-fr="Avant ❌">Before ❌</span>
+        <span class="ba-label ba-label-after" data-en="After ✅" data-fr="Après ✅">After ✅</span>
       </div>
     </div>
 
@@ -550,20 +490,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="tmt-badge tmt-badge-before">
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg>
           </div>
-          <span class="tmt-block-title" data-en="Before" data-fr="Avant" data-ar="قبل">Avant</span>
+          <span class="tmt-block-title" data-en="Before" data-fr="Avant">Before</span>
         </div>
         <ul class="tmt-list">
           <li class="tmt-item">
             <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            <span data-en="No clear path to booking" data-fr="Pas de chemin clair vers la réservation" data-ar="لا مسار واضح للحجز">Pas de chemin clair vers la réservation</span>
+            <span data-en="No clear path to booking" data-fr="Pas de chemin clair vers la réservation">No clear path to booking</span>
           </li>
           <li class="tmt-item">
             <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            <span data-en="Weak or hidden call-to-action" data-fr="Appel à l'action faible ou caché" data-ar="دعوة للعمل ضعيفة أو مخفية">Appel à l'action faible ou caché</span>
+            <span data-en="Weak or hidden call-to-action" data-fr="Appel à l'action faible ou caché">Weak or hidden call-to-action</span>
           </li>
           <li class="tmt-item">
             <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            <span data-en="Visitors leave without taking action" data-fr="Les visiteurs partent sans agir" data-ar="الزوار يغادرون دون اتخاذ أي إجراء">Les visiteurs partent sans agir</span>
+            <span data-en="Visitors leave without taking action" data-fr="Les visiteurs partent sans agir">Visitors leave without taking action</span>
           </li>
         </ul>
       </div>
@@ -573,20 +513,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="tmt-badge tmt-badge-after">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <span class="tmt-block-title" data-en="After" data-fr="Après" data-ar="بعد">Après</span>
+          <span class="tmt-block-title" data-en="After" data-fr="Après">After</span>
         </div>
         <ul class="tmt-list">
           <li class="tmt-item">
             <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Clear sections that guide action" data-fr="Des sections claires qui guident vers l'action" data-ar="أقسام واضحة توجه الزائر">Des sections claires qui guident vers l'action</span>
+            <span data-en="Clear sections that guide action" data-fr="Des sections claires qui guident vers l'action">Clear sections that guide action</span>
           </li>
           <li class="tmt-item">
             <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Strong call-to-action on every scroll" data-fr="Appel à l'action fort à chaque défilement" data-ar="دعوة قوية للعمل في كل تمرير">Appel à l'action fort à chaque défilement</span>
+            <span data-en="Strong call-to-action on every scroll" data-fr="Appel à l'action fort à chaque défilement">Strong call-to-action on every scroll</span>
           </li>
           <li class="tmt-item">
             <div class="tmt-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Built to generate WhatsApp inquiries" data-fr="Conçu pour générer des demandes WhatsApp" data-ar="مصمم لتوليد استفسارات WhatsApp">Conçu pour générer des demandes WhatsApp</span>
+            <span data-en="Built to generate WhatsApp inquiries" data-fr="Conçu pour générer des demandes WhatsApp">Built to generate WhatsApp inquiries</span>
           </li>
         </ul>
       </div>
@@ -602,29 +542,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="#f87171" stroke-width="1.8" stroke-linecap="round"/></svg>
           </div>
           <div>
-            <div class="t-card-title" data-en="From no clients" data-fr="Avant : peu ou pas de demandes" data-ar="من غياب العملاء">Avant : peu ou pas de demandes</div>
+            <div class="t-card-title" data-en="From no clients" data-fr="Avant : peu ou pas de demandes">From no clients</div>
           </div>
         </div>
-        <p class="t-card-desc" data-en="A website that doesn't properly guide visitors to book or take action" data-fr="Un site qui présente mal l'offre et ne pousse pas le visiteur à passer à l'action." data-ar="موقع لا يوجه الزوار بشكل صحيح نحو الحجز أو اتخاذ إجراء">Un site qui présente mal l'offre et ne pousse pas le visiteur à passer à l'action.</p>
+        <p class="t-card-desc" data-en="A website that doesn't properly guide visitors to book or take action" data-fr="Un site qui présente mal l'offre et ne pousse pas le visiteur à passer à l'action.">A website that doesn't properly guide visitors to book or take action</p>
         <!-- Website screenshots — before (desaturated) -->
         <div class="t-card-visual">
           <div class="t-mock-frame old">
-            <span class="t-mock-label label-before" data-en="Before" data-fr="Avant" data-ar="قبل">Avant</span>
-            <img src="./assets/images/old.webp" width="494" height="278" loading="lazy" class="compare-img" alt="Site de location à Agadir, design précédent" data-en="Agadir property rental website, earlier design" data-fr="Site de location à Agadir, design précédent" data-ar="موقع كراء العقارات بأكادير، التصميم السابق">
+            <span class="t-mock-label label-before" data-en="Before" data-fr="Avant">Before</span>
+            <img src="./assets/images/old.webp" width="494" height="278" loading="lazy" class="compare-img" alt="Agadir property rental website, earlier design" data-en="Agadir property rental website, earlier design" data-fr="Site de location à Agadir, design précédent">
           </div>
         </div>
         <div class="t-list">
           <div class="t-list-item">
             <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            <span data-en="No clear path to booking" data-fr="Pas de chemin clair vers la réservation" data-ar="لا مسار واضح للحجز">Pas de chemin clair vers la réservation</span>
+            <span data-en="No clear path to booking" data-fr="Pas de chemin clair vers la réservation">No clear path to booking</span>
           </div>
           <div class="t-list-item">
             <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            <span data-en="Weak or hidden call-to-action" data-fr="Appel à l'action faible ou caché" data-ar="دعوة للعمل ضعيفة أو مخفية">Appel à l'action faible ou caché</span>
+            <span data-en="Weak or hidden call-to-action" data-fr="Appel à l'action faible ou caché">Weak or hidden call-to-action</span>
           </div>
           <div class="t-list-item">
             <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 3l6 6M9 3l-6 6" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/></svg></div>
-            <span data-en="Visitors leave without taking action" data-fr="Les visiteurs partent sans agir" data-ar="الزوار يغادرون دون اتخاذ أي إجراء">Les visiteurs partent sans agir</span>
+            <span data-en="Visitors leave without taking action" data-fr="Les visiteurs partent sans agir">Visitors leave without taking action</span>
           </div>
         </div>
       </div>
@@ -642,29 +582,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10l5 5 7-8" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <div>
-            <div class="t-card-title" data-en="to consistent inquiries" data-fr="Après : un site pensé pour convertir" data-ar="إلى استفسارات منتظمة">Après : un site pensé pour convertir</div>
+            <div class="t-card-title" data-en="to consistent inquiries" data-fr="Après : un site pensé pour convertir">to consistent inquiries</div>
           </div>
         </div>
-        <p class="t-card-desc" data-en="A modern website designed to guide visitors and increase bookings" data-fr="Un site moderne, structuré pour rassurer, guider et générer plus de demandes." data-ar="موقع حديث مصمم لتوجيه الزوار وزيادة الحجوزات">Un site moderne, structuré pour rassurer, guider et générer plus de demandes.</p>
+        <p class="t-card-desc" data-en="A modern website designed to guide visitors and increase bookings" data-fr="Un site moderne, structuré pour rassurer, guider et générer plus de demandes.">A modern website designed to guide visitors and increase bookings</p>
         <!-- Website screenshots — after (vibrant) -->
         <div class="t-card-visual">
           <div class="t-mock-frame new">
-            <span class="t-mock-label label-after" data-en="After" data-fr="Après" data-ar="بعد">Après</span>
-            <img src="./assets/images/new.webp" width="494" height="278" loading="lazy" class="compare-img" alt="Site de location à Agadir, nouveau design" data-en="Agadir property rental website, redesigned" data-fr="Site de location à Agadir, nouveau design" data-ar="موقع كراء العقارات بأكادير، التصميم الجديد">
+            <span class="t-mock-label label-after" data-en="After" data-fr="Après">After</span>
+            <img src="./assets/images/new.webp" width="494" height="278" loading="lazy" class="compare-img" alt="Agadir property rental website, redesigned" data-en="Agadir property rental website, redesigned" data-fr="Site de location à Agadir, nouveau design">
           </div>
         </div>
         <div class="t-list">
           <div class="t-list-item">
             <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Clear sections that guide action" data-fr="Des sections claires qui guident vers l'action" data-ar="أقسام واضحة توجه الزائر">Des sections claires qui guident vers l'action</span>
+            <span data-en="Clear sections that guide action" data-fr="Des sections claires qui guident vers l'action">Clear sections that guide action</span>
           </div>
           <div class="t-list-item">
             <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Strong call-to-action on every scroll" data-fr="Appel à l'action fort à chaque défilement" data-ar="دعوة قوية للعمل في كل تمرير">Appel à l'action fort à chaque défilement</span>
+            <span data-en="Strong call-to-action on every scroll" data-fr="Appel à l'action fort à chaque défilement">Strong call-to-action on every scroll</span>
           </div>
           <div class="t-list-item">
             <div class="t-list-icon"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span data-en="Built to generate WhatsApp inquiries" data-fr="Conçu pour générer des demandes WhatsApp" data-ar="مصمم لتوليد استفسارات WhatsApp">Conçu pour générer des demandes WhatsApp</span>
+            <span data-en="Built to generate WhatsApp inquiries" data-fr="Conçu pour générer des demandes WhatsApp">Built to generate WhatsApp inquiries</span>
           </div>
         </div>
       </div>
@@ -676,22 +616,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <!-- ════ TESTIMONIALS ════ -->
-<section class="testimonials-section" id="testimonials">
-  <div class="glow-circle glow-c glow-c-soft"></div>
-  <div class="container">
-    <h2 class="testimonials-heading reveal" data-en="Trusted by businesses like <em>yours</em>" data-fr="La confiance des entreprises<br>comme la <em>vôtre</em>" data-ar="موثوق به من شركات مثل <em>شركتك</em>">La confiance des entreprises<br>comme la <em>vôtre</em></h2>
-    <p class="testimonials-sub reveal" data-en="Websites designed to bring more clarity, more trust, and more inquiries." data-fr="Des sites pensés pour renforcer votre image, rassurer vos visiteurs et générer plus de demandes." data-ar="مواقع مصممة لتوفير وضوح أكبر وثقة أكبر واستفسارات أكثر.">Des sites pensés pour renforcer votre image, rassurer vos visiteurs et générer plus de demandes.</p>
-    <div class="testi-nav reveal">
-      <button type="button" class="testi-arrow" id="testiPrev" aria-label="Previous testimonials" disabled>
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <button type="button" class="testi-arrow" id="testiNext" aria-label="Next testimonials">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
+<section class="kw" id="testimonials">
+  <div class="kw-head">
+    <h2 class="kw-title" data-en="Our Clients<br>Say It Best." data-fr="Nos clients en parlent<br>mieux que nous.">Our Clients<br>Say It Best.</h2>
+    <ul class="kw-facts">
+      <li><svg viewBox="0 0 20 42" fill="currentColor" aria-hidden="true"><path d="M16.5 40C8 35 3.5 27 4.5 17 5 11 7.5 6 11 2.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="11.5" cy="3.5" rx="1.5" ry="3.2" transform="rotate(38 11.5 3.5)"/><ellipse cx="5" cy="8.5" rx="1.5" ry="3.3" transform="rotate(-12 5 8.5)"/><ellipse cx="9.5" cy="11" rx="1.5" ry="3.2" transform="rotate(58 9.5 11)"/><ellipse cx="2.6" cy="16" rx="1.5" ry="3.3" transform="rotate(-25 2.6 16)"/><ellipse cx="7.8" cy="19" rx="1.5" ry="3.2" transform="rotate(48 7.8 19)"/><ellipse cx="2.8" cy="24.5" rx="1.5" ry="3.3" transform="rotate(-40 2.8 24.5)"/><ellipse cx="8.6" cy="26.5" rx="1.5" ry="3.2" transform="rotate(30 8.6 26.5)"/><ellipse cx="6" cy="32.5" rx="1.5" ry="3.3" transform="rotate(-55 6 32.5)"/><ellipse cx="12" cy="33" rx="1.5" ry="3.2" transform="rotate(12 12 33)"/><ellipse cx="11.5" cy="38.5" rx="1.5" ry="3.2" transform="rotate(-68 11.5 38.5)"/></svg><p><span data-en="50+ websites" data-fr="+50 sites">50+ websites</span><span data-en="developed" data-fr="développés">developed</span></p><svg viewBox="0 0 20 42" fill="currentColor" aria-hidden="true"><path d="M16.5 40C8 35 3.5 27 4.5 17 5 11 7.5 6 11 2.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="11.5" cy="3.5" rx="1.5" ry="3.2" transform="rotate(38 11.5 3.5)"/><ellipse cx="5" cy="8.5" rx="1.5" ry="3.3" transform="rotate(-12 5 8.5)"/><ellipse cx="9.5" cy="11" rx="1.5" ry="3.2" transform="rotate(58 9.5 11)"/><ellipse cx="2.6" cy="16" rx="1.5" ry="3.3" transform="rotate(-25 2.6 16)"/><ellipse cx="7.8" cy="19" rx="1.5" ry="3.2" transform="rotate(48 7.8 19)"/><ellipse cx="2.8" cy="24.5" rx="1.5" ry="3.3" transform="rotate(-40 2.8 24.5)"/><ellipse cx="8.6" cy="26.5" rx="1.5" ry="3.2" transform="rotate(30 8.6 26.5)"/><ellipse cx="6" cy="32.5" rx="1.5" ry="3.3" transform="rotate(-55 6 32.5)"/><ellipse cx="12" cy="33" rx="1.5" ry="3.2" transform="rotate(12 12 33)"/><ellipse cx="11.5" cy="38.5" rx="1.5" ry="3.2" transform="rotate(-68 11.5 38.5)"/></svg></li>
+      <li><svg viewBox="0 0 20 42" fill="currentColor" aria-hidden="true"><path d="M16.5 40C8 35 3.5 27 4.5 17 5 11 7.5 6 11 2.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="11.5" cy="3.5" rx="1.5" ry="3.2" transform="rotate(38 11.5 3.5)"/><ellipse cx="5" cy="8.5" rx="1.5" ry="3.3" transform="rotate(-12 5 8.5)"/><ellipse cx="9.5" cy="11" rx="1.5" ry="3.2" transform="rotate(58 9.5 11)"/><ellipse cx="2.6" cy="16" rx="1.5" ry="3.3" transform="rotate(-25 2.6 16)"/><ellipse cx="7.8" cy="19" rx="1.5" ry="3.2" transform="rotate(48 7.8 19)"/><ellipse cx="2.8" cy="24.5" rx="1.5" ry="3.3" transform="rotate(-40 2.8 24.5)"/><ellipse cx="8.6" cy="26.5" rx="1.5" ry="3.2" transform="rotate(30 8.6 26.5)"/><ellipse cx="6" cy="32.5" rx="1.5" ry="3.3" transform="rotate(-55 6 32.5)"/><ellipse cx="12" cy="33" rx="1.5" ry="3.2" transform="rotate(12 12 33)"/><ellipse cx="11.5" cy="38.5" rx="1.5" ry="3.2" transform="rotate(-68 11.5 38.5)"/></svg><p><span data-en="100% satisfaction" data-fr="100% de satisfaction">100% satisfaction</span><span data-en="worldwide" data-fr="dans le monde">worldwide</span></p><svg viewBox="0 0 20 42" fill="currentColor" aria-hidden="true"><path d="M16.5 40C8 35 3.5 27 4.5 17 5 11 7.5 6 11 2.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="11.5" cy="3.5" rx="1.5" ry="3.2" transform="rotate(38 11.5 3.5)"/><ellipse cx="5" cy="8.5" rx="1.5" ry="3.3" transform="rotate(-12 5 8.5)"/><ellipse cx="9.5" cy="11" rx="1.5" ry="3.2" transform="rotate(58 9.5 11)"/><ellipse cx="2.6" cy="16" rx="1.5" ry="3.3" transform="rotate(-25 2.6 16)"/><ellipse cx="7.8" cy="19" rx="1.5" ry="3.2" transform="rotate(48 7.8 19)"/><ellipse cx="2.8" cy="24.5" rx="1.5" ry="3.3" transform="rotate(-40 2.8 24.5)"/><ellipse cx="8.6" cy="26.5" rx="1.5" ry="3.2" transform="rotate(30 8.6 26.5)"/><ellipse cx="6" cy="32.5" rx="1.5" ry="3.3" transform="rotate(-55 6 32.5)"/><ellipse cx="12" cy="33" rx="1.5" ry="3.2" transform="rotate(12 12 33)"/><ellipse cx="11.5" cy="38.5" rx="1.5" ry="3.2" transform="rotate(-68 11.5 38.5)"/></svg></li>
+      <li><svg viewBox="0 0 20 42" fill="currentColor" aria-hidden="true"><path d="M16.5 40C8 35 3.5 27 4.5 17 5 11 7.5 6 11 2.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="11.5" cy="3.5" rx="1.5" ry="3.2" transform="rotate(38 11.5 3.5)"/><ellipse cx="5" cy="8.5" rx="1.5" ry="3.3" transform="rotate(-12 5 8.5)"/><ellipse cx="9.5" cy="11" rx="1.5" ry="3.2" transform="rotate(58 9.5 11)"/><ellipse cx="2.6" cy="16" rx="1.5" ry="3.3" transform="rotate(-25 2.6 16)"/><ellipse cx="7.8" cy="19" rx="1.5" ry="3.2" transform="rotate(48 7.8 19)"/><ellipse cx="2.8" cy="24.5" rx="1.5" ry="3.3" transform="rotate(-40 2.8 24.5)"/><ellipse cx="8.6" cy="26.5" rx="1.5" ry="3.2" transform="rotate(30 8.6 26.5)"/><ellipse cx="6" cy="32.5" rx="1.5" ry="3.3" transform="rotate(-55 6 32.5)"/><ellipse cx="12" cy="33" rx="1.5" ry="3.2" transform="rotate(12 12 33)"/><ellipse cx="11.5" cy="38.5" rx="1.5" ry="3.2" transform="rotate(-68 11.5 38.5)"/></svg><p><span data-en="7+ years" data-fr="+7 ans">7+ years</span><span data-en="of expertise" data-fr="d'expertise">of expertise</span></p><svg viewBox="0 0 20 42" fill="currentColor" aria-hidden="true"><path d="M16.5 40C8 35 3.5 27 4.5 17 5 11 7.5 6 11 2.5" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="11.5" cy="3.5" rx="1.5" ry="3.2" transform="rotate(38 11.5 3.5)"/><ellipse cx="5" cy="8.5" rx="1.5" ry="3.3" transform="rotate(-12 5 8.5)"/><ellipse cx="9.5" cy="11" rx="1.5" ry="3.2" transform="rotate(58 9.5 11)"/><ellipse cx="2.6" cy="16" rx="1.5" ry="3.3" transform="rotate(-25 2.6 16)"/><ellipse cx="7.8" cy="19" rx="1.5" ry="3.2" transform="rotate(48 7.8 19)"/><ellipse cx="2.8" cy="24.5" rx="1.5" ry="3.3" transform="rotate(-40 2.8 24.5)"/><ellipse cx="8.6" cy="26.5" rx="1.5" ry="3.2" transform="rotate(30 8.6 26.5)"/><ellipse cx="6" cy="32.5" rx="1.5" ry="3.3" transform="rotate(-55 6 32.5)"/><ellipse cx="12" cy="33" rx="1.5" ry="3.2" transform="rotate(12 12 33)"/><ellipse cx="11.5" cy="38.5" rx="1.5" ry="3.2" transform="rotate(-68 11.5 38.5)"/></svg></li>
+    </ul>
+  </div>
+  <div class="kw-row" id="testiRow">
+    <div class="kw-track" id="testiGrid"></div>
+  </div>
+</section>
+
+<!-- ════ BOOKING ════ -->
+<!-- Describe the project, then book. The main button opens the Cal.com
+     calendar on /contact; the questions asked before a time is picked are set
+     in Cal.com (event type "15-min-meeting"). To use a custom form here
+     instead, put it in #project-form and point the button at it. -->
+<!-- HIDDEN for now. To restore, delete the hidden attribute and inline style
+     below, and uncomment booking-orbit.css (head) and booking-orbit.js (end of
+     body). -->
+<section class="orbit" id="start" hidden style="display:none">
+  <div class="orbit-pin">
+    <div class="orbit-field" aria-hidden="true">
+      <div class="orbit-item"><img src="assets/images/covers/adventure-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/projects/kesh-majestic-mobility/2.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/covers/monchef-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/projects/lepinceau/3.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/covers/agadir-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/projects/el-majdoub/majdoub-section-1.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/covers/kesh-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/projects/digiseo/2.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/covers/supreme-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/projects/kesh-majestic-mobility/3.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/covers/lepinceau-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/projects/agadir-transfer/2.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/covers/digiseo-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/projects/lepinceau/2.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/covers/majdoub-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
+      <div class="orbit-item"><img src="assets/images/projects/supreme-toiture/1.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></div>
     </div>
-    <div class="testimonial-grid" id="testiGrid">
-    </div><!-- /testimonial-grid -->
-  </div><!-- /container -->
+    <div class="orbit-copy">
+      <h2 class="orbit-title" data-en="Tell us what you need<br><span>Then pick a time to talk</span>" data-fr="Dites-nous ce qu'il vous faut<br><span>Puis choisissez un créneau</span>">Tell us what you need<br><span>Then pick a time to talk</span></h2>
+      <p class="orbit-text" data-en="Describe your project, book a free 15-minute call, and get your quote within 24h." data-fr="Décrivez votre projet, réservez un appel gratuit de 15 minutes et recevez votre devis sous 24h.">Describe your project, book a free 15-minute call, and get your quote within 24h.</p>
+      <div class="orbit-actions">
+        <a class="orbit-btn orbit-btn--main" href="/contact#cal-embed" data-en="Describe my project" data-fr="Décrire mon projet">Describe my project</a>
+        <a class="orbit-btn" href="/projects" data-en="See our work" data-fr="Voir nos projets">See our work</a>
+      </div>
+      <div id="project-form" hidden></div>
+    </div>
+  </div>
 </section>
 
 <!-- ════ PROCESS ════ -->
@@ -704,8 +680,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
   <div class="process-header reveal">
 
-    <h2 class="process-h" data-en="A simple process to build a high-performing <em>website</em>" data-fr="Un <em>processus simple</em>, sans mauvaises surprises" data-ar="مراحل بسيطة لبناء موقع <em>عالي الأداء</em>">Un <em>processus simple</em>, sans mauvaises surprises</h2>
-    <p class="process-right-text" data-en="We handle everything, from idea to launch, so you can focus on your business." data-fr="De l'idée au lancement, on s'occupe de tout." data-ar="نتولى كل شيء، من الفكرة حتى الإطلاق، حتى تتمكن من التركيز على عملك.">De l'idée au lancement, on s'occupe de tout.</p>
+    <h2 class="process-h" data-en="A simple process to build a high-performing <em>website</em>" data-fr="Un <em>processus simple</em>, sans mauvaises surprises">A simple process to build a high-performing <em>website</em></h2>
+    <p class="process-right-text" data-en="We handle everything, from idea to launch, so you can focus on your business." data-fr="De l'idée au lancement, on s'occupe de tout.">We handle everything, from idea to launch, so you can focus on your business.</p>
 
   </div>
 
@@ -741,9 +717,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div><!-- /process-image-panel -->
   </div><!-- /process-body -->
   <div class="process-cta-wrap">
-    <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="generic" class="btn-primary" data-en="Book a Call" data-fr="Réserver un Appel" data-ar="احجز مكالمة">Réserver un Appel</a>
+    <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="generic" class="btn-primary" data-en="Book a Call" data-fr="Réserver un Appel">Book a Call</a>
   </div>
   </div><!-- /container -->
+</section>
+
+<!-- ════ BOOKING CALENDAR ════ -->
+<!-- Cal.com event "15-min-meeting". Loaded by assets/booking.js on scroll. -->
+<section class="book" id="book" aria-labelledby="book-title">
+  <div class="book-head">
+    <h2 class="faq-title book-title" id="book-title" data-en="Book Your <em>Free Call</em>" data-fr="Réservez Votre <em>Appel Gratuit</em>">Book Your <em>Free Call</em></h2>
+    <p class="book-text" data-en="Pick a time for a free 15-minute call. We'll talk about your project and how we can help." data-fr="Choisissez un créneau pour un appel gratuit de 15 minutes. On discutera de votre projet et de la meilleure façon de vous aider.">Pick a time for a free 15-minute call. We'll talk about your project and how we can help.</p>
+  </div>
+  <div class="book-frame" id="bookFrame">
+    <div class="book-cal" id="book-cal"></div>
+    <div class="book-status" role="status">
+      <span class="book-loading" data-en="Loading the calendar…" data-fr="Chargement du calendrier…">Loading the calendar…</span>
+      <a class="book-failed" href="https://cal.com/louiss-webstudio/15-min-meeting" target="_blank" rel="noopener" data-en="Open the booking calendar" data-fr="Ouvrir le calendrier de réservation">Open the booking calendar</a>
+    </div>
+  </div>
 </section>
 
 <!-- ════ FAQ ════ -->
@@ -753,10 +745,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- LEFT: label + title + subtitle + CTA -->
     <div class="faq-left reveal">
-      <div class="faq-label"><span class="faq-label-dot"></span> <span data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</span></div>
-      <h2 class="faq-title" data-en="Got <em>Questions?</em><br>We Have Answers." data-fr="Des questions&nbsp;?<br>On vous répond <em>clairement.</em>" data-ar="لديك <em>أسئلة؟</em><br>لدينا الإجابات.">Des questions&nbsp;?<br>On vous répond <em>clairement.</em></h2>
-      <p class="faq-subtitle" data-en="Everything you need to know before starting your project with us." data-fr="Tout ce qu'il faut savoir avant de lancer votre projet avec nous." data-ar="كل ما تحتاج معرفته قبل بدء مشروعك معنا.">Tout ce qu'il faut savoir avant de lancer votre projet avec nous.</p>
-      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20a%20website%20that%20can%20bring%20me%20clients.%20Can%20you%20show%20me%20how%20you%20would%20do%20it%3F" data-wa-type="generic" class="faq-cta" data-en="Book a Call" data-fr="Réserver un Appel" data-ar="احجز مكالمة">Réserver un Appel</a>
+      <div class="faq-label"><span class="faq-label-dot"></span> <span data-en="FAQ" data-fr="FAQ">FAQ</span></div>
+      <h2 class="faq-title" data-en="Got <em>Questions?</em><br>We Have Answers." data-fr="Des questions&nbsp;?<br>On vous répond <em>clairement.</em>">Got <em>Questions?</em><br>We Have Answers.</h2>
+      <p class="faq-subtitle" data-en="Everything you need to know before starting your project with us." data-fr="Tout ce qu'il faut savoir avant de lancer votre projet avec nous.">Everything you need to know before starting your project with us.</p>
+      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20a%20website%20that%20can%20bring%20me%20clients.%20Can%20you%20show%20me%20how%20you%20would%20do%20it%3F" data-wa-type="generic" class="faq-cta" data-en="Book a Call" data-fr="Réserver un Appel">Book a Call</a>
     </div>
 
     <!-- RIGHT: accordion questions -->
@@ -765,91 +757,91 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="faq-question">
           <span class="faq-q-text"
             data-en="How long does it take to build a website?"
-            data-fr="Combien de temps faut-il pour créer mon site web ?" data-ar="كم من الوقت يستغرق بناء الموقع؟">Combien de temps faut-il pour créer mon site web ?</span>
+            data-fr="Combien de temps faut-il pour créer mon site web ?">How long does it take to build a website?</span>
           <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
             data-en="Most projects go from Figma design to live website in 7 to 14 days, depending on complexity. We always give you a precise deadline before starting."
-            data-fr="Nous livrons la plupart des sites en 7 à 14 jours, selon la complexité du projet. Vous pourrez bien sûr valider et demander des modifications avant la mise en ligne." data-ar="معظم المشاريع تنتقل من التصميم إلى الموقع المباشر خلال 7 إلى 14 يوماً، حسب التعقيد. نحدد دائماً موعداً دقيقاً قبل البدء.">Nous livrons la plupart des sites en 7 à 14 jours, selon la complexité du projet. Vous pourrez bien sûr valider et demander des modifications avant la mise en ligne.</p>
+            data-fr="Nous livrons la plupart des sites en 7 à 14 jours, selon la complexité du projet. Vous pourrez bien sûr valider et demander des modifications avant la mise en ligne.">Most projects go from Figma design to live website in 7 to 14 days, depending on complexity. We always give you a precise deadline before starting.</p>
         </div>
       </div>
       <div class="faq-item">
         <div class="faq-question">
           <span class="faq-q-text"
             data-en="How do I get started?"
-            data-fr="Comment démarrer ?" data-ar="كيف أبدأ؟">Comment démarrer ?</span>
+            data-fr="Comment démarrer ?">How do I get started?</span>
           <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
             data-en="Just reach out to us on WhatsApp. We analyse your needs and propose a solution quickly. No lengthy forms or calls required."
-            data-fr="C’est simple. Il suffit de nous envoyer un message sur WhatsApp. Nous analysons votre besoin et vous proposons une solution rapidement." data-ar="فقط تواصل معنا عبر WhatsApp. نحلل احتياجاتك ونقترح حلاً بسرعة. دون نماذج معقدة أو مكالمات طويلة.">C’est simple. Il suffit de nous envoyer un message sur WhatsApp. Nous analysons votre besoin et vous proposons une solution rapidement.</p>
+            data-fr="C’est simple. Il suffit de nous envoyer un message sur WhatsApp. Nous analysons votre besoin et vous proposons une solution rapidement.">Just reach out to us on WhatsApp. We analyse your needs and propose a solution quickly. No lengthy forms or calls required.</p>
         </div>
       </div>
       <div class="faq-item">
         <div class="faq-question">
           <span class="faq-q-text"
             data-en="Can I update the site myself after launch?"
-            data-fr="Est-ce que je peux modifier mon site moi-même ?" data-ar="هل يمكنني تحديث الموقع بنفسي بعد الإطلاق؟">Est-ce que je peux modifier mon site moi-même ?</span>
+            data-fr="Est-ce que je peux modifier mon site moi-même ?">Can I update the site myself after launch?</span>
           <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
             data-en="Yes. Your site is designed to be easy to manage, so you can update text, images and content without any technical skills."
-            data-fr="Oui. Votre site est conçu pour être facile à gérer, vous pourrez modifier les textes, images et contenus sans compétences techniques." data-ar="نعم. موقعك مصمم ليكون سهل الإدارة، يمكنك تحديث النصوص والصور والمحتوى دون أي مهارات تقنية.">Oui. Votre site est conçu pour être facile à gérer, vous pourrez modifier les textes, images et contenus sans compétences techniques.</p>
+            data-fr="Oui. Votre site est conçu pour être facile à gérer, vous pourrez modifier les textes, images et contenus sans compétences techniques.">Yes. Your site is designed to be easy to manage, so you can update text, images and content without any technical skills.</p>
         </div>
       </div>
       <div class="faq-item">
         <div class="faq-question">
           <span class="faq-q-text"
             data-en="Do you offer revisions?"
-            data-fr="Proposez-vous des modifications ?" data-ar="هل تقدمون مراجعات؟">Proposez-vous des modifications ?</span>
+            data-fr="Proposez-vous des modifications ?">Do you offer revisions?</span>
           <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
             data-en="Yes, every project includes 2 rounds of revisions so we can fine-tune the site to your exact needs before going live."
-            data-fr="Oui, votre projet inclut 2 séries de révisions afin d’ajuster le site selon vos besoins." data-ar="نعم، كل مشروع يشمل جولتين من المراجعات لضبط الموقع وفق احتياجاتك الدقيقة قبل الإطلاق.">Oui, votre projet inclut 2 séries de révisions afin d’ajuster le site selon vos besoins.</p>
+            data-fr="Oui, votre projet inclut 2 séries de révisions afin d’ajuster le site selon vos besoins.">Yes, every project includes 2 rounds of revisions so we can fine-tune the site to your exact needs before going live.</p>
         </div>
       </div>
       <div class="faq-item">
         <div class="faq-question">
           <span class="faq-q-text"
             data-en="What types of websites do you build?"
-            data-fr="Quels types de sites proposez-vous ?" data-ar="ما أنواع المواقع التي تبنونها؟">Quels types de sites proposez-vous ?</span>
+            data-fr="Quels types de sites proposez-vous ?">What types of websites do you build?</span>
           <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
             data-en="We build fully custom websites, coded from scratch for performance, speed, and a design that stands out. No templates, no page builders. Every site is tailored to your business goals and built to convert."
-            data-fr="Nous créons des sites entièrement sur mesure, codés de zéro pour la performance, la rapidité et un design qui se démarque. Pas de templates, pas de constructeurs de pages. Chaque site est adapté à vos objectifs et conçu pour convertir." data-ar="نبني مواقع مخصصة بالكامل، مبرمجة من الصفر لتحقيق الأداء والسرعة وتصميم يتميز عن الآخرين. بلا قوالب، بلا محررات صفحات. كل موقع مصمم خصيصاً لأهداف عملك وبني ليحول الزوار إلى عملاء.">Nous créons des sites entièrement sur mesure, codés de zéro pour la performance, la rapidité et un design qui se démarque. Pas de templates, pas de constructeurs de pages. Chaque site est adapté à vos objectifs et conçu pour convertir.</p>
+            data-fr="Nous créons des sites entièrement sur mesure, codés de zéro pour la performance, la rapidité et un design qui se démarque. Pas de templates, pas de constructeurs de pages. Chaque site est adapté à vos objectifs et conçu pour convertir.">We build fully custom websites, coded from scratch for performance, speed, and a design that stands out. No templates, no page builders. Every site is tailored to your business goals and built to convert.</p>
         </div>
       </div>
       <div class="faq-item">
         <div class="faq-question">
           <span class="faq-q-text"
             data-en="Will my website help me get more clients?"
-            data-fr="Est-ce que vous m’aidez à obtenir des clients ?" data-ar="هل سيساعدني موقعي في جلب عملاء؟">Est-ce que vous m’aidez à obtenir des clients ?</span>
+            data-fr="Est-ce que vous m’aidez à obtenir des clients ?">Will my website help me get more clients?</span>
           <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
             data-en="Yes. Our sites are built for conversion, with a clear structure, strong calls to action, and WhatsApp integration to turn visitors into clients from day one."
-            data-fr="Oui. Nos sites sont pensés pour la conversion, avec une structure claire, des appels à l’action efficaces et une intégration WhatsApp pour transformer vos visiteurs en clients." data-ar="نعم. مواقعنا مبنية للتحويل، بهيكل واضح ودعوات قوية للعمل وتكامل مع WhatsApp لتحويل الزوار إلى عملاء من اليوم الأول.">Oui. Nos sites sont pensés pour la conversion, avec une structure claire, des appels à l’action efficaces et une intégration WhatsApp pour transformer vos visiteurs en clients.</p>
+            data-fr="Oui. Nos sites sont pensés pour la conversion, avec une structure claire, des appels à l’action efficaces et une intégration WhatsApp pour transformer vos visiteurs en clients.">Yes. Our sites are built for conversion, with a clear structure, strong calls to action, and WhatsApp integration to turn visitors into clients from day one.</p>
         </div>
       </div>
       <div class="faq-item">
         <div class="faq-question">
           <span class="faq-q-text"
             data-en="What happens after the site is delivered?"
-            data-fr="Que se passe-t-il après la livraison du site ?" data-ar="ماذا يحدث بعد تسليم الموقع؟">Que se passe-t-il après la livraison du site ?</span>
+            data-fr="Que se passe-t-il après la livraison du site ?">What happens after the site is delivered?</span>
           <span class="faq-icon"><svg viewBox="0 0 14 14" fill="none"><path d="M4 7h6M7 4l3 3-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
         <div class="faq-answer">
           <p class="faq-answer-inner"
             data-en="Once your site is live, you have full access. We also offer a monthly maintenance package to handle updates, modifications, and ongoing support."
-            data-fr="Une fois le site en ligne, vous avez un accès complet. Nous proposons également une offre de maintenance mensuelle pour gérer les mises à jour, modifications et support." data-ar="بمجرد نشر الموقع، يكون لديك وصول كامل إليه. نقدم أيضاً باقة صيانة شهرية لإدارة التحديثات والتعديلات والدعم المستمر.">Une fois le site en ligne, vous avez un accès complet. Nous proposons également une offre de maintenance mensuelle pour gérer les mises à jour, modifications et support.</p>
+            data-fr="Une fois le site en ligne, vous avez un accès complet. Nous proposons également une offre de maintenance mensuelle pour gérer les mises à jour, modifications et support.">Once your site is live, you have full access. We also offer a monthly maintenance package to handle updates, modifications, and ongoing support.</p>
         </div>
       </div>
 
@@ -858,7 +850,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Mobile-only CTA — appears after all questions on mobile -->
   <div class="faq-mobile-cta-wrap">
-    <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20a%20website%20that%20can%20bring%20me%20clients.%20Can%20you%20show%20me%20how%20you%20would%20do%20it%3F" data-wa-type="generic" class="faq-cta" data-en="Book a Call" data-fr="Réserver un Appel" data-ar="احجز مكالمة">Réserver un Appel</a>
+    <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20a%20website%20that%20can%20bring%20me%20clients.%20Can%20you%20show%20me%20how%20you%20would%20do%20it%3F" data-wa-type="generic" class="faq-cta" data-en="Book a Call" data-fr="Réserver un Appel">Book a Call</a>
   </div>
 
   </div><!-- /container -->
@@ -866,95 +858,76 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ════ FOOTER ════ -->
 <!-- PARTIAL:footer:START -->
-<footer class="footer-section">
-  <div class="glow-circle glow-c" style="opacity:0.13; width:800px; height:800px; --glow-peak:0.865; --glow-k:2.50;"></div>
-  <div class="container">
-    <div class="footer-top reveal" style="padding-bottom:48px; border-bottom:1px solid rgba(38,38,38,0.6); margin-bottom:48px;">
-      <div class="footer-cta-h" style="font-family:'Satoshi','Inter',sans-serif; font-size:clamp(36px,6.5vw,72px); font-weight:700; letter-spacing:-0.033em; line-height:1.333;" data-en="Let's Start Your Project" data-fr="Prêt à lancer votre projet ?" data-ar="لنبدأ مشروعك">Prêt à lancer votre projet ?</div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <a href="/contact#cal-embed" class="btn-primary" data-en="Contact Us" data-fr="Nous Contacter" data-ar="تواصل معنا">Nous Contacter</a>
-      </div>
+<footer class="footer" id="contact">
+  <div class="hello-wrap">
+    <a class="hello" href="https://wa.me/212716490397" data-wa-type="hero" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <span class="hello-text" data-fit-text data-weight-hover data-radius="380"
+            data-en="SAY HELLO" data-fr="DITES BONJOUR">DITES BONJOUR</span>
+    </a>
+    <div class="sticker s-f1" style="left:3%;top:14%;--rot:-8deg;animation-delay:.2s" aria-hidden="true"
+         data-sticker="pill" data-palette="orange" data-ink="dark" data-h="52"
+         data-label-fr="Réponse sous 24h" data-label-en="Replies within 24h"></div>
+    <div class="sticker s-f2" style="right:4%;top:6%;--rot:10deg;animation-delay:.35s" aria-hidden="true"
+         data-sticker="bubble" data-palette="blue" data-ink="dark" data-h="93"
+         data-label-fr="salut!" data-label-en="hey!"></div>
+    <div class="sticker s-f3" style="left:40%;bottom:2%;--rot:-5deg;animation-delay:.5s" aria-hidden="true"
+         data-sticker="pill" data-palette="lime" data-h="52"
+         data-label-fr="Ouvert aux projets" data-label-en="Open for new projects"></div>
+    <div class="sticker s-f4" style="right:18%;bottom:8%;--rot:14deg;animation-delay:.65s" aria-hidden="true"
+         data-sticker="star" data-palette="pink" data-h="84"></div>
+  </div>
+
+  <div class="grid">
+    <div class="cell contact">
+      <p class="label" data-en="Start a project" data-fr="Démarrer un projet">Démarrer un projet</p>
+      <a class="phone" href="tel:+212716490397" dir="ltr">+212 7 16 49 03 97</a>
+      <a class="btn-primary" href="/contact#cal-embed" data-en="Book a Call" data-fr="Réserver un Appel">Réserver un Appel</a>
     </div>
-
-    <div class="footer-grid reveal">
-
-      <!-- Col 1: brand -->
-      <div class="footer-col">
-        <a href="/" class="logo">
-          <img src="logo.png" width="512" height="94" alt="Louiss Web Studio" style="height:32px;width:auto;display:block;" class="logo-img-dark">
-          <img src="logo-black.png" width="512" height="94" alt="Louiss Web Studio" style="height:32px;width:auto;display:block;" class="logo-img-light">
-        </a>
-        <p class="footer-brand-tagline"
-          data-en="Premium websites that work for you, while you run your business."
-          data-fr="Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise."
-          data-ar="استوديو ويب بطنجة: مواقع عصرية وسريعة مصممة لتحويل الزوار إلى عملاء.">Des sites web premium qui travaillent pour vous, pendant que vous gérez votre entreprise.</p>
-        <p style="font-size:13px; font-weight:600; color:var(--muted); margin:-10px 0 20px;"
-          data-en="50+ projects delivered across Morocco"
-          data-fr="50+ projets livrés à travers le Maroc"
-          data-ar="أكثر من 50 مشروعًا تم إنجازه في جميع أنحاء المغرب">50+ projets livrés à travers le Maroc</p>
-        <div class="footer-socials" style="display:flex; gap:10px; margin-bottom:20px;">
-          <a href="https://dribbble.com/kuro3245" class="footer-social-btn" aria-label="Dribbble" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.605 4.61a8.502 8.502 0 011.93 5.314c-.281-.054-3.101-.629-5.943-.271-.065-.141-.12-.293-.184-.445a25.416 25.416 0 00-.564-1.236c3.145-1.28 4.577-3.124 4.761-3.362zM12 3.475c2.17 0 4.154.813 5.662 2.148-.152.216-1.443 1.941-4.48 3.08-1.399-2.57-2.95-4.675-3.189-5A8.687 8.687 0 0112 3.475zm-3.633.803a53.896 53.896 0 013.167 4.935c-3.992 1.063-7.517 1.04-7.896 1.04a8.581 8.581 0 014.729-5.975zM3.453 12.01v-.26c.37.01 4.512.065 8.775-1.215.25.477.477.965.694 1.453-.109.033-.228.065-.336.098-4.404 1.42-6.747 5.303-6.942 5.629a8.522 8.522 0 01-2.19-5.705zM12 20.547a8.482 8.482 0 01-5.239-1.8c.152-.315 1.888-3.656 6.703-5.337.022-.01.033-.01.054-.022a35.318 35.318 0 011.823 6.475 8.4 8.4 0 01-3.341.684zm4.761-1.465c-.086-.52-.542-3.015-1.659-6.084 2.679-.423 5.022.271 5.314.369a8.468 8.468 0 01-3.655 5.715z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/louiss.webstudio/" class="footer-social-btn" aria-label="Instagram" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
-          </a>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:8px; font-size:14px; color:var(--muted);">
-          <a href="tel:+212716490397" style="color:inherit; text-decoration:none;">+212 7 16 49 03 97</a>
-          <a href="mailto:louiss.webstudio@gmail.com" style="color:inherit; text-decoration:none;">louiss.webstudio@gmail.com</a>
-          <span data-en="Tanger, Morocco" data-fr="Tanger, Maroc" data-ar="طنجة، المغرب">Tanger, Maroc</span>
-        </div>
-      </div>
-
-      <!-- Col 2: services -->
-      <div class="footer-col">
-        <a href="/services" class="footer-col-title" style="display:block; color:inherit; text-decoration:none;" data-en="Services" data-fr="Services" data-ar="خدماتنا">Services</a>
-        <div class="footer-col-links">
-          <a href="/creation-site-web-maroc" data-en="Website design Morocco" data-fr="Création site web Maroc" data-ar="إنشاء موقع ويب بالمغرب">Création site web Maroc</a>
-          <a href="/refonte-site-web-maroc" data-en="Website Redesign" data-fr="Refonte de Site Web" data-ar="إعادة تصميم الموقع">Refonte de Site Web</a>
-          <a href="/developpement-web-sur-mesure-maroc" data-en="Custom Web Development" data-fr="Développement Sur-Mesure" data-ar="تطوير حسب الطلب">Développement Sur-Mesure</a>
-          <a href="/creation-site-e-commerce-maroc" data-en="E-commerce website Morocco" data-fr="Création site e-commerce Maroc" data-ar="إنشاء متجر إلكتروني بالمغرب">Création site e-commerce Maroc</a>
-          <a href="/creation-site-vitrine-maroc" data-en="Showcase website Morocco" data-fr="Création site vitrine Maroc" data-ar="إنشاء موقع تعريفي بالمغرب">Création site vitrine Maroc</a>
-          <a href="/referencement-seo-geo-maroc" data-en="SEO & GEO" data-fr="Référencement SEO & GEO" data-ar="تحسين محركات البحث SEO و GEO">Référencement SEO &amp; GEO</a>
-        </div>
-      </div>
-
-<!-- Col 3: studio -->
-      <div class="footer-col">
-        <div class="footer-col-title" data-en="Studio" data-fr="Studio" data-ar="الاستوديو">Studio</div>
-        <div class="footer-col-links">
-          <a href="/projects" data-en="Projects" data-fr="Projets" data-ar="مشاريعنا">Projets</a>
-          <a href="/tarifs" data-en="Packages" data-fr="Packages" data-ar="الأسعار">Packages</a>
-          <a href="/blog/" data-en="Blog" data-fr="Blog" data-ar="المدونة">Blog</a>
-          <a href="/faq" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة">FAQ</a>
-          <a href="/contact" data-en="Contact" data-fr="Contact" data-ar="تواصل معنا">Contact</a>
-        </div>
-      </div>
-
+    <div class="cell">
+      <p class="label">Pages</p>
+      <ul class="list">
+        <li><a href="/" data-en="Home" data-fr="Accueil">Accueil</a></li>
+        <li><a href="/projects" data-en="Work" data-fr="Projets">Projets</a></li>
+        <li><a href="/faq">FAQ</a></li>
+        <li><a href="/contact" data-en="Contact" data-fr="Contact">Contact</a></li>
+      </ul>
     </div>
-
-    <div class="footer-bottom reveal" style="display:flex; align-items:center; justify-content:space-between; padding-top:24px; border-top:1px solid rgba(38,38,38,0.4); flex-wrap:wrap; gap:12px;">
-      <p class="footer-copy" data-en="© 2026 Louiss Web Studio. All rights reserved." data-fr="© 2026 Louiss Web Studio. Tous droits réservés." data-ar="© 2026 Louiss Web Studio. جميع الحقوق محفوظة.">© 2026 Louiss Web Studio. Tous droits réservés.</p>
-      <div class="footer-legal" style="display:flex; gap:24px;">
-        <a href="/privacy" data-en="Privacy Policy" data-fr="Politique de Confidentialité" data-ar="سياسة الخصوصية">Politique de Confidentialité</a>
-        <a href="/terms" data-en="Terms of Service" data-fr="Conditions d'Utilisation" data-ar="شروط الخدمة">Conditions d'Utilisation</a>
-        <a href="/sitemap" data-en="Sitemap" data-fr="Sitemap" data-ar="خريطة الموقع">Sitemap</a>
-      </div>
+    <div class="cell">
+      <p class="label" data-en="Social" data-fr="Réseaux">Réseaux</p>
+      <ul class="list">
+        <li><a href="https://www.instagram.com/louiss.webstudio/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://dribbble.com/kuro3245" target="_blank" rel="noopener">Dribbble</a></li>
+        <li><a href="https://wa.me/212716490397" data-wa-type="generic" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
     </div>
+  </div>
+
+  <div class="bar">
+    <img class="bar-logo" src="/logo-black.png" alt="Louiss Web Studio" width="512" height="94" loading="lazy">
+    <div class="legal">
+      <span data-en="© 2026 Louiss Web Studio" data-fr="© 2026 Louiss Web Studio">© 2026 Louiss Web Studio</span>
+      <a href="/privacy" data-en="Privacy Policy" data-fr="Confidentialité">Confidentialité</a>
+      <a href="/terms" data-en="Terms of Service" data-fr="Conditions">Conditions</a>
+      <a href="/sitemap" data-en="Sitemap" data-fr="Sitemap">Sitemap</a>
+    </div>
+    <a class="to-top" href="#top" data-to-top><span data-en="Back to top" data-fr="Haut de page">Haut de page</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
   </div>
 </footer>
 <!-- PARTIAL:footer:END -->
 
 <script defer src="assets/index-main.js"></script>
 <script defer src="assets/index-lang.js"></script>
+<!-- <script defer src="assets/booking-orbit.js"></script> -->
+<script defer src="assets/booking.js"></script>
 <!-- Toggle behaviour + cookie persistence. Deferred: the theme itself was
      already applied pre-paint by assets/theme-init.js. -->
 <script defer src="assets/theme-toggle.js"></script>
 
 <!-- ── FLOATING WHATSAPP BUTTON ── -->
 <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20a%20website%20that%20can%20bring%20me%20clients.%20Can%20you%20show%20me%20how%20you%20would%20do%20it%3F" data-wa-type="hero" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <span class="wa-float-label" data-en="Get a Free Quote" data-fr="Demander un devis" data-ar="احصل على عرض سعر مجاني">Demander un devis</span>
+  <span class="wa-float-label" data-en="Get a Free Quote" data-fr="Demander un devis">Get a Free Quote</span>
   <div class="wa-float-btn">
     <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>

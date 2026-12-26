@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 54" width="210" height="54" fill="none">
+  <!-- Digiseo double-arch icon -->
+  <g fill="#2e236c">
+    <!-- Outer sweeping arch -->
+    <path d="M22 8 C36.5 8 47 18.5 47 33 L47 41 L37.5 41 L37.5 33 C37.5 23.8 30.8 17.2 22 17.2 L22 8 Z"/>
+    <!-- Inner bottom arch -->
+    <path d="M4 41 C4 29.5 12.8 21.5 24 21.5 C32.2 21.5 38.5 26.8 38.5 34.5 L38.5 41 L29.5 41 L29.5 35 C29.5 31.5 26.8 29.2 23.2 29.2 C17.8 29.2 13.5 33.8 13.5 41 L4 41 Z"/>
+  </g>
+  <!-- digiseo wordmark -->
+  <text x="56" y="40" fill="#2e236c" font-family="'Inter', 'Geist', system-ui, sans-serif" font-size="36" font-weight="700" letter-spacing="-1.2">digiseo</text>
+</svg>

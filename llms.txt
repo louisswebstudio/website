@@ -10,12 +10,9 @@ Design-first web development: Figma to production, or a full build from scratch.
 
 ## Key pages
 - [Homepage](https://www.louisswebstudio.com/) — premium websites for businesses in Morocco
-- [Services](https://www.louisswebstudio.com/services) — full-stack development for direct clients and agencies
 - [Projects](https://www.louisswebstudio.com/projects) — portfolio of delivered work
-- [Pricing](https://www.louisswebstudio.com/tarifs) — packages and real price ranges, no hidden fees
 - [Contact](https://www.louisswebstudio.com/contact) — WhatsApp, email, or book a 15-minute call
 - [FAQ](https://www.louisswebstudio.com/faq) — timelines, pricing, revisions, maintenance and support
-- [Blog](https://www.louisswebstudio.com/blog/) — practical web and SEO advice for Moroccan businesses
 - [Locations](https://www.louisswebstudio.com/locations) — every city the studio covers
 - [Sitemap](https://www.louisswebstudio.com/sitemap) — full page index
 
@@ -48,24 +45,19 @@ Design-first web development: Figma to production, or a full build from scratch.
 - [El Majdoub Immobilier](https://www.louisswebstudio.com/el-majdoub) — real estate rental platform connecting owners and qualified tenants in Agadir
 - [Agadir Transfer](https://www.louisswebstudio.com/agadir-transfer) — airport transfer service, rebuilt around a clear booking flow
 - [Supreme Toiture](https://www.louisswebstudio.com/supreme-toiture) — roofing contractor site structured to generate qualified quote requests
+- [Kesh Majestic Mobility](https://www.louisswebstudio.com/kesh-majestic-mobility) — private chauffeur service in Marrakech with an online booking bar and a four-language site
+- [Lepinceau](https://www.louisswebstudio.com/lepinceau) — online store for decorative paintings made in Morocco, browsable by theme, format, room and colour
+- [MR VIP Driver](https://www.louisswebstudio.com/mr-vip-driver) — chauffeur service in Tangier with a booking form, a route map and tours priced per vehicle
+- [Go Marrakech Tour](https://www.louisswebstudio.com/go-marrakech-tour) — private tours, day trips and transfers from Marrakech, in three languages
+- [Caféa](https://www.louisswebstudio.com/cafea) — green coffee importer with an interactive globe of 41 origins and a quote form for roasters
+- [La Manufacture du Métal](https://www.louisswebstudio.com/la-manufacture-du-metal) — steel structure and industrial building company with project pages and an online brochure
+- [Immobilier Respect](https://www.louisswebstudio.com/immobilier-respect) — real estate agency in northern Morocco with property search and listings in five languages
+- [Zak Travel Morocco](https://www.louisswebstudio.com/zak-travel-morocco) — private driver and airport transfers in Marrakech with fixed prices, in five languages
+- [Checoffee](https://www.louisswebstudio.com/checoffee) — coffee roaster in Rabat with a product showcase and a space for professionals
+- [Centre Dentaire Rahmaoui](https://www.louisswebstudio.com/centre-dentaire-rahmaoui) — dental clinic in Tangier with appointment requests and treatment pages
 - [Digiseo](https://www.louisswebstudio.com/digiseo) — website redesign for an SEO and digital marketing agency
 
-## Blog
-Practical guidance for small and mid-sized businesses in Morocco. All articles are in French.
-- [How to choose a web agency in Morocco](https://www.louisswebstudio.com/blog/creation-site-web-maroc/) — criteria to check and questions to ask before signing
-- [What a website costs in Morocco in 2026](https://www.louisswebstudio.com/blog/prix-creation-site-web-maroc/) — real price ranges, what is included, and the traps to avoid
-- [How long it takes to build a website](https://www.louisswebstudio.com/blog/delai-creation-site-web-maroc/) — a brochure site in days, a full multi-page site in 2 to 4 weeks
-- [Google Business Profile in Morocco](https://www.louisswebstudio.com/blog/fiche-google-business-maroc/) — creating and optimising a listing, appearing on Maps, handling reviews
-- [Website or Instagram for your business](https://www.louisswebstudio.com/blog/site-web-ou-instagram-business-maroc/) — the difference, and the risk of depending on a rented audience
-- [Real estate agency websites](https://www.louisswebstudio.com/blog/site-web-agence-immobiliere-maroc/) — how up-to-date listings attract buyers, tenants and owners
-- [Riads: cutting Booking.com and Airbnb commission](https://www.louisswebstudio.com/blog/reservation-directe-riad-maroc-sans-booking/) — capturing direct reservations instead
-- [Car rental agencies losing bookings](https://www.louisswebstudio.com/blog/site-web-location-voiture-maroc/) — why bookings are lost on Google every day
-- [Restaurants: more customers through Google](https://www.louisswebstudio.com/blog/site-web-restaurant-maroc-plus-de-clients/) — photos, listings and online presence that fill tables
-- [Dental practices: ranking on Google in Morocco](https://www.louisswebstudio.com/blog/referencement-google-cabinet-dentaire-maroc/) — local SEO for clinics
-- [Hair and beauty salons](https://www.louisswebstudio.com/blog/site-web-salon-coiffure-esthetique-maroc/) — online booking, photos and reviews that fill the chair
-
 ## Contact
-- Email: louiss.webstudio@gmail.com
 - WhatsApp: +212 716490397
 - Based in: Tanger, Morocco (Tanger-Tétouan-Al Hoceïma)
 - Website: https://www.louisswebstudio.com

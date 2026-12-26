@@ -1,0 +1,24 @@
+/* work-cards.css — project cards on index.html and projects.html.
+   Cover image, then client name and year. No motion by design.
+   Covers live in assets/images/covers/ (1200x938, plus a 640px version). */
+.wk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.wk-card { display: flex; flex-direction: column; gap: 8px; color: var(--muted); text-decoration: none; }
+.wk-card img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 480 / 375; object-fit: cover;
+  border-radius: 10px;
+}
+.wk-meta { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 24px; transition: color .2s; }
+.wk-card:hover .wk-meta { color: #fff; }
+html[data-theme="light"] .wk-card:hover .wk-meta { color: #14161a; }
+.wk-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; border-radius: 10px; }
+
+@media (max-width: 1199px) { .wk-grid { gap: 24px; } }
+@media (max-width: 699px) { .wk-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 500px; } }

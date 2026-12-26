@@ -1,12 +1,11 @@
 // ── LANGUAGE SWITCHER ────────────────────────────────────────────────────
-// French default — see the init() note at the bottom of this file. Whatever
-// this resolves to on first load is what Googlebot indexes.
-let currentLang = localStorage.getItem('ls_lang') || 'fr';
+// Default = the page's own <html lang> (English here). It is what Googlebot
+// indexes, so it must match the title and description in the HTML.
+let currentLang = localStorage.getItem('ls_lang') || document.documentElement.lang;
 
 const translations = {
-  en: { flagSrc: 'https://flagcdn.com/w40/gb.png', code: 'EN' },
-  fr: { flagSrc: 'https://flagcdn.com/w40/fr.png', code: 'FR' },
-  ar: { flagSrc: 'https://flagcdn.com/w40/sa.png', code: 'AR' }
+  en: { flagSrc: 'https://flagcdn.com/w40/us.png', code: 'EN' },
+  fr: { flagSrc: 'https://flagcdn.com/w40/fr.png', code: 'FR' }
 };
 
 function toggleLang() {
@@ -22,16 +21,17 @@ document.addEventListener('click', function(e) {
 });
 
 var waMessages = {
-  generic:  { en: 'Hi, I want to start a project.', fr: 'Bonjour, je souhaite démarrer un projet.', ar: 'مرحباً، أريد البدء في مشروع.' },
-  hero:     { en: 'Hi, I want a website that can bring me clients.', fr: "Bonjour, je veux un site web qui m'apporte des clients.", ar: 'مرحباً، أريد موقع ويب يجلب لي عملاء.' },
-  starter:  { en: "Hi, I'm interested in the Starter Website package.", fr: 'Bonjour, je suis intéressé par le pack Site Vitrine.', ar: 'مرحباً، أنا مهتم بباقة الموقع المبتدئ.' },
-  business: { en: "Hi, I'm interested in the Business Website package.", fr: 'Bonjour, je suis intéressé par le pack Site Business.', ar: 'مرحباً، أنا مهتم بباقة موقع الأعمال.' },
-  premium:  { en: "Hi, I'd like to discuss a premium website project.", fr: "Bonjour, je souhaite discuter d'un projet de site web premium.", ar: 'مرحباً، أريد مناقشة مشروع موقع ويب مميز.' }
+  generic:  { en: 'Hi, I want to start a project.', fr: 'Bonjour, je souhaite démarrer un projet.' },
+  hero:     { en: 'Hi, I want a website that can bring me clients.', fr: "Bonjour, je veux un site web qui m'apporte des clients." },
+  starter:  { en: "Hi, I'm interested in the Starter Website package.", fr: 'Bonjour, je suis intéressé par le pack Site Vitrine.' },
+  business: { en: "Hi, I'm interested in the Business Website package.", fr: 'Bonjour, je suis intéressé par le pack Site Business.' },
+  premium:  { en: "Hi, I'd like to discuss a premium website project.", fr: "Bonjour, je souhaite discuter d'un projet de site web premium." }
 };
 
-function setLang(lang) {
+function setLang(lang, auto) {
+  if (lang !== 'en') lang = 'fr'; // only two languages; old saved values fall back
   currentLang = lang;
-  localStorage.setItem('ls_lang', lang);
+  if (!auto) localStorage.setItem('ls_lang', lang); // save real choices only
 
   // Update button display
   // alt moves with src so the badge never announces the previous language.
@@ -42,7 +42,6 @@ function setLang(lang) {
   // Update active state in dropdown
   document.getElementById('opt-en').classList.toggle('active', lang === 'en');
   document.getElementById('opt-fr').classList.toggle('active', lang === 'fr');
-  document.getElementById('opt-ar').classList.toggle('active', lang === 'ar');
 
   // Close dropdown
   document.getElementById('langSwitcher').classList.remove('open');
@@ -87,7 +86,7 @@ function applyTranslations(lang) {
 
   // Update html lang + dir (RTL for Arabic)
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dir = 'ltr';
 
   // Re-render process steps in new language
   if (typeof renderSteps === 'function') {
@@ -185,7 +184,7 @@ function buildBlurWords(el, state, delay) {
 // into view. Re-runs on every language switch (applyTranslations rebuilds the
 // heading text, so the words must be re-wrapped each time).
 var BLUR_HEADING_SELECTOR =
-  '.work-heading, .transformation-h, .testimonials-heading, .process-h, .pricing-h, .faq-title, .footer-cta-h';
+  '.work-heading, .transformation-h, .testimonials-heading, .process-h, .pricing-h, h2.faq-title, .footer-cta-h';
 var blurHeadingObs = null;
 
 function animateBlurWords(el) {
@@ -219,24 +218,21 @@ function setupBlurHeadings(delay) {
 // ── Event wiring (replaces former inline onclick handlers; CSP-safe) ──────
 // Language switcher button toggles the dropdown; each option sets the language.
 document.querySelector('.lang-btn')?.addEventListener('click', toggleLang);
-['en', 'fr', 'ar'].forEach(function (l) {
+['en', 'fr'].forEach(function (l) {
   document.getElementById('opt-' + l)?.addEventListener('click', function () { setLang(l); });
 });
 
-// Apply on page load. French is the primary language: the title, description
-// and JSON-LD all target Morocco in French, and Googlebot crawls as en-US — so
-// the old "default to English" branch made the crawler render an English page
-// underneath French metadata. Only Arabic browsers auto-switch (Googlebot never
-// sends ar-*); everyone else, humans and crawlers alike, gets the same French
-// page the HTML declares. The EN/FR/AR switcher still works for visitors.
+// Apply on page load.
 (function init() {
   let saved = localStorage.getItem('ls_lang');
   if (!saved) {
-    const bl = (navigator.language || navigator.userLanguage || 'fr').toLowerCase();
-    saved = bl.startsWith('ar') ? 'ar' : 'fr';
+    // No saved choice: use this page's own language, <html lang>. Never switch on
+    // the browser language: Googlebot crawls as en-US and would index French-
+    // targeted pages in English.
+    saved = document.documentElement.lang;
   }
   currentLang = saved;
-  setLang(currentLang);
+  setLang(currentLang, true);
 })();
 
 // ── Before/After Swipe Slider (mobile only) ──

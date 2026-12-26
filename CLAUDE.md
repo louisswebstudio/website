@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Louiss Web Studio — a freelance web studio portfolio site, deployed on Vercel at
 `https://www.louisswebstudio.com` (apex 301s to `www`). Static HTML/CSS/JS with no
-bundler. There is one build step: the Sanity-backed blog generator.
+bundler. There is one build step: injecting the shared partials.
 
 ## Running the Project
 
@@ -15,17 +15,12 @@ bundler. There is one build step: the Sanity-backed blog generator.
 npx serve .
 ```
 
-Editing pages needs no build. Regenerating the blog does:
+Editing pages needs no build. After editing a file in `partials/`, run
+`npm run build:partials` to copy it into every page (no `npm install` needed).
+Vercel runs the same step via `buildCommand` on every deploy.
 
-```
-npm install
-npm run build:blog
-```
-
-`scripts/build-blog.js` pulls posts from Sanity and writes `blog/index.html`,
-`blog/<slug>/index.html`, and the block between the `BLOG:START` / `BLOG:END`
-markers in `sitemap.xml`. Hand-edits inside those regions are overwritten — change
-the generator instead. Vercel runs it via `buildCommand` on every deploy.
+The blog was removed in December 2026. `vercel.json` redirects its old URLs to the
+closest live page; keep those redirects.
 
 `vercel.json` sets `cleanUrls: true`, so `/contact.html` 308-redirects to
 `/contact`. **Always link internally to the clean URL** (`href="/contact"`), never
@@ -37,11 +32,10 @@ also holds the CSP; new third-party origins must be allow-listed there.
 ### Site Structure
 
 - **`index.html`** — homepage
-- **`services.html`**, **`projects.html`**, **`tarifs.html`**, **`contact.html`** — main commercial pages
+- **`projects.html`**, **`contact.html`** — main commercial pages. `services.html` and `tarifs.html` were removed in December 2026; `vercel.json` redirects their URLs.
 - **`creation-site-web-<city>.html`** — nine local SEO landing pages (Tanger, Casablanca, Rabat, Agadir, Marrakech, Fès, Essaouira, Kénitra, Oujda). They share a common shell; the per-city copy (economy, sectors, FAQ) is what differentiates them — keep it genuinely local rather than find-and-replacing the city name.
-- **`adventure-keys.html`**, **`agadir-transfer.html`**, **`digiseo.html`**, **`el-majdoub.html`**, **`maison-monchef.html`**, **`supreme-toiture.html`** — case study pages
+- **`adventure-keys.html`**, **`agadir-transfer.html`**, **`digiseo.html`**, **`el-majdoub.html`**, **`maison-monchef.html`**, **`supreme-toiture.html`**, **`kesh-majestic-mobility.html`**, **`lepinceau.html`**, **`mr-vip-driver.html`**, **`go-marrakech-tour.html`**, **`cafea.html`**, **`la-manufacture-du-metal.html`**, **`immobilier-respect.html`**, **`zak-travel-morocco.html`**, **`checoffee.html`**, **`centre-dentaire-rahmaoui.html`** — case study pages
 - **`404.html`** — served automatically by Vercel for unmatched routes; `noindex, follow`
-- **`blog/`** — generated, see above. Do not hand-edit.
 - **`casestudy/Case Study.html`** — case study template page that loads the React app below
 - **`casestudy/app.jsx`** — React component tree for the interactive case study (loaded via Babel CDN, not bundled)
 - **`casestudy/styles.css`** — styles for the case study page
@@ -49,16 +43,18 @@ also holds the CSP; new third-party origins must be allow-listed there.
 
 ### Language and SEO (read before touching titles or the language switcher)
 
-The site ships three languages (FR/EN/AR) from a **single URL per page**, swapped
-at runtime from `data-en` / `data-fr` / `data-ar` attributes.
+The site ships two languages (FR/EN) from a **single URL per page**, swapped at
+runtime from `data-en` / `data-fr` attributes. Arabic was removed in December 2026;
+do not add `data-ar` back. English uses the US flag.
 
-**French is the indexed language.** Titles, meta descriptions and JSON-LD all
-target Morocco in French, and Googlebot crawls as `en-US` — so the language init
-in `assets/site-chrome.js`, `assets/index-lang.js` and the inline scripts on the
-standalone pages deliberately has **no English branch**. A first-time visitor with
-no `ls_lang` preference gets French; only `ar-*` browsers auto-switch. Re-adding an
-English fallback would make Googlebot render every page in English underneath
-French metadata, which is exactly the mismatch that flattened CTR to 0.5%.
+**Each page's default language is its `<html lang>`** (what first-time visitors and
+Googlebot get). Main pages are English: index, projects, contact,
+faq and the case studies. City pages and French service pages are French,
+because they target French searches. The static text, title, description and JSON-LD
+must be in the same language as `<html lang>`. Never pick a language from the
+browser: Googlebot crawls as `en-US`, and rendering French-targeted pages in English
+under French metadata is what flattened CTR to 0.5%. `ls_lang` is saved only when a
+visitor clicks the switcher (`setLang(lang, true)` = automatic, not saved).
 
 **Never assign `document.title` from a hardcoded string.** The `<title>` tag is the
 single source of truth; scripts read `title[data-en]` and localize from its
@@ -75,7 +71,7 @@ index more than one language, and would be a large change.
 Most pages carry a large inline `<style>` block, but `index.html`, the city pages
 and the legal/404 pages also load shared stylesheets from `assets/`
 (`site.css`, `site-critical.css`, `section-headings.css`). The
-standalone project and sub-pages (`contact`, `projects`, `tarifs`, the case
+standalone project and sub-pages (`contact`, `projects`, the case
 studies) are fully self-contained — a rule added to `assets/site.css` will **not**
 reach them, so shared components have to be mirrored into each page's inline
 block. Design tokens are CSS custom properties in `:root`:
@@ -103,8 +99,8 @@ The case study page uses React + ReactDOM + Babel loaded from CDN (no bundler). 
 
 ## Key Conventions
 
-- Fonts: Inter (body), Playfair Display italic (accent/editorial headings), Satoshi (logo/display), Cairo (Arabic language support).
+- Fonts: Inter (body), Playfair Display italic (accent/editorial headings), Satoshi (logo/display).
 - The accent color in the case study is driven by `--accent` / `--accent-2` / `--accent-glow` CSS vars set by the `ACCENTS` map in `app.jsx`.
-- Trilingual (FR/EN/AR) via JS-driven switching — Arabic uses the Cairo font and `dir="rtl"`. See the Language and SEO section above before changing any of it.
+- Bilingual (FR/EN) via JS-driven switching. See the Language and SEO section above before changing any of it.
 - Every new page needs: one `<h1>`, a `<link rel="canonical">`, `alt` on every image, a `sitemap.xml` entry, and internal links in from the footer — the existing pages all satisfy this, so a checker will flag regressions.
 - Do not invent client results, statistics or testimonials for case studies; use only what the project actually did.

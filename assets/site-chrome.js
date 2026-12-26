@@ -4,20 +4,18 @@
 (function () {
   // ── LANGUAGE SWITCHER ──
   const translations = {
-    en: { flagSrc: 'https://flagcdn.com/w40/gb.png', code: 'EN' },
-    fr: { flagSrc: 'https://flagcdn.com/w40/fr.png', code: 'FR' },
-    ar: { flagSrc: 'https://flagcdn.com/w40/sa.png', code: 'AR' }
+    en: { flagSrc: 'https://flagcdn.com/w40/us.png', code: 'EN' },
+    fr: { flagSrc: 'https://flagcdn.com/w40/fr.png', code: 'FR' }
   };
 
   const waMessages = {
-    generic: { en: 'Hi, I want to start a project.', fr: 'Bonjour, je souhaite démarrer un projet.', ar: 'مرحباً، أريد البدء في مشروع.' },
-    hero:    { en: 'Hi, I want a website that can bring me clients.', fr: "Bonjour, je veux un site web qui m'apporte des clients.", ar: 'مرحباً، أريد موقع ويب يجلب لي عملاء.' }
+    generic: { en: 'Hi, I want to start a project.', fr: 'Bonjour, je souhaite démarrer un projet.' },
+    hero:    { en: 'Hi, I want a website that can bring me clients.', fr: "Bonjour, je veux un site web qui m'apporte des clients." }
   };
 
-  // French is the default because the indexed metadata (titles, descriptions,
-  // JSON-LD) targets Morocco in French. Whatever this resolves to on first load
-  // is what Googlebot indexes, so it must match the <title> in the HTML.
-  let currentLang = localStorage.getItem('ls_lang') || 'fr';
+  // Default = the page's own <html lang>. It is what Googlebot indexes, so it
+  // must match the title and description in the HTML.
+  let currentLang = localStorage.getItem('ls_lang') || document.documentElement.lang;
 
   window.toggleLang = function () {
     const s = document.getElementById('langSwitcher');
@@ -29,10 +27,10 @@
     if (s && !s.contains(e.target)) s.classList.remove('open');
   });
 
-  window.setLang = function (lang) {
+  window.setLang = function (lang, auto) {
     if (!translations[lang]) lang = 'fr';
     currentLang = lang;
-    localStorage.setItem('ls_lang', lang);
+    if (!auto) localStorage.setItem('ls_lang', lang); // save real choices only
 
     const flag = document.getElementById('activeFlagImg');
     const code = document.getElementById('activeLangCode');
@@ -41,7 +39,7 @@
     if (flag) { flag.src = translations[lang].flagSrc; flag.alt = translations[lang].code; }
     if (code) code.textContent = translations[lang].code;
 
-    ['en', 'fr', 'ar'].forEach(function (l) {
+    ['en', 'fr'].forEach(function (l) {
       const opt = document.getElementById('opt-' + l);
       if (opt) opt.classList.toggle('active', l === lang);
     });
@@ -69,7 +67,7 @@
     });
 
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = 'ltr';
 
     // Per-page localized <title> via data attributes on the <title> element.
     const titleEl = document.querySelector('title[data-en]');
@@ -136,16 +134,11 @@
   (function init() {
     let saved = localStorage.getItem('ls_lang');
     if (!saved) {
-      // Deliberately NOT falling back to English for en-* browsers. Googlebot
-      // crawls as en-US, so that branch made every French-targeted page render
-      // into English — the indexed <title> lost "création site web <ville>"
-      // while the meta description stayed French, which is what flattened CTR.
-      // Arabic browsers still auto-select AR: Googlebot never sends ar-*, so it
-      // costs nothing in search and it is the right default for those readers.
-      // Everyone else (including crawlers) gets French, matching the HTML.
-      const bl = (navigator.language || navigator.userLanguage || 'fr').toLowerCase();
-      saved = bl.startsWith('ar') ? 'ar' : 'fr';
+    // No saved choice: use this page's own language, <html lang>. Never switch on
+    // the browser language: Googlebot crawls as en-US and would index French-
+    // targeted pages in English.
+      saved = document.documentElement.lang;
     }
-    window.setLang(saved);
+    window.setLang(saved, true);
   })();
 })();

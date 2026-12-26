@@ -1,0 +1,28 @@
+/* Homepage booking section: Cal.com calendar (see assets/booking.js) */
+.book {
+  padding: 96px 24px;
+  background: #f5f5f5;
+  scroll-margin-top: 40px;
+}
+.book-head { max-width: 640px; margin: 0 auto 40px; text-align: center; }
+html[lang] body .book-title { margin: 0; text-align: center; }
+.book-text { margin: 16px auto 0; color: #555; font-size: 17px; line-height: 1.6; text-wrap: balance; }
+.book-frame { position: relative; max-width: 1100px; min-height: 560px; margin: 0 auto; }
+.book-cal { width: 100%; min-height: 560px; }
+.book-status {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #e3e3e3; border-radius: 12px;
+  background: #fff; color: #555; font-size: 15px; text-align: center;
+  transition: opacity .3s ease, visibility .3s;
+}
+.book-status a { color: #2f5fe3; text-decoration: underline; }
+.book-frame.is-ready .book-status { opacity: 0; visibility: hidden; pointer-events: none; }
+.book-frame.is-failed .book-loading,
+.book-frame:not(.is-failed) .book-failed { display: none; }
+@media (max-width: 700px) {
+  .book { padding: 64px 16px 72px; }
+  .book-head { margin-bottom: 28px; }
+  .book-text { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .book-status { transition: none; } }

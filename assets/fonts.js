@@ -15,6 +15,17 @@
 // compatible with the strict, no-'unsafe-inline' CSP on the home page. A
 // <noscript> block in each page keeps fonts working when JS is disabled.
 (function () {
+  var V2_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@400;500;600&family=DM+Mono:wght@500&display=swap';
+  if (
+    !document.querySelector('link[href*="family=Archivo"]') ||
+    !document.querySelector('link[href*="family=Geist"]') ||
+    !document.querySelector('link[href*="family=DM+Mono"]')
+  ) {
+    var fl = document.createElement('link');
+    fl.rel = 'stylesheet';
+    fl.href = V2_FONTS_HREF;
+    document.head.appendChild(fl);
+  }
   function activate(link) { link.media = 'all'; }
   var links = document.querySelectorAll('link[data-async-font], link[data-async-css]');
   for (var i = 0; i < links.length; i++) {

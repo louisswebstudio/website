@@ -12,9 +12,6 @@
  * there is no runtime cost and nothing depends on JavaScript for the content
  * to be in the DOM — unlike assets/city-testimonials.js, which fetches at
  * runtime because its content comes from the CMS.
- *
- * Same idea as the BLOG:START / BLOG:END block scripts/build-blog.js manages
- * in sitemap.xml.
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, basename } from 'node:path';

@@ -18,22 +18,23 @@
    site ever stops being fully static. Note the language switcher still uses
    localStorage ('ls_lang'); the two are deliberately separate stores. */
 (function () {
-  var theme;
-
+  /* One-time cleanup. Pages used to save their default language on every visit,
+     so an old 'fr' does not mean the visitor chose French ('ar' no longer
+     exists). Drop both; 'en' was always a real choice, so it stays. */
   try {
-    var m = document.cookie.match(/(?:^|;\s*)ls_theme=(light|dark)(?:\s*;|$)/);
-    if (m) theme = m[1];
-  } catch (e) { /* cookies blocked — fall through to the system preference */ }
+    if (!localStorage.getItem('ls_lang_v')) {
+      if (localStorage.getItem('ls_lang') !== 'en') localStorage.removeItem('ls_lang');
+      localStorage.setItem('ls_lang_v', '2');
+    }
+  } catch (e) {}
 
-  if (!theme) theme = 'light';
+  var theme = 'light';
 
   document.documentElement.setAttribute('data-theme', theme);
 
   /* Keep the mobile browser chrome in step from the very first paint. The
      <meta name="theme-color"> tag is declared earlier in <head>, so it is
      already parsed by the time this runs. */
-  if (theme === 'light') {
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', '#f6f7f9');
-  }
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', '#f5f5f5');
 })();

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 86" width="280" height="86" fill="none">
+  <!-- Arch emblem above wordmark, matching Maison Monchef brand identity -->
+  <g stroke="#1b2432" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer arch -->
+    <path d="M124 44 L124 22 C124 11 132 4 140 2 C148 4 156 11 156 22 L156 44"/>
+    <!-- Inner arch -->
+    <path d="M129 44 L129 22.5 C129 14.5 134.5 9 140 7.2 C145.5 9 151 14.5 151 22.5 L151 44"/>
+    <!-- Keystone & base details -->
+    <path d="M137.5 2.5 L137.5 7.5 M142.5 2.5 L142.5 7.5"/>
+    <path d="M122 44 L131 44 M149 44 L158 44"/>
+    <path d="M124 23 L129 23 M151 23 L156 23"/>
+  </g>
+  <!-- MAISON MONCHEF serif wordmark -->
+  <text x="140" y="66" text-anchor="middle" fill="#1b2432" font-family=" Georgia, 'Times New Roman', serif" font-size="21" font-weight="500" letter-spacing="1.6">MAISON MONCHEF</text>
+  <!-- PROPERTIES sub-label -->
+  <text x="140" y="80" text-anchor="middle" fill="#5b6472" font-family="'Inter', system-ui, sans-serif" font-size="7.5" font-weight="600" letter-spacing="3.2">PROPERTIES</text>
+</svg>
