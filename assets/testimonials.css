@@ -1,14 +1,14 @@
-/* Homepage testimonials: black band, white title, drifting row of cards.
+/* Homepage testimonials: white cards drifting on the page background.
    Rendered by renderTestiCards() and moved by initTesti() in index-main.js.
    Class names are deliberately not .testimonial-*, so the older rules in
-   site.css / theme.css don't reach it. Black in both light and dark themes. */
+   site.css / theme.css don't reach it. Colours come from theme.css tokens. */
 .kw {
   --kw-pad: 24px;
-  --kw-muted: rgba(239, 241, 240, .58);
+  --kw-muted: var(--l-text-soft, #5b5b5b);
   position: relative;
   padding: 80px 0 120px;
-  background: #000;
-  color: #eff1f0;
+  background: var(--off-white, #f5f5f5);
+  color: var(--l-text, #0b0b0b);
   overflow: clip;
 }
 .kw-head {
@@ -20,7 +20,7 @@
   margin-bottom: 48px;
 }
 /* Same face, weight and size as the other section headings (theme.css,
-   section-headings.css), in white for the black band. */
+   section-headings.css). */
 html[lang] body .kw-title {
   margin: 0;
   font-family: var(--font-geist, 'Inter'), 'Inter', sans-serif;
@@ -30,14 +30,14 @@ html[lang] body .kw-title {
   line-height: 1.05;
   letter-spacing: -.045em;
   text-align: start;
-  color: #fff;
+  color: var(--l-text, #0b0b0b);
 }
 
 .kw-facts { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; flex-shrink: 0; }
 .kw-facts li { display: flex; align-items: center; gap: 6px; }
 .kw-facts svg { width: 20px; height: 42px; flex-shrink: 0; }
 .kw-facts svg:last-child { transform: scaleX(-1); }
-.kw-facts p { margin: 0; font-size: 14px; line-height: 1.25; text-align: center; color: #eff1f0; }
+.kw-facts p { margin: 0; font-size: 14px; line-height: 1.25; text-align: center; color: var(--l-text, #0b0b0b); }
 .kw-facts p span { display: block; }
 .kw-facts p span + span { color: var(--kw-muted); }
 
@@ -61,7 +61,8 @@ html[lang] body .kw-title {
   margin: 0;
   padding: 24px;
   border-radius: 20px;
-  background: #232323;
+  background: var(--l-surface, #fff);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06);
 }
 html[dir="rtl"] .kw-box { direction: rtl; text-align: right; }
 .kw-who { display: flex; align-items: center; gap: 12px; }
@@ -73,10 +74,10 @@ html[dir="rtl"] .kw-box { direction: rtl; text-align: right; }
   flex: none;
   border-radius: 50%;
   overflow: hidden;
-  background: #333;
+  background: #ececee;
 }
 .kw-avatar img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.kw-name { display: flex; flex-direction: column; font-size: 14px; line-height: 1.5; color: #eff1f0; }
+.kw-name { display: flex; flex-direction: column; font-size: 14px; line-height: 1.5; color: var(--l-text, #0b0b0b); }
 .kw-name span + span { color: var(--kw-muted); }
 .kw-quote {
   margin: 0;
@@ -85,7 +86,7 @@ html[dir="rtl"] .kw-box { direction: rtl; text-align: right; }
   font-size: clamp(17px, 1.39vw, 26px);
   line-height: 1.36;
   letter-spacing: -.01em;
-  color: #eff1f0;
+  color: var(--l-text, #0b0b0b);
 }
 html[lang="ar"] body .kw-title { line-height: 1.35; letter-spacing: 0; font-family: 'Cairo', sans-serif; }
 html[lang="ar"] .kw-quote { line-height: 1.6; letter-spacing: 0; }

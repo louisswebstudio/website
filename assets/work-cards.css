@@ -21,4 +21,5 @@ html[data-theme="light"] .wk-card:hover .wk-meta { color: #14161a; }
 .wk-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; border-radius: 10px; }
 
 @media (max-width: 1199px) { .wk-grid { gap: 24px; } }
-@media (max-width: 699px) { .wk-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 500px; } }
+/* Two per row from 600px (small tablets) up; one per row on phones. */
+@media (max-width: 599px) { .wk-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 500px; } }

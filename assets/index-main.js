@@ -353,6 +353,21 @@
     }, { passive: false });
   })();
 
+  // Client logos: repeat each list so the CSS animation (clients.css) loops
+  // without a gap. The copies are hidden from screen readers.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.clients-row').forEach(row => {
+      const list = row.querySelector('ul');
+      for (let i = 0; i < 2; i++) {
+        const copy = list.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('img').forEach(img => { img.alt = ''; });
+        row.appendChild(copy);
+      }
+      row.classList.add('is-looping');
+    });
+  }
+
   // Fallback: ensure all reveal elements become visible within 2.5s regardless
   setTimeout(() => {
     document.querySelectorAll('.reveal:not(.visible)').forEach(el => {

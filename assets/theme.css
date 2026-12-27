@@ -1751,37 +1751,61 @@ footer.footer .ft-inner {
   grid-template-columns: 2fr 1fr 1fr;
   width: min(1120px, 100% - 96px);
   margin: 0 auto;
-  padding: 80px 0 120px;
+  padding: 80px 0 40px;
   border-top: 1px solid rgba(4,17,31,.08);
 }
 footer.footer a { color: inherit; text-decoration: none; transition: color .2s; }
 footer.footer p { margin: 0; }
 footer.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 footer.footer li { margin: 0; padding: 0; }
-footer.footer .ft-name { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: #04111f; }
-footer.footer .ft-name img { width: 32px; height: 32px; border-radius: 50%; display: block; }
-footer.footer .ft-tagline { max-width: 400px; margin-top: 14px; font-size: 16px; font-weight: 500; line-height: 1.45; color: #666d75; }
-footer.footer .ft-legal { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; font-weight: 500; line-height: 1.4; color: #666d75; }
+footer.footer .ft-name { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.025em; color: #04111f; }
+footer.footer .ft-name img { width: 36px; height: 36px; border-radius: 50%; display: block; }
+footer.footer .ft-tagline { max-width: 400px; margin-top: 16px; font-size: 17px; font-weight: 500; line-height: 1.5; color: #4a5058; }
+/* Last row of the grid: quietest text, set apart by a hairline. */
+footer.footer .ft-legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(4,17,31,.08); font-size: 13px; font-weight: 500; line-height: 1.4; color: #666d75; }
+footer.footer .ft-legal span { margin-right: auto; }
 footer.footer .ft-label { margin-bottom: 17px; font-size: 13px; font-weight: 600; line-height: 1.2; color: #04111f; }
 footer.footer .ft-col li a { font-size: 15px; font-weight: 500; line-height: 1.4; color: #5b5f63; }
 footer.footer .ft-social { display: flex; gap: 10px; margin-top: 14px; color: #5b5f63; }
 footer.footer .ft-social a { display: block; }
 footer.footer .ft-social svg { display: block; }
+footer.footer .ft-facts { display: flex; gap: 28px; margin: 36px 0 0; }
+footer.footer .ft-facts li { display: flex; align-items: center; gap: 6px; }
+footer.footer .ft-facts svg { width: 24px; height: 50px; flex: none; opacity: .8; }
+footer.footer .ft-facts svg:last-child { transform: scaleX(-1); }
+footer.footer .ft-facts p { text-align: center; }
+footer.footer .ft-facts p strong { display: block; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; color: #04111f; font-variant-numeric: tabular-nums; }
+footer.footer .ft-facts p span { display: block; width: min-content; margin: 4px auto 0; font-size: 13px; line-height: 1.25; color: #5b5f63; }
 footer.footer .ft-legal a:hover,
 footer.footer .ft-col li a:hover,
 footer.footer .ft-social a:hover { color: #04111f; }
 
 @media (max-width: 1199.98px) {
   .sticker { scale: .8; }
+  footer.footer .ft-facts { gap: 12px; }
+  footer.footer .ft-facts li { gap: 2px; }
+  footer.footer .ft-facts svg { width: 18px; height: 38px; }
+  footer.footer .ft-facts p strong { font-size: 22px; }
+  footer.footer .ft-facts p span { font-size: 12px; }
 }
 
 @media (max-width: 809.98px) {
   .sticker { scale: .6; }
-  footer.footer .ft-inner { grid-template-columns: 1fr; gap: 40px; width: calc(100% - 40px); padding: 56px 0 72px; }
-  footer.footer .ft-tagline { max-width: 300px; font-size: 17px; }
-  footer.footer .ft-legal { font-size: 13px; }
+  footer.footer .ft-inner { grid-template-columns: 1fr; gap: 40px; width: calc(100% - 40px); padding: 56px 0 88px; }
+  footer.footer .ft-tagline { max-width: 320px; }
+  footer.footer .ft-legal { margin-top: 0; gap: 10px 20px; }
+  footer.footer .ft-legal span { flex-basis: 100%; margin-right: 0; }
   footer.footer .ft-col li a { display: inline-block; padding: 2px 0; font-size: 16px; }
   footer.footer .ft-social { gap: 14px; }
+  footer.footer .ft-facts { justify-content: space-between; gap: 4px; max-width: 400px; margin-top: 28px; }
+  footer.footer .ft-facts svg { width: 14px; height: 30px; }
+}
+
+@media (max-width: 350px) {
+  footer.footer .ft-facts li { gap: 0; }
+  footer.footer .ft-facts svg { width: 10px; height: 22px; }
+  footer.footer .ft-facts p strong { font-size: 19px; }
+  footer.footer .ft-facts p span { font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
