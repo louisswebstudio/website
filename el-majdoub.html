@@ -53,8 +53,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
 </noscript>
-<!-- The client's own typefaces, for the type specimen -->
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500&amp;display=swap" rel="stylesheet" media="print" data-async-font>
 <script defer src="assets/fonts.js"></script>
 
 <style>
@@ -802,7 +800,7 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
      theme is untouched. See assets/theme-init.js. -->
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/case-header.css">
-<link rel="stylesheet" href="assets/case-study.css">
+<link rel="stylesheet" href="assets/case-study.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -988,7 +986,7 @@ html[lang="ar"] [style*="Satoshi"] { font-family: 'Cairo', sans-serif !important
 </style>
 
 </head>
-<body>
+<body class="cs-r">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KBCPKSJV"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1172,35 +1170,46 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- ════ TYPE AND COLOUR ════ -->
-<section>
+<!-- ════ FULL WEBSITE (whole-page captures, assets/images/projects/full) ════ -->
+<section class="cst-tour">
   <div class="container">
     <div class="cst-split reveal">
-      <h2 data-en="Type and colour" data-fr="Typographie et couleurs">Type and colour</h2>
-      <p data-en="A rounded modern sans serif keeps the tone friendly. Navy brings the seriousness of an agency, and the muted gold recalls sand and brass without shouting luxury." data-fr="Une police moderne et arrondie garde un ton accueillant. Le bleu marine apporte le sérieux d&#x27;une agence, et l&#x27;or mat rappelle le sable et le laiton sans crier au luxe.">A rounded modern sans serif keeps the tone friendly. Navy brings the seriousness of an agency, and the muted gold recalls sand and brass without shouting luxury.</p>
-    </div>
-    <div class="cst-type reveal">
-      <div class="cst-spec">
-        <p class="cst-spec-line" lang="fr" style="font-family:'Manrope',sans-serif;font-weight:500;letter-spacing:-.035em;text-transform:none;">Découvrez des biens d'exception à Agadir</p>
-        <div class="cst-spec-names"><span style="font-family:'Manrope',sans-serif;font-weight:500">Manrope</span></div>
-      </div>
-      <ul class="cst-cols">
-        <li style="background:#0E2A47;color:#fff">#0E2A47</li>
-        <li style="background:#B8985A;color:#111">#B8985A</li>
-        <li style="background:#4B5563;color:#fff">#4B5563</li>
-        <li style="background:#F2F4F7;color:#111">#F2F4F7</li>
-        <li style="background:#FFFFFF;color:#111">#FFFFFF</li>
-      </ul>
+      <h2 data-en="The full website" data-fr="Le site complet">The full website</h2>
+      <p data-en="This is the real home page. Keep scrolling to go through it, from the first screen to the footer." data-fr="Voici la vraie page d'accueil. Continuez à défiler pour la parcourir, du premier écran au pied de page.">This is the real home page. Keep scrolling to go through it, from the first screen to the footer.</p>
     </div>
   </div>
-</section>
-
-<!-- ════ FULL WEBSITE (whole-page captures, assets/images/projects/full) ════ -->
-<section class="cst-full">
-  <div class="container">
-    <div class="reveal">
-      <h2 data-en="The full website" data-fr="Le site complet">The full website</h2>
-      <img src="assets/images/projects/full/majdoub.webp" srcset="assets/images/projects/full/majdoub-800.webp 864w, assets/images/projects/full/majdoub.webp 1400w" sizes="(max-width: 1080px) 92vw, 1000px" width="1400" height="1750" alt="El Majdoub Immobilier: the full website, from top to bottom" data-en="El Majdoub Immobilier: the full website, from top to bottom" data-fr="El Majdoub Immobilier : le site complet, de haut en bas" loading="lazy" decoding="async">
+  <div class="tour" data-tour style="--tour-bg:#0e2a47">
+    <div class="tour-win">
+      <div class="tour-page">
+        <div class="tour-d">
+          <img src="assets/images/projects/site/majdoub-d-1.webp" width="2400" height="2400" loading="lazy" decoding="async" alt="El Majdoub Immobilier: the home page, from top to bottom" data-en="El Majdoub Immobilier: the home page, from top to bottom" data-fr="El Majdoub Immobilier : la page d'accueil, de haut en bas">
+          <img src="assets/images/projects/site/majdoub-d-2.webp" width="2400" height="2400" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-d-3.webp" width="2400" height="2400" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-d-4.webp" width="2400" height="2400" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-d-5.webp" width="2400" height="2400" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-d-6.webp" width="2400" height="684" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="tour-m">
+          <img src="assets/images/projects/site/majdoub-m-1.webp" width="780" height="1560" loading="lazy" decoding="async" alt="El Majdoub Immobilier: the home page, from top to bottom" data-en="El Majdoub Immobilier: the home page, from top to bottom" data-fr="El Majdoub Immobilier : la page d'accueil, de haut en bas">
+          <img src="assets/images/projects/site/majdoub-m-2.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-3.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-4.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-5.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-6.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-7.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-8.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-9.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-10.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-11.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-12.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-13.webp" width="780" height="1560" loading="lazy" decoding="async" alt="">
+          <img src="assets/images/projects/site/majdoub-m-14.webp" width="780" height="834" loading="lazy" decoding="async" alt="">
+        </div>
+      </div>
+      <div class="tour-bar">
+        <a href="https://elmajdoubimmobilier.com/" target="_blank" rel="noopener noreferrer"><span data-en="Open the live site" data-fr="Ouvrir le vrai site">Open the live site</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#next"><span data-en="Skip" data-fr="Passer">Skip</span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4V16M10 16L5 11M10 16L15 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
@@ -1208,7 +1217,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 
 <!-- ════ MID CTA ════ -->
-<section class="cs-mid-cta">
+<section class="cs-mid-cta" id="next">
   <div class="container">
     <div class="reveal">
       <h2 class="cs-mid-cta-title" data-en="Do you rent out homes?" data-fr="Vous louez des logements ?">Do you rent out homes?</h2>
@@ -1620,5 +1629,6 @@ document.querySelectorAll('.cs-faq-q').forEach(function(q) {
 <!-- Theme switch. Deferred: the initial theme is already applied pre-paint
      by assets/theme-init.js. -->
 <script defer src="assets/theme-toggle.js"></script>
+<script defer src="assets/case-tour.js"></script>
 </body>
 </html>

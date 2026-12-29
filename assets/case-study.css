@@ -1,4 +1,4 @@
-/* Case-study body: strategy, design decisions, devices, type and colour.
+/* Case-study body: strategy, design decisions, devices.
    Loaded after case-header.css on all case studies. Each page sets its own
    colours on <main class="cst">: --p (panel), --bg / --fg (client palette). */
 .cst, .cs-head { --t: #fff; --s: #a8a8ad; --line: rgba(255,255,255,.13); }
@@ -48,16 +48,6 @@ html[data-theme="light"] .cst, html[data-theme="light"] .cs-head { --t: #0a0a0a;
 
 .cst-wide { margin-top: 48px; border-radius: 28px; overflow: hidden; }
 
-/* Type specimen and palette */
-.cst-type { margin-top: 48px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
-.cst-spec { background: var(--bg); color: var(--fg); padding: clamp(28px, 5vw, 76px); }
-.cst .cst-spec-line { max-width: 17ch; font-size: clamp(38px, 6.6vw, 100px); line-height: 1.04; color: inherit; text-wrap: balance; }
-.cst-spec-names { display: flex; flex-wrap: wrap; gap: 8px 44px; margin-top: clamp(32px, 5vw, 72px); font-size: clamp(19px, 1.8vw, 25px); line-height: 1.35; }
-.cst-cols { display: flex; list-style: none; margin: 0; padding: 0; }
-.cst-cols li { flex: 1; min-width: 0; min-height: 156px; display: flex; align-items: flex-end; padding: 18px 20px; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.cst-cols li:first-child { flex: 1.7; }
-.cst-cols--tall li { min-height: 300px; }
-
 .cst-full { text-align: center; }
 .cst-full img { max-width: 1000px; margin: 44px auto 0; border-radius: 24px; }
 
@@ -91,16 +81,11 @@ html[data-theme="light"] .cs-faq-item:not(.open) .cs-faq-icon svg path { stroke:
   .cst-card h3 { margin-top: 24px; }
   .cst-facts div { grid-template-columns: 118px 1fr; gap: 14px; }
   .cst-shot { border-radius: 16px; }
-  .cst-type { border-radius: 18px; margin-top: 32px; }
   /* Pictures run edge to edge so the devices stay readable */
   .cs-head .cs-head-shot, .cst-wide { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); border-radius: 0; }
   .cs-head .cs-head-shot { aspect-ratio: 5/4; }
   .cst-wide { margin-top: 32px; }
   .cst-wide img { aspect-ratio: 5/4; object-fit: cover; }
-  .cst-cols { flex-wrap: wrap; }
-  .cst-cols li { flex: 1 1 33%; min-height: 96px; padding: 12px 14px; font-size: 14px; }
-  .cst-cols li:first-child { flex: 1 1 100%; }
-  .cst-cols--tall li { min-height: 120px; }
   .cst-full img { border-radius: 14px; }
 }
 
@@ -117,4 +102,133 @@ html[data-theme="light"] .cs-faq-item:not(.open) .cs-faq-icon svg path { stroke:
   .cst-facts div { grid-template-columns: 160px 1fr; gap: 12px; }
   .cst-facts dt { gap: 9px; }
   .cs-mid-cta .cs-mid-cta-secondary { padding: 10px 0; gap: 8px; font-size: 15px; text-align: left; }
+}
+
+/* Hierarchy and rhythm, on pages with <body class="cs-r">.
+   Three title levels: the idea (--h1), the main chapters (--h2), supporting parts (--h3).
+   Three distances: --far between chapters, --mid between parts of a chapter,
+   --near between a title block and its picture. */
+.cs-r { --h1: clamp(44px, 5.6vw, 76px); --h2: clamp(34px, 3.6vw, 48px); --h3: clamp(24px, 2vw, 28px); --far: 168px; --mid: 88px; --near: 44px; }
+/* clip, not hidden: hidden turns the body into a scroll box and breaks position: sticky */
+.cs-r { overflow-x: clip; }
+.cs-r .cst section { padding: 0 0 var(--far); }
+
+/* Header: the name leads, the facts belong to the picture under them */
+.cs-r .cs-head { padding-bottom: 0; }
+.cs-r .cs-head-name { font-size: clamp(60px, 6.6vw, 84px); line-height: 1.02; letter-spacing: -.042em; }
+.cs-r .cs-head-in { max-width: 1240px; }
+.cs-r .cs-head-what { margin-top: 20px; }
+.cs-r .cs-head .cs-hero-sub { margin-top: 16px; max-width: 56ch; font-size: 18px; }
+.cs-r .cs-head-live { margin-top: 32px; }
+.cs-r .cs-head-facts { margin-top: 72px; }
+.cs-r .cs-head-shot { margin-top: 18px; }
+
+/* The idea: largest statement of the page, a reading-size answer, then the facts as one band */
+.cs-r .cst .cst-brief { padding-top: 136px; }
+.cs-r .cst-brief .cst-split { gap: 0 80px; }
+.cs-r .cst-brief .cst-split > div { display: contents; }
+.cs-r .cst-brief h2 { font-size: var(--h1); line-height: .98; }
+.cs-r .cst-brief p { padding-top: 8px; font-size: 20px; line-height: 1.6; color: var(--t); }
+.cs-r .cst-facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 40px; margin-top: 80px; }
+.cs-r .cst-facts div { display: block; padding: 20px 0 0; }
+.cs-r .cst-facts dt { font-size: 16px; }
+.cs-r .cst-facts dd { margin-top: 10px; font-size: 21px; font-weight: 600; line-height: 1.35; letter-spacing: -.015em; }
+
+/* Chapters: title and text end on the same line, close to the picture they explain */
+.cs-r .cst-split { align-items: end; }
+.cs-r .cst-brief .cst-split { align-items: start; }
+.cs-r .cst h2, .cs-r .cst-lead h3 { font-size: var(--h2); line-height: 1.05; letter-spacing: -.036em; }
+.cs-r .cst .cst-brief h2 { font-size: var(--h1); line-height: .98; letter-spacing: -.045em; }
+.cs-r .cst-split > h2, .cs-r .cst-split > h3 { max-width: 14ch; }
+.cs-r .cst-lead .cst-split { margin-bottom: var(--near); }
+.cs-r .cst-wide { margin-top: var(--near); }
+
+/* Supporting parts: smaller titles, tied to the picture above */
+.cs-r .cst-moves { gap: var(--mid); }
+.cs-r .cst-pair { gap: var(--mid) 40px; }
+.cs-r .cst-card h3, .cs-r .cst-row h3 { font-size: var(--h3); line-height: 1.2; letter-spacing: -.022em; }
+.cs-r .cst-card h3 { margin-top: 28px; }
+.cs-r .cst-card p, .cs-r .cst-row p { margin-top: 10px; font-size: 17px; line-height: 1.6; }
+
+/* Full website: same left edge as every chapter, the title stays beside the long picture */
+.cs-r .cst-full { text-align: left; }
+.cs-r .cst-full .reveal { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; align-items: start; }
+.cs-r .cst-full h2 { position: sticky; top: 128px; max-width: 8ch; }
+.cs-r .cst-full img { max-width: none; margin: 0; }
+
+/* Closing: the question is the last big statement, the rest steps down */
+.cs-r .cs-mid-cta { padding: 136px 0; border-top: 1px solid var(--rule, rgba(255,255,255,.1)); }
+html[data-theme="light"] .cs-r .cs-mid-cta { --rule: rgba(10,10,10,.1); }
+.cs-r .cs-mid-cta .cs-mid-cta-title { margin-bottom: 24px; font-size: clamp(38px, 5.2vw, 72px); line-height: 1.02; letter-spacing: -.042em; }
+.cs-r .cs-mid-cta .cs-mid-cta-sub { margin-bottom: 40px; font-size: 20px; }
+.cs-r .cs-other { padding: 104px 0; }
+.cs-r .cs-other-header { margin-bottom: 36px; }
+.cs-r .cs-faq { padding: 104px 0; }
+.cs-r .cs-faq-header { margin-bottom: 40px; }
+.cs-r .cs-faq-eyebrow { display: none; }
+.cs-r .cs-other .cs-other-title, .cs-r .cs-faq .cs-faq-title { font-size: clamp(30px, 2.9vw, 40px); line-height: 1.1; letter-spacing: -.032em; }
+.cs-r .cs-faq .cs-faq-sub { margin-top: 12px; font-size: 17px; line-height: 1.55; }
+
+@media (max-width: 1000px) {
+  .cs-r { --far: 120px; --mid: 72px; --near: 32px; }
+  .cs-r .cst .cst-brief { padding-top: 96px; }
+  .cs-r .cst-split > h2, .cs-r .cst-split > h3 { max-width: none; }
+  .cs-r .cst-split { gap: 18px; }
+  .cs-r .cst-brief p { max-width: 58ch; padding-top: 28px; }
+  .cs-r .cst-facts { gap: 24px; margin-top: 56px; }
+  .cs-r .cst-facts dd { font-size: 18px; }
+  .cs-r .cs-mid-cta { padding: 104px 0; }
+  .cs-r .cs-other, .cs-r .cs-faq { padding: 80px 0; }
+}
+@media (max-width: 700px) {
+  .cs-r { --far: 96px; --mid: 64px; --near: 28px; --h1: clamp(36px, 9.4vw, 54px); --h2: clamp(30px, 7.4vw, 42px); --h3: clamp(23px, 5.8vw, 26px); }
+  .cs-r .cs-head-name { font-size: clamp(38px, 10.8vw, 64px); }
+  .cs-r .cs-head-what { margin-top: 14px; }
+  .cs-r .cs-head .cs-hero-sub { margin-top: 10px; font-size: 17px; }
+  .cs-r .cs-head-facts { margin-top: 48px; }
+  .cs-r .cst .cst-brief { padding-top: 72px; }
+  .cs-r .cst-brief p { padding-top: 22px; font-size: 18px; }
+  .cs-r .cst-facts { grid-template-columns: 1fr; gap: 0; margin-top: 40px; }
+  .cs-r .cst-facts div { display: grid; grid-template-columns: 144px 1fr; gap: 12px; padding: 16px 0; }
+  .cs-r .cst-facts div:last-child { border-bottom: 1px solid var(--line); }
+  .cs-r .cst-facts dd { margin: 0; font-size: 17px; }
+  .cs-r .cst-split { gap: 14px; }
+  .cs-r .cst-card h3 { margin-top: 22px; }
+  .cs-r .cst-card p { margin-top: 8px; }
+  .cs-r .cst-full .reveal { grid-template-columns: 1fr; gap: var(--near); }
+  .cs-r .cst-full h2 { position: static; max-width: none; }
+  .cs-r .cs-mid-cta { padding: 88px 0; }
+  .cs-r .cs-mid-cta .cs-mid-cta-title { margin-bottom: 18px !important; font-size: clamp(36px, 9.4vw, 54px) !important; line-height: 1.04 !important; letter-spacing: -.042em !important; }
+  .cs-r .cs-mid-cta .cs-mid-cta-sub { margin-bottom: 32px; font-size: 18px; }
+  .cs-r .cs-other, .cs-r .cs-faq { padding: 72px 0; }
+  .cs-r .cs-other-header, .cs-r .cs-faq-header { margin-bottom: 28px; }
+}
+
+/* The full website: a full-width window with the real site inside (assets/case-tour.js) */
+.cs-r .cst .cst-tour { padding-bottom: 0; }
+.tour { position: relative; margin-top: var(--near); background: var(--tour-bg, #0d0e10); background-clip: content-box; }
+.tour-win { position: relative; height: 100vh; overflow-y: auto; overscroll-behavior: auto; background: var(--tour-bg, #0d0e10); }
+.tour-page { position: relative; }
+.tour-page img { display: block; width: 100%; height: auto; }
+.tour-m { display: none; }
+.tour.is-pinned { background: none; }
+.tour.is-pinned .tour-win { position: sticky; top: 0; overflow: hidden; transform-origin: 50% 0; }
+.tour.is-pinned .tour-page { will-change: transform; }
+.tour-bar { position: sticky; z-index: 2; left: 0; bottom: calc(100vh - 100svh + 28px); display: flex; width: fit-content; margin: 0 auto; padding: 6px; gap: 4px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px rgba(10,10,10,.08), 0 12px 32px rgba(10,10,10,.22); }
+.tour.is-pinned .tour-bar { position: absolute; left: 50%; transform: translateX(-50%); }
+.tour-bar a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 9999px; color: #0a0a0a; font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; transition: background-color .18s; }
+.tour-bar a:first-child { background: #2563eb; color: #fff; }
+.tour-bar a:first-child:hover { background: #1d4ed8; }
+.tour-bar a:last-child:not(:first-child):hover { background: #f0f0f0; }
+.tour-bar a:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.tour-bar svg { flex: none; }
+/* The studio menu steps aside while the visitor is inside the client's website */
+.cs-r nav { transition: translate .35s cubic-bezier(.2,.7,.2,1); }
+.in-tour .cs-r nav:not(:focus-within) { translate: 0 -140%; }
+@media (max-width: 700px) {
+  .tour-d { display: none; }
+  .tour-m { display: block; }
+  .tour-bar { bottom: calc(100vh - 100svh + 20px); }
+  .tour.is-pinned .tour-bar { left: 16px; transform: none; }
+  .tour-bar a { padding: 0 14px; font-size: 15px; }
 }
