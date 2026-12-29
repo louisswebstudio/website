@@ -32,7 +32,7 @@
       data-en="Case study: a property rental platform built in Agadir to connect owners with qualified tenants. Free quote within 24h."
       data-fr="Étude de cas : plateforme de location immobilière créée à Agadir pour mettre en relation propriétaires et locataires qualifiés. Devis gratuit sous 24h."
       content="Case study: a property rental platform built in Agadir to connect owners with qualified tenants. Free quote within 24h.">
-<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/majdoub%20project.png">
+<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/el-majdoub/case/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
       data-en="Real Estate Website: Case Study | Louiss Web Studio"
@@ -42,7 +42,7 @@
       data-en="Case study: a property rental platform built in Agadir to connect owners with qualified tenants. Free quote within 24h."
       data-fr="Étude de cas : plateforme de location immobilière créée à Agadir pour mettre en relation propriétaires et locataires qualifiés. Devis gratuit sous 24h."
       content="Case study: a property rental platform built in Agadir to connect owners with qualified tenants. Free quote within 24h.">
-<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/majdoub%20project.png">
+<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/el-majdoub/case/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Fonts load non-blocking (media="print" → activated by assets/fonts.js). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
@@ -53,6 +53,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
 </noscript>
+<!-- The client's own typefaces, for the type specimen -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500&amp;display=swap" rel="stylesheet" media="print" data-async-font>
 <script defer src="assets/fonts.js"></script>
 
 <style>
@@ -799,6 +801,8 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
 <!-- Light mode. Every rule is scoped to html[data-theme="light"], so the dark
      theme is untouched. See assets/theme-init.js. -->
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/case-header.css">
+<link rel="stylesheet" href="assets/case-study.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -863,7 +867,7 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
   "name": "El Majdoub Immobilier, Web Design & Rental Platform",
   "description": "Case study: a property rental platform built in Agadir to connect owners with qualified tenants. Free quote within 24h.",
   "url": "https://www.louisswebstudio.com/el-majdoub",
-  "image": "https://www.louisswebstudio.com/assets/images/majdoub%20project.png",
+  "image": "https://www.louisswebstudio.com/assets/images/projects/el-majdoub/case/og.jpg",
   "creator": {
     "@type": "Organization",
     "@id": "https://www.louisswebstudio.com/#business",
@@ -1079,145 +1083,139 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="cs-hero">
-  <div class="glow-circle glow-tl" style="opacity:0.12;"></div>
+<section class="cs-hero cs-head">
   <div class="container">
-    <h1 class="cs-hero-title reveal" style="text-wrap:balance;"
-      data-en="El Majdoub Immobilier, Web Design<br>&amp; Rental Platform"
-      data-fr="El Majdoub Immobilier, Design Web<br>&amp; Plateforme de Location">El Majdoub Immobilier, Web Design<br>& Rental Platform</h1>
-    <p class="cs-hero-sub reveal"
-      data-en="Web design for a dynamic real estate platform in Agadir, Morocco. A modern interface with property listings, neighborhood exploration, and intuitive search, built to connect landlords with qualified tenants."
-      data-fr="Design web pour une plateforme immobilière dynamique à Agadir, Maroc. Une interface moderne avec des annonces de biens, l'exploration des quartiers et une recherche intuitive, conçue pour connecter propriétaires et locataires qualifiés.">Web design for a dynamic real estate platform in Agadir, Morocco. A modern interface with property listings, neighborhood exploration, and intuitive search, built to connect landlords with qualified tenants.</p>
-    <div class="cs-meta-bar reveal" style="padding:25px 0; justify-content:center; gap:48px;">
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Client" data-fr="Client">Client</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">El Majdoub Immobilier</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Year" data-fr="Année">Year</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">2025</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Scope" data-fr="Périmètre">Scope</span>
-        <span style="font-size:20px; font-weight:600; color:rgba(255,255,255,0.85);" data-en="Web Design · Platform" data-fr="Web Design · Plateforme">Web Design · Platform</span>
+    <div class="cs-head-in">
+      <a class="cs-head-back" href="/projects"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="All projects" data-fr="Tous les projets">All projects</span></a>
+      <!-- data-weight-hover keeps the letter-thinning cursor effect off this title -->
+      <h1 class="cs-hero-title cs-head-title" data-weight-hover="off"><span class="cs-head-name" style="--n:21">El Majdoub Immobilier</span> <span class="cs-head-what" data-en="Web design &amp; rental platform" data-fr="Design web &amp; plateforme de location">Web design &amp; rental platform</span></h1>
+      <p class="cs-hero-sub" data-en="Short-term rentals between Agadir and Taghazout. The website lets guests feel the light and the neighbourhood before they ask about dates." data-fr="Des locations de courte durée entre Agadir et Taghazout. Le site fait sentir la lumière et le quartier avant même de parler de dates.">Short-term rentals between Agadir and Taghazout. The website lets guests feel the light and the neighbourhood before they ask about dates.</p>
+      <a class="cs-head-live" href="https://elmajdoubimmobilier.com/" target="_blank" rel="noopener noreferrer">
+        <span class="cs-head-live-label" data-en="View live website" data-fr="Voir le site en ligne">View live website</span>
+        <span class="cs-head-live-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <dl class="cs-head-facts">
+      <div><dt data-en="Scope" data-fr="Mission">Scope</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#pen-tool"/></svg><span data-en="Web Design · Platform" data-fr="Design Web · Plateforme">Web Design · Platform</span></dd></div>
+      <div><dt data-en="Year" data-fr="Année">Year</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span>2025</span></dd></div>
+    </dl>
+    <div class="cs-head-shot" style="background:#e5c99a;">
+      <picture><source media="(max-width: 700px)" srcset="assets/images/projects/el-majdoub/case/hero-m-800.webp 800w, assets/images/projects/el-majdoub/case/hero-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/el-majdoub/case/hero-1200.webp" srcset="assets/images/projects/el-majdoub/case/hero-800.webp 800w, assets/images/projects/el-majdoub/case/hero-1200.webp 1200w, assets/images/projects/el-majdoub/case/hero-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1500" alt="El Majdoub Immobilier website home page" data-en="El Majdoub Immobilier website home page" data-fr="Page d'accueil du site El Majdoub Immobilier" fetchpriority="high"></picture>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CASE STUDY BODY (styles: assets/case-study.css) ════ -->
+<main class="cst" style="--p:#e5c99a;--bg:#0e2a47;--fg:#ffffff;">
+
+<!-- ════ THE IDEA ════ -->
+<section class="cst-brief">
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Help guests choose the area, and the flat follows." data-fr="Aider à choisir le quartier, le logement suit.">Help guests choose the area, and the flat follows.</h2>
+      <div>
+        <p data-en="Someone planning a week by the ocean often doesn&#x27;t know if they want the marina, Anza or Taghazout. Big booking platforms leave them alone with a map. We turned local knowledge into the way the site is organised: by area, by type of home, and with short videos that show what photos leave out." data-fr="Quand on prépare une semaine au bord de l&#x27;océan, on ne sait pas toujours s&#x27;il faut choisir la marina, Anza ou Taghazout. Les grandes plateformes nous laissent seuls face à une carte. Nous avons fait de la connaissance locale la structure du site : par quartier, par type de logement, avec de courtes vidéos qui montrent ce que les photos oublient.">Someone planning a week by the ocean often doesn't know if they want the marina, Anza or Taghazout. Big booking platforms leave them alone with a map. We turned local knowledge into the way the site is organised: by area, by type of home, and with short videos that show what photos leave out.</p>
+        <dl class="cst-facts">
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#users"/></svg><span data-en="For" data-fr="Pour">For</span></dt><dd data-en="Holiday and short-stay guests" data-fr="Les vacanciers et courts séjours">Holiday and short-stay guests</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#mouse-pointer-click"/></svg><span data-en="Main action" data-fr="Action principale">Main action</span></dt><dd data-en="Browse homes, then contact" data-fr="Parcourir, puis contacter">Browse homes, then contact</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#code-xml"/></svg><span data-en="Built with" data-fr="Technologie">Built with</span></dt><dd data-en="A content system the team runs itself" data-fr="Un gestionnaire de contenu géré par l&#x27;équipe">A content system the team runs itself</dd></div>
+        </dl>
       </div>
     </div>
   </div>
+</section>
+
+<!-- ════ DESIGN DECISIONS ════ -->
+<section>
   <div class="container">
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(126deg,#1A1408,#2E2210,#1A1408); border-radius:20px; width:932px; aspect-ratio:16/9; position:relative; max-width:100%;">
-        <img src="assets/images/majdoub project.webp" width="675" height="420" alt="El Majdoub Immobilier website" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block; border-radius:20px;" loading="lazy">
-        <a href="https://elmajdoubimmobilier.com/" target="_blank" rel="noopener noreferrer"
-           class="cs-live-badge" aria-label="Visit live website">
-          <svg class="cs-live-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-            <defs>
-              <path id="cs-live-circle"
-                d="M 60,60 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
-            </defs>
-            <text class="cs-live-ring-text">
-              <textPath href="#cs-live-circle" startOffset="0%"
-                data-en="VISIT LIVE · VISIT LIVE · VISIT LIVE · "
-                data-fr="VOIR EN LIGNE · VOIR EN LIGNE · VOIR EN LIGNE · ">VISIT LIVE · VISIT LIVE · VISIT LIVE · </textPath>
-            </text>
-          </svg>
-          <span class="cs-live-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+    <div class="cst-moves">
+      <div class="cst-row reveal">
+        <div class="cst-shot"><img src="assets/images/projects/el-majdoub/case/detail-1-1600.webp" srcset="assets/images/projects/el-majdoub/case/detail-1-800.webp 800w, assets/images/projects/el-majdoub/case/detail-1-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 780px" width="1600" height="1000" alt="Rental listings with type filters" data-en="Rental listings with type filters" data-fr="Annonces de location avec filtres par type" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="One tap to the right kind of home" data-fr="Un geste vers le bon type de logement">One tap to the right kind of home</h3>
+          <p data-en="Apartments, villas, studios, houses. Simple filters above large photos, with the bedrooms, bathrooms and surface on each card. No search form to fill in before you see anything." data-fr="Appartements, villas, studios, maisons. Des filtres simples au-dessus de grandes photos, avec chambres, salles de bain et surface sur chaque carte. Aucun formulaire à remplir avant de voir quelque chose.">Apartments, villas, studios, houses. Simple filters above large photos, with the bedrooms, bathrooms and surface on each card. No search form to fill in before you see anything.</p>
+        </div>
       </div>
+      <div class="cst-row reveal">
+        <div class="cst-shot"><img src="assets/images/projects/el-majdoub/case/detail-2-1600.webp" srcset="assets/images/projects/el-majdoub/case/detail-2-800.webp 800w, assets/images/projects/el-majdoub/case/detail-2-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 780px" width="1600" height="1000" alt="Neighbourhoods around Agadir with photos" data-en="Neighbourhoods around Agadir with photos" data-fr="Quartiers autour d&#x27;Agadir avec photos" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="Areas you can picture" data-fr="Des quartiers qu&#x27;on peut imaginer">Areas you can picture</h3>
+          <p data-en="Anza, Agadir Bay, the marina, Taghazout, Tamraght. Each has a photo and its own page of homes, which helps a first-time visitor choose with confidence." data-fr="Anza, Agadir Bay, la marina, Taghazout, Tamraght. Chaque quartier a sa photo et sa page de logements : un premier visiteur choisit en confiance.">Anza, Agadir Bay, the marina, Taghazout, Tamraght. Each has a photo and its own page of homes, which helps a first-time visitor choose with confidence.</p>
+        </div>
+      </div>
+      <div class="cst-row reveal">
+        <div class="cst-shot"><img src="assets/images/projects/el-majdoub/case/detail-3-1600.webp" srcset="assets/images/projects/el-majdoub/case/detail-3-800.webp 800w, assets/images/projects/el-majdoub/case/detail-3-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 780px" width="1600" height="1000" alt="Vertical videos filmed inside the rentals" data-en="Vertical videos filmed inside the rentals" data-fr="Vidéos verticales filmées dans les logements" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="Video, because photos flatter" data-fr="De la vidéo, parce que les photos flattent">Video, because photos flatter</h3>
+          <p data-en="Guests have all been fooled by a wide-angle lens. Short vertical clips filmed inside the homes show the light, the view and the real size of the terrace." data-fr="Tout le monde s&#x27;est déjà fait avoir par un grand angle. De courtes vidéos verticales, filmées dans les logements, montrent la lumière, la vue et la vraie taille de la terrasse.">Guests have all been fooled by a wide-angle lens. Short vertical clips filmed inside the homes show the light, the view and the real size of the terrace.</p>
+        </div>
+      </div>
+      <div class="cst-row reveal">
+        <div class="cst-shot cst-shot--bare"><img src="assets/images/projects/el-majdoub/case/detail-4-1600.webp" srcset="assets/images/projects/el-majdoub/case/detail-4-800.webp 800w, assets/images/projects/el-majdoub/case/detail-4-1600.webp 932w" sizes="(max-width: 1000px) 90vw, 780px" width="932" height="632" alt="Content editor used by the El Majdoub team" data-en="Content editor used by the El Majdoub team" data-fr="Éditeur de contenu utilisé par l&#x27;équipe El Majdoub" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="Updated by the team, without us" data-fr="Mis à jour par l&#x27;équipe, sans nous">Updated by the team, without us</h3>
+          <p data-en="A flat that is no longer available damages trust. The team adds homes, changes photos and edits prices in a simple editor, and nobody has to touch code." data-fr="Une annonce périmée abîme la confiance. L&#x27;équipe ajoute des biens, change les photos et modifie les prix dans un éditeur simple, sans toucher au code.">A flat that is no longer available damages trust. The team adds homes, changes photos and edits prices in a simple editor, and nobody has to touch code.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ON THE PHONE ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Shared in the family group chat" data-fr="Partagé dans le groupe WhatsApp familial">Shared in the family group chat</h2>
+      <p data-en="Holidays are planned together, on phones. Each home is easy to scroll, to compare and to send to the others." data-fr="Les vacances se préparent à plusieurs, sur téléphone. Chaque logement se parcourt, se compare et s&#x27;envoie facilement aux autres.">Holidays are planned together, on phones. Each home is easy to scroll, to compare and to send to the others.</p>
+    </div>
+    <div class="cst-wide reveal"><picture><source media="(max-width: 700px)" srcset="assets/images/projects/el-majdoub/case/devices-m-800.webp 800w, assets/images/projects/el-majdoub/case/devices-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/el-majdoub/case/devices-1200.webp" srcset="assets/images/projects/el-majdoub/case/devices-800.webp 800w, assets/images/projects/el-majdoub/case/devices-1200.webp 1200w, assets/images/projects/el-majdoub/case/devices-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1350" alt="Two phones showing the El Majdoub website, one on navy perforated metal and one on a dark fabric seat" data-en="Two phones showing the El Majdoub website, one on navy perforated metal and one on a dark fabric seat" data-fr="Deux téléphones affichant le site El Majdoub, l’un sur du métal perforé bleu marine, l’autre sur un siège en tissu sombre" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<!-- ════ TYPE AND COLOUR ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Type and colour" data-fr="Typographie et couleurs">Type and colour</h2>
+      <p data-en="A rounded modern sans serif keeps the tone friendly. Navy brings the seriousness of an agency, and the muted gold recalls sand and brass without shouting luxury." data-fr="Une police moderne et arrondie garde un ton accueillant. Le bleu marine apporte le sérieux d&#x27;une agence, et l&#x27;or mat rappelle le sable et le laiton sans crier au luxe.">A rounded modern sans serif keeps the tone friendly. Navy brings the seriousness of an agency, and the muted gold recalls sand and brass without shouting luxury.</p>
+    </div>
+    <div class="cst-type reveal">
+      <div class="cst-spec">
+        <p class="cst-spec-line" lang="fr" style="font-family:'Manrope',sans-serif;font-weight:500;letter-spacing:-.035em;text-transform:none;">Découvrez des biens d'exception à Agadir</p>
+        <div class="cst-spec-names"><span style="font-family:'Manrope',sans-serif;font-weight:500">Manrope</span></div>
+      </div>
+      <ul class="cst-cols">
+        <li style="background:#0E2A47;color:#fff">#0E2A47</li>
+        <li style="background:#B8985A;color:#111">#B8985A</li>
+        <li style="background:#4B5563;color:#fff">#4B5563</li>
+        <li style="background:#F2F4F7;color:#111">#F2F4F7</li>
+        <li style="background:#FFFFFF;color:#111">#FFFFFF</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ════ FULL WEBSITE (whole-page captures, assets/images/projects/full) ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
+<section class="cst-full">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center;"
-        data-en="The Full Website" data-fr="Le Site Complet">The Full Website</h2>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <img src="assets/images/projects/full/majdoub.webp"
-        srcset="assets/images/projects/full/majdoub-800.webp 864w, assets/images/projects/full/majdoub.webp 1400w"
-        sizes="(max-width: 980px) 92vw, 932px" width="1400" height="1750"
-        alt="El Majdoub Immobilier: the full website, from top to bottom" loading="lazy" decoding="async"
-        style="display:block; width:100%; max-width:932px; height:auto; border-radius:20px;">
+    <div class="reveal">
+      <h2 data-en="The full website" data-fr="Le site complet">The full website</h2>
+      <img src="assets/images/projects/full/majdoub.webp" srcset="assets/images/projects/full/majdoub-800.webp 864w, assets/images/projects/full/majdoub.webp 1400w" sizes="(max-width: 1080px) 92vw, 1000px" width="1400" height="1750" alt="El Majdoub Immobilier: the full website, from top to bottom" data-en="El Majdoub Immobilier: the full website, from top to bottom" data-fr="El Majdoub Immobilier : le site complet, de haut en bas" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 01 — VISUAL DIRECTION ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;"
-        data-en="A Warm, Trustworthy Visual Direction"
-        data-fr="Une Direction Visuelle Chaleureuse et Rassurante">A Warm, Trustworthy Visual Direction</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;"
-        data-en="&lt;p&gt;The design needed to feel welcoming, premium, and trustworthy, essential qualities for anyone searching for a home in a new city. The visual direction is built around warm cream tones, deep navy accents, generous photography, and typography clear enough to let the properties speak for themselves.&lt;/p&gt;&lt;p style=&quot;margin-top:16px;&quot;&gt;Every design decision follows one principle: make the search feel effortless, a platform as curated as the properties it showcases.&lt;/p&gt;"
-        data-fr="&lt;p&gt;Le design devait inspirer confiance, qualité et accueil, des qualités essentielles pour quiconque cherche un logement dans une nouvelle ville. La direction visuelle s'articule autour de tons crème chaleureux, d'accents bleu marine profond, d'une photographie généreuse et d'une typographie claire qui laisse les biens parler d'eux-mêmes.&lt;/p&gt;&lt;p style=&quot;margin-top:16px;&quot;&gt;Chaque décision de design suit un seul principe : rendre la recherche fluide, une plateforme aussi soignée que les biens qu'elle présente.&lt;/p&gt;"><p>The design needed to feel welcoming, premium, and trustworthy, essential qualities for anyone searching for a home in a new city. The visual direction is built around warm cream tones, deep navy accents, generous photography, and typography clear enough to let the properties speak for themselves.</p><p style="margin-top:16px;">Every design decision follows one principle: make the search feel effortless, a platform as curated as the properties it showcases.</p></div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <!-- TODO: replace with section-specific image -->
-      <div style="background:linear-gradient(107deg,#1A1408,#2E2210,#1A1408); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/el-majdoub/majdoub-section-1.webp" width="932" height="641" alt="El Majdoub Immobilier, Visual Direction" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ SECTION 02 — INTUITIVE PROPERTY DISCOVERY ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="glow-circle glow-c" style="opacity:0.08;"></div>
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;"
-        data-en="Intuitive Property Discovery"
-        data-fr="Découverte Intuitive des Biens">Intuitive Property Discovery</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;"
-        data-en="&lt;p&gt;The platform is structured around how people actually search, by neighborhood, property type, and budget. Listings lead with large photos, clear pricing, and key details visible at a glance, so visitors never have to dig to find what matters.&lt;/p&gt;&lt;p style=&quot;margin-top:16px;&quot;&gt;A neighborhood guide helps newcomers discover Agadir's distinct areas. Combined with a streamlined contact flow, the gap between interest and inquiry comes down to a single tap.&lt;/p&gt;"
-        data-fr="&lt;p&gt;La plateforme est structurée autour de la façon dont les gens recherchent réellement, par quartier, type de bien et budget. Les annonces mettent en avant de grandes photos, des prix clairs et les informations essentielles visibles d'un coup d'œil.&lt;/p&gt;&lt;p style=&quot;margin-top:16px;&quot;&gt;Un guide des quartiers aide les nouveaux arrivants à découvrir les secteurs distinctifs d'Agadir. Combiné à un parcours de contact simplifié, l'écart entre l'intérêt et la demande se réduit à un seul clic.&lt;/p&gt;"><p>The platform is structured around how people actually search, by neighborhood, property type, and budget. Listings lead with large photos, clear pricing, and key details visible at a glance, so visitors never have to dig to find what matters.</p><p style="margin-top:16px;">A neighborhood guide helps newcomers discover Agadir's distinct areas. Combined with a streamlined contact flow, the gap between interest and inquiry comes down to a single tap.</p></div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <!-- TODO: replace with section-specific image -->
-      <div style="background:linear-gradient(107deg,#1A1408,#2E2210,#1A1408); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/el-majdoub/majdoub-section-2.webp" width="932" height="632" alt="El Majdoub Immobilier, Property Discovery" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ SECTION 03 — EASY CONTENT MANAGEMENT ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;"
-        data-en="Easy Content Management"
-        data-fr="Gestion de Contenu Simplifiée">Easy Content Management</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;"
-        data-en="&lt;p&gt;The platform includes a simple content management system that lets the El Majdoub team update listings, photos, and pricing without touching a single line of code, keeping the site accurate and up to date at all times.&lt;/p&gt;"
-        data-fr="&lt;p&gt;La plateforme intègre un système de gestion de contenu simple qui permet à l'équipe d'El Majdoub de mettre à jour les annonces, les photos et les prix sans toucher au code, garantissant un site toujours à jour.&lt;/p&gt;"><p>The platform includes a simple content management system that lets the El Majdoub team update listings, photos, and pricing without touching a single line of code, keeping the site accurate and up to date at all times.</p></div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(107deg,#1A1408,#2E2210,#1A1408); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/el-majdoub/majdoub-section-3.webp" width="932" height="632" alt="El Majdoub Immobilier, Content Management" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ════ MID CTA ════ -->
 <section class="cs-mid-cta">
-  <div class="glow-circle glow-c" style="opacity:0.09;"></div>
   <div class="container">
     <div class="reveal">
-      <p class="cs-mid-cta-eyebrow" data-en="Ready to grow?" data-fr="Prêt à grandir ?">Ready to grow?</p>
-      <h2 class="cs-mid-cta-title" data-en="Need a website<br>like this?" data-fr="Besoin d'un site<br>comme celui-ci ?">Need a website<br>like this?</h2>
-      <p class="cs-mid-cta-sub" data-en="We build fast, conversion-focused websites for growing businesses. Let's talk about yours." data-fr="Nous créons des sites rapides et orientés conversion pour les entreprises en croissance. Parlons du vôtre.">We build fast, conversion-focused websites for growing businesses. Let's talk about yours.</p>
-      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" data-en="Book a free call →" data-fr="Réserver un appel gratuit →">Book a free call →</a>
+      <h2 class="cs-mid-cta-title" data-en="Do you rent out homes?" data-fr="Vous louez des logements ?">Do you rent out homes?</h2>
+      <p class="cs-mid-cta-sub" data-en="We build rental websites your team can update alone. Tell us how many homes you manage." data-fr="Nous créons des sites de location que votre équipe met à jour seule. Dites-⁠nous combien de biens vous gérez.">We build rental websites your team can update alone. Tell us how many homes you manage.</p>
+      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg><span data-en="Message us on WhatsApp" data-fr="Écrivez-nous sur WhatsApp">Message us on WhatsApp</span></a>
+      <br>
+      <a href="/contact#cal-embed" class="cs-mid-cta-secondary"><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span data-en="Or book a free 15-minute call" data-fr="Ou réservez un appel gratuit de 15 minutes">Or book a free 15-minute call</span></a>
     </div>
   </div>
 </section>
@@ -1226,57 +1224,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cs-other">
   <div class="container">
     <div class="cs-other-header reveal">
-      <h2 class="cs-other-title" data-en="Other Projects" data-fr="Autres Projets">Other Projects</h2>
+      <h2 class="cs-other-title" data-en="More projects" data-fr="D'autres projets">More projects</h2>
     </div>
     <div class="cs-proj-grid">
-      <a href="/adventure-keys" class="cs-proj-card reveal">
+      <a href="/immobilier-respect" class="cs-proj-card reveal">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/projects/adventue-keys/1.webp" width="932" height="640" alt="Adventure Keys" loading="lazy">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/adventue-keys/2.webp" width="932" height="640" alt="Adventure Keys project preview" data-en="Adventure Keys project preview" data-fr="Aperçu du projet Adventure Keys" loading="lazy">
+          <img src="assets/images/projects/immobilier-respect/case/hero-800.webp" width="800" height="500" alt="Immobilier Respect" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/immobilier-respect/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Travel · Tourism" data-fr="Voyage · Tourisme">Travel · Tourism</div>
+            <div class="cs-proj-card-cat" data-en="Real estate · Northern Morocco" data-fr="Immobilier · Nord du Maroc">Real estate · Northern Morocco</div>
+            <div class="cs-proj-card-name">Immobilier Respect</div>
+          </div>
+          <div class="cs-proj-card-btn">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
+          </div>
+        </div>
+      </a>
+      <a href="/maison-monchef" class="cs-proj-card reveal" style="transition-delay:.08s">
+        <div class="cs-proj-card-img">
+          <img src="assets/images/projects/maison-monchef/case/hero-800.webp" width="800" height="500" alt="Maison Monchef" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/maison-monchef/case/detail-1-800.webp" width="800" height="550" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-proj-card-info">
+          <div>
+            <div class="cs-proj-card-cat" data-en="Real estate · Dubai" data-fr="Immobilier · Dubaï">Real estate · Dubai</div>
+            <div class="cs-proj-card-name">Maison Monchef</div>
+          </div>
+          <div class="cs-proj-card-btn">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
+          </div>
+        </div>
+      </a>
+      <a href="/adventure-keys" class="cs-proj-card reveal" style="transition-delay:.16s">
+        <div class="cs-proj-card-img">
+          <img src="assets/images/projects/adventue-keys/case/hero-800.webp" width="800" height="500" alt="Adventure Keys" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/adventue-keys/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-proj-card-info">
+          <div>
+            <div class="cs-proj-card-cat" data-en="Surf camp · Taghazout" data-fr="Surf camp · Taghazout">Surf camp · Taghazout</div>
             <div class="cs-proj-card-name">Adventure Keys</div>
-            <div class="cs-proj-card-sub" data-en="A clearer, more credible website" data-fr="Site vitrine plus clair et plus crédible">A clearer, more credible website</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
-          </div>
-        </div>
-      </a>
-      <a href="/digiseo" class="cs-proj-card reveal" style="transition-delay:.08s">
-        <div class="cs-proj-card-img">
-          <img src="./assets/images/projects/digiseo/1.webp" width="932" height="640" alt="Digiseo" loading="lazy">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/digiseo/2.webp" width="932" height="641" alt="Digiseo project preview" data-en="Digiseo project preview" data-fr="Aperçu du projet Digiseo" loading="lazy">
-        </div>
-        <div class="cs-proj-card-info">
-          <div>
-            <div class="cs-proj-card-cat" data-en="SEO · Digital Marketing" data-fr="SEO · Marketing Digital">SEO · Digital Marketing</div>
-            <div class="cs-proj-card-name">Digiseo</div>
-            <div class="cs-proj-card-sub" data-en="A smoother experience that converts" data-fr="Expérience plus fluide pour convertir">A smoother experience that converts</div>
-          </div>
-          <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
-          </div>
-        </div>
-      </a>
-      <a href="/supreme-toiture" class="cs-proj-card reveal" style="transition-delay:.16s">
-        <div class="cs-proj-card-img">
-          <img src="./assets/images/projects/supreme-toiture/1.webp" width="932" height="640" alt="Supreme Toiture" loading="lazy">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/supreme-toiture/2.webp" width="932" height="632" alt="Supreme Toiture project preview" data-en="Supreme Toiture project preview" data-fr="Aperçu du projet Supreme Toiture" loading="lazy">
-        </div>
-        <div class="cs-proj-card-info">
-          <div>
-            <div class="cs-proj-card-cat" data-en="Construction · Roofing" data-fr="Construction · Toiture">Construction · Roofing</div>
-            <div class="cs-proj-card-name">Supreme Toiture</div>
-            <div class="cs-proj-card-sub" data-en="A structure built to generate inquiries" data-fr="Structure pensée pour générer des demandes">A structure built to generate inquiries</div>
-          </div>
-          <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>

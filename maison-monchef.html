@@ -32,7 +32,7 @@
       data-en="Case study: Maison Monchef, a multilingual real estate platform for a Dubai-based client, built with Next.js and Sanity CMS."
       data-fr="Étude de cas : Maison Monchef, plateforme immobilière multilingue pour un client basé à Dubaï, développée avec Next.js et Sanity CMS."
       content="Case study: Maison Monchef, a multilingual real estate platform for a Dubai-based client, built with Next.js and Sanity CMS.">
-<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/maison-monchef/1.webp">
+<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/maison-monchef/case/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
       data-en="Multilingual Real Estate Platform: Case Study | Louiss Web Studio"
@@ -42,7 +42,7 @@
       data-en="Case study: Maison Monchef, a multilingual real estate platform for a Dubai-based client, built with Next.js and Sanity CMS."
       data-fr="Étude de cas : Maison Monchef, plateforme immobilière multilingue pour un client basé à Dubaï, développée avec Next.js et Sanity CMS."
       content="Case study: Maison Monchef, a multilingual real estate platform for a Dubai-based client, built with Next.js and Sanity CMS.">
-<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/maison-monchef/1.webp">
+<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/maison-monchef/case/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Fonts load non-blocking (media="print" → activated by assets/fonts.js). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
@@ -805,6 +805,8 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
 <!-- Light mode. Every rule is scoped to html[data-theme="light"], so the dark
      theme is untouched. See assets/theme-init.js. -->
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/case-header.css">
+<link rel="stylesheet" href="assets/case-study.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -869,7 +871,7 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
   "name": "Maison Monchef, Multilingual Real Estate Platform",
   "description": "Case study: Maison Monchef, a multilingual real estate platform for a Dubai-based client, built with Next.js and Sanity CMS.",
   "url": "https://www.louisswebstudio.com/maison-monchef",
-  "image": "https://www.louisswebstudio.com/assets/images/projects/maison-monchef/1.webp",
+  "image": "https://www.louisswebstudio.com/assets/images/projects/maison-monchef/case/og.jpg",
   "creator": {
     "@type": "Organization",
     "@id": "https://www.louisswebstudio.com/#business",
@@ -1093,126 +1095,112 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="cs-hero">
-  <div class="glow-circle glow-tl" style="opacity:0.12;"></div>
+<section class="cs-hero cs-head">
   <div class="container">
-    <h1 class="cs-hero-title reveal" style="text-wrap:balance;"
-      data-en="Maison Monchef, Multilingual<br>Real Estate Platform"
-      data-fr="Maison Monchef, Plateforme<br>Immobilière Multilingue">Maison Monchef, Multilingual<br>Real Estate Platform</h1>
-    <p class="cs-hero-sub reveal"
-      data-en="A full-stack real estate platform built for a Dubai-based client, supporting French, English, and Arabic with native RTL support."
-      data-fr="Une plateforme immobilière full-stack conçue pour un client basé à Dubaï, prenant en charge le français, l'anglais et l'arabe avec un support RTL natif.">A full-stack real estate platform built for a Dubai-based client, supporting French, English, and Arabic with native RTL support.</p>
-    <div class="cs-meta-bar reveal" style="padding:25px 0; justify-content:center; gap:48px;">
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Client" data-fr="Client">Client</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">Maison Monchef</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Year" data-fr="Année">Year</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">2026</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Scope" data-fr="Périmètre">Scope</span>
-        <span style="font-size:20px; font-weight:600; color:rgba(255,255,255,0.85);" data-en="Web Development · Multilingual CMS · Next.js" data-fr="Développement Web · CMS Multilingue · Next.js">Web Development · Multilingual CMS · Next.js</span>
-      </div>
+    <div class="cs-head-in">
+      <a class="cs-head-back" href="/projects"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="All projects" data-fr="Tous les projets">All projects</span></a>
+      <!-- data-weight-hover keeps the letter-thinning cursor effect off this title -->
+      <h1 class="cs-hero-title cs-head-title" data-weight-hover="off"><span class="cs-head-name" style="--n:14">Maison Monchef</span> <span class="cs-head-what" data-en="Multilingual real estate platform" data-fr="Plateforme immobilière multilingue">Multilingual real estate platform</span></h1>
+      <p class="cs-hero-sub" data-en="A real estate house in Dubai, speaking to buyers in three languages. The website is quiet on purpose, in a city where every other listing shouts." data-fr="Une maison immobilière à Dubaï, qui parle à ses acheteurs en trois langues. Le site est volontairement calme, dans une ville où toutes les annonces crient.">A real estate house in Dubai, speaking to buyers in three languages. The website is quiet on purpose, in a city where every other listing shouts.</p>
+    </div>
+    <dl class="cs-head-facts">
+      <div><dt data-en="Scope" data-fr="Mission">Scope</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#pen-tool"/></svg><span data-en="Web Development · Multilingual CMS · Next.js" data-fr="Développement Web · CMS Multilingue · Next.js">Web Development · Multilingual CMS · Next.js</span></dd></div>
+      <div><dt data-en="Year" data-fr="Année">Year</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span>2026</span></dd></div>
+    </dl>
+    <div class="cs-head-shot" style="background:#0c1b33;">
+      <picture><source media="(max-width: 700px)" srcset="assets/images/projects/maison-monchef/case/hero-m-800.webp 800w, assets/images/projects/maison-monchef/case/hero-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/maison-monchef/case/hero-1200.webp" srcset="assets/images/projects/maison-monchef/case/hero-800.webp 800w, assets/images/projects/maison-monchef/case/hero-1200.webp 1200w, assets/images/projects/maison-monchef/case/hero-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1500" alt="Maison Monchef website home page" data-en="Maison Monchef website home page" data-fr="Page d'accueil du site Maison Monchef" fetchpriority="high"></picture>
     </div>
   </div>
+</section>
+
+<!-- ════ CASE STUDY BODY (styles: assets/case-study.css) ════ -->
+<main class="cst" style="--p:#0c1b33;--bg:#0c1b33;--fg:#ffffff;">
+
+<!-- ════ THE IDEA ════ -->
+<section class="cst-brief">
   <div class="container">
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(126deg,#0A1628,#142847,#0A1628); border-radius:20px; width:932px; aspect-ratio:16/9; position:relative; max-width:100%;">
-        <img src="assets/images/projects/maison-monchef/1.webp" width="932" height="640" alt="Maison Monchef website" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block; border-radius:20px;" loading="lazy">
-        <a href="https://maisonmonchef.ae" target="_blank" rel="noopener noreferrer"
-           class="cs-live-badge" aria-label="Visit live website">
-          <svg class="cs-live-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-            <defs>
-              <path id="cs-live-circle"
-                d="M 60,60 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
-            </defs>
-            <text class="cs-live-ring-text">
-              <textPath href="#cs-live-circle" startOffset="0%"
-                data-en="VISIT LIVE · VISIT LIVE · VISIT LIVE · "
-                data-fr="VOIR EN LIGNE · VOIR EN LIGNE · VOIR EN LIGNE · ">VISIT LIVE · VISIT LIVE · VISIT LIVE · </textPath>
-            </text>
-          </svg>
-          <span class="cs-live-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+    <div class="cst-split reveal">
+      <h2 data-en="In Dubai, discretion stands out." data-fr="À Dubaï, c&#x27;est la discrétion qui se remarque.">In Dubai, discretion stands out.</h2>
+      <div>
+        <p data-en="Dubai property sites compete with countdowns, pop-ups and gold. Buyers at this level are tired of being sold to. We built a slower site: large images, a few selected homes, short sentences. Behind that calm surface is a demanding platform, with three languages, one of them read from right to left, and listings that change all the time." data-fr="Les sites immobiliers de Dubaï rivalisent de comptes à rebours, de pop-ups et de doré. Les acheteurs de ce niveau sont fatigués qu&#x27;on leur vende. Nous avons construit un site plus lent : de grandes images, quelques biens choisis, des phrases courtes. Derrière ce calme, une plateforme exigeante : trois langues, dont une qui se lit de droite à gauche, et des annonces qui changent sans cesse.">Dubai property sites compete with countdowns, pop-ups and gold. Buyers at this level are tired of being sold to. We built a slower site: large images, a few selected homes, short sentences. Behind that calm surface is a demanding platform, with three languages, one of them read from right to left, and listings that change all the time.</p>
+        <dl class="cst-facts">
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#users"/></svg><span data-en="For" data-fr="Pour">For</span></dt><dd data-en="International property buyers" data-fr="Les acheteurs internationaux">International property buyers</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#globe"/></svg><span data-en="Languages" data-fr="Langues">Languages</span></dt><dd data-en="English, French, Arabic" data-fr="Anglais, français, arabe">English, French, Arabic</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#code-xml"/></svg><span data-en="Built with" data-fr="Technologie">Built with</span></dt><dd data-en="Next.js and Sanity" data-fr="Next.js et Sanity">Next.js and Sanity</dd></div>
+        </dl>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 01 — MULTILINGUAL ARCHITECTURE ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
+<!-- ════ DESIGN DECISIONS ════ -->
+<section>
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;"
-        data-en="Multilingual Architecture, Built for Global Reach"
-        data-fr="Une Architecture Multilingue, Pensée pour l'International">Multilingual Architecture, Built for Global Reach</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;"
-        data-en="&lt;p&gt;Maison Monchef needed to serve three distinct audiences: French, English, and Arabic speakers, without compromising design quality in any one language. I built the entire platform on Next.js with a localized content model in Sanity CMS, using a structured name.en / name.fr / name.ar pattern so every property listing, page, and UI string ships correctly localized, including full right-to-left layout support for Arabic.&lt;/p&gt;"
-        data-fr="&lt;p&gt;Maison Monchef devait s'adresser à trois publics distincts : francophone, anglophone et arabophone, sans compromettre la qualité du design dans aucune de ces langues. J'ai construit l'ensemble de la plateforme sur Next.js avec un modèle de contenu localisé dans Sanity CMS, suivant une structure name.en / name.fr / name.ar afin que chaque annonce, page et libellé d'interface soit correctement localisé, avec un support complet de la mise en page de droite à gauche pour l'arabe.&lt;/p&gt;"><p>Maison Monchef needed to serve three distinct audiences: French, English, and Arabic speakers, without compromising design quality in any one language. I built the entire platform on Next.js with a localized content model in Sanity CMS, using a structured name.en / name.fr / name.ar pattern so every property listing, page, and UI string ships correctly localized, including full right-to-left layout support for Arabic.</p></div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(107deg,#0A1628,#142847,#0A1628); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/maison-monchef/2.webp" width="932" height="641" alt="Maison Monchef multilingual architecture" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
+    <div class="cst-moves">
+      <div class="cst-row reveal">
+        <div class="cst-shot cst-shot--bare"><img src="assets/images/projects/maison-monchef/case/detail-1-1600.webp" srcset="assets/images/projects/maison-monchef/case/detail-1-800.webp 800w, assets/images/projects/maison-monchef/case/detail-1-1600.webp 932w" sizes="(max-width: 1000px) 90vw, 780px" width="932" height="641" alt="Maison Monchef home page and selected listings" data-en="Maison Monchef home page and selected listings" data-fr="Page d&#x27;accueil de Maison Monchef et sélection de biens" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="Three languages, one standard" data-fr="Trois langues, un même niveau">Three languages, one standard</h3>
+          <p data-en="Arabic is not a translation added at the end. The layout mirrors itself, and every listing has its own field for each language, so no reader gets the lesser version." data-fr="L&#x27;arabe n&#x27;est pas une traduction ajoutée à la fin. La mise en page s&#x27;inverse, et chaque annonce a un champ par langue : aucun lecteur ne reçoit une version au rabais.">Arabic is not a translation added at the end. The layout mirrors itself, and every listing has its own field for each language, so no reader gets the lesser version.</p>
+        </div>
+      </div>
+      <div class="cst-row reveal">
+        <div class="cst-shot cst-shot--bare"><img src="assets/images/projects/maison-monchef/case/detail-2-1600.webp" srcset="assets/images/projects/maison-monchef/case/detail-2-800.webp 800w, assets/images/projects/maison-monchef/case/detail-2-1600.webp 932w" sizes="(max-width: 1000px) 90vw, 780px" width="932" height="632" alt="Values, market and questions sections" data-en="Values, market and questions sections" data-fr="Sections valeurs, marché et questions" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="Principles before properties" data-fr="Les principes avant les biens">Principles before properties</h3>
+          <p data-en="At this price, people choose the adviser first. The values, the market knowledge and the answers to common questions take as much room as the listings themselves." data-fr="À ce niveau de prix, on choisit d&#x27;abord un conseiller. Les valeurs, la connaissance du marché et les réponses aux questions courantes occupent autant de place que les annonces.">At this price, people choose the adviser first. The values, the market knowledge and the answers to common questions take as much room as the listings themselves.</p>
+        </div>
+      </div>
+      <div class="cst-row reveal">
+        <div class="cst-shot cst-shot--bare"><img src="assets/images/projects/maison-monchef/case/detail-3-1600.webp" srcset="assets/images/projects/maison-monchef/case/detail-3-800.webp 800w, assets/images/projects/maison-monchef/case/detail-3-1600.webp 932w" sizes="(max-width: 1000px) 90vw, 780px" width="932" height="632" alt="Sanity content studio with a property listing" data-en="Sanity content studio with a property listing" data-fr="Studio de contenu Sanity avec une annonce" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="The team publishes on its own" data-fr="L&#x27;équipe publie en autonomie">The team publishes on its own</h3>
+          <p data-en="New homes, new prices, new photos. Everything is edited in one clean studio, in three languages, without waiting for a developer." data-fr="Nouveaux biens, nouveaux prix, nouvelles photos. Tout se modifie dans un seul studio, en trois langues, sans attendre un développeur.">New homes, new prices, new photos. Everything is edited in one clean studio, in three languages, without waiting for a developer.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 02 — CONTENT MANAGEMENT ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="glow-circle glow-c" style="opacity:0.08;"></div>
+<!-- ════ ON A TABLET ════ -->
+<section>
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;"
-        data-en="A CMS Built for Non-Technical Content Updates"
-        data-fr="Un CMS Conçu pour des Mises à Jour Sans Technique">A CMS Built for Non-Technical Content Updates</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;"
-        data-en="&lt;p&gt;The client needed to manage property listings independently after launch: new listings, price changes, photo updates, all without touching code. I structured the Sanity schema so the entire content model (properties, locations, amenities, media) is editable through a clean studio interface, letting the Maison Monchef team publish and update listings in any of the three languages without developer involvement.&lt;/p&gt;"
-        data-fr="&lt;p&gt;Le client devait pouvoir gérer ses annonces de façon autonome après le lancement : nouvelles annonces, changements de prix, mises à jour des photos, sans jamais toucher au code. J'ai structuré le schéma Sanity de sorte que l'ensemble du modèle de contenu (biens, localisations, prestations, médias) soit modifiable via une interface studio épurée, permettant à l'équipe Maison Monchef de publier et mettre à jour ses annonces dans les trois langues sans intervention d'un développeur.&lt;/p&gt;"><p>The client needed to manage property listings independently after launch: new listings, price changes, photo updates, all without touching code. I structured the Sanity schema so the entire content model (properties, locations, amenities, media) is editable through a clean studio interface, letting the Maison Monchef team publish and update listings in any of the three languages without developer involvement.</p></div>
+    <div class="cst-split reveal">
+      <h2 data-en="Selected homes, then the house" data-fr="Des biens choisis, puis la maison">Selected homes, then the house</h2>
+      <p data-en="The home page opens on the Dubai skyline and goes straight to six homes, each with its price. The next page answers the other question: who is behind them, with figures, values and faces." data-fr="L’accueil s’ouvre sur Dubaï et passe tout de suite à six biens, chacun avec son prix. La page suivante répond à l’autre question : qui est derrière, avec des chiffres, des valeurs et des visages.">The home page opens on the Dubai skyline and goes straight to six homes, each with its price. The next page answers the other question: who is behind them, with figures, values and faces.</p>
     </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(107deg,#0A1628,#142847,#0A1628); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/maison-monchef/4.webp" width="932" height="632" alt="Maison Monchef Sanity CMS localized content editing" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
+    <div class="cst-wide reveal"><picture><source media="(max-width: 700px)" srcset="assets/images/projects/maison-monchef/case/devices-m-800.webp 800w, assets/images/projects/maison-monchef/case/devices-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/maison-monchef/case/devices-1200.webp" srcset="assets/images/projects/maison-monchef/case/devices-800.webp 800w, assets/images/projects/maison-monchef/case/devices-1200.webp 1200w, assets/images/projects/maison-monchef/case/devices-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1350" alt="Two tablets showing the Maison Monchef website, one on bronze perforated metal and one on a dark fabric seat" data-en="Two tablets showing the Maison Monchef website, one on bronze perforated metal and one on a dark fabric seat" data-fr="Deux tablettes affichant le site Maison Monchef, l’une sur du métal perforé bronze, l’autre sur un siège en tissu sombre" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<!-- ════ TYPE AND COLOUR ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Colour" data-fr="Couleurs">Colour</h2>
+      <p data-en="Midnight navy and white, close to a private bank or a good notary. The colour in the design comes from the skyline and from the homes." data-fr="Un bleu nuit et du blanc, proches d&#x27;une banque privée ou d&#x27;un bon notaire. La couleur vient de la ville et des biens eux-mêmes.">Midnight navy and white, close to a private bank or a good notary. The colour in the design comes from the skyline and from the homes.</p>
+    </div>
+    <div class="cst-type reveal">
+      <ul class="cst-cols cst-cols--tall">
+        <li style="background:#111C2D;color:#fff">#111C2D</li>
+        <li style="background:#FAF7EF;color:#111">#FAF7EF</li>
+        <li style="background:#FFFFFF;color:#111">#FFFFFF</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 03 — PRODUCTION-GRADE INFRASTRUCTURE ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;"
-        data-en="Production-Grade Infrastructure"
-        data-fr="Une Infrastructure de Production">Production-Grade Infrastructure</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;"
-        data-en="&lt;p&gt;The platform is deployed on Vercel Pro with custom domain and email routing fully configured for maisonmonchef.ae: DNS, mail routing, and SSL handled end-to-end for a production launch with zero downtime migration from the client's prior setup.&lt;/p&gt;"
-        data-fr="&lt;p&gt;La plateforme est déployée sur Vercel Pro avec un domaine personnalisé et un routage e-mail entièrement configurés pour maisonmonchef.ae : DNS, acheminement du courrier et SSL pris en charge de bout en bout, pour un lancement en production avec une migration sans interruption depuis l'ancienne configuration du client.&lt;/p&gt;"><p>The platform is deployed on Vercel Pro with custom domain and email routing fully configured for maisonmonchef.ae: DNS, mail routing, and SSL handled end-to-end for a production launch with zero downtime migration from the client's prior setup.</p></div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(107deg,#0A1628,#142847,#0A1628); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/maison-monchef/3.webp" width="932" height="632" alt="Maison Monchef production infrastructure" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ════ MID CTA ════ -->
 <section class="cs-mid-cta">
-  <div class="glow-circle glow-c" style="opacity:0.09;"></div>
   <div class="container">
     <div class="reveal">
-      <p class="cs-mid-cta-eyebrow" data-en="Ready to grow?" data-fr="Prêt à grandir ?">Ready to grow?</p>
-      <h2 class="cs-mid-cta-title" data-en="Need a website<br>like this?" data-fr="Besoin d'un site<br>comme celui-ci ?">Need a website<br>like this?</h2>
-      <p class="cs-mid-cta-sub" data-en="We build fast, conversion-focused websites for growing businesses. Let's talk about yours." data-fr="Nous créons des sites rapides et orientés conversion pour les entreprises en croissance. Parlons du vôtre.">We build fast, conversion-focused websites for growing businesses. Let's talk about yours.</p>
-      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" data-en="Book a free call →" data-fr="Réserver un appel gratuit →">Book a free call →</a>
+      <h2 class="cs-mid-cta-title" data-en="Do you sell in several languages?" data-fr="Vous vendez en plusieurs langues ?">Do you sell in several languages?</h2>
+      <p class="cs-mid-cta-sub" data-en="We build multilingual platforms that feel native in each one. Tell us who your buyers are." data-fr="Nous créons des plateformes multilingues naturelles dans chaque langue. Dites-⁠nous qui sont vos acheteurs.">We build multilingual platforms that feel native in each one. Tell us who your buyers are.</p>
+      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg><span data-en="Message us on WhatsApp" data-fr="Écrivez-nous sur WhatsApp">Message us on WhatsApp</span></a>
+      <br>
+      <a href="/contact#cal-embed" class="cs-mid-cta-secondary"><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span data-en="Or book a free 15-minute call" data-fr="Ou réservez un appel gratuit de 15 minutes">Or book a free 15-minute call</span></a>
     </div>
   </div>
 </section>
@@ -1221,57 +1209,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cs-other">
   <div class="container">
     <div class="cs-other-header reveal">
-      <h2 class="cs-other-title" data-en="Other Projects" data-fr="Autres Projets">Other Projects</h2>
+      <h2 class="cs-other-title" data-en="More projects" data-fr="D'autres projets">More projects</h2>
     </div>
     <div class="cs-proj-grid">
-      <a href="/adventure-keys" class="cs-proj-card reveal">
+      <a href="/immobilier-respect" class="cs-proj-card reveal">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/projects/adventue-keys/1.webp" width="932" height="640" alt="Adventure Keys" loading="lazy">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/adventue-keys/2.webp" width="932" height="640" alt="Adventure Keys project preview" data-en="Adventure Keys project preview" data-fr="Aperçu du projet Adventure Keys" loading="lazy">
+          <img src="assets/images/projects/immobilier-respect/case/hero-800.webp" width="800" height="500" alt="Immobilier Respect" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/immobilier-respect/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Travel · Tourism" data-fr="Voyage · Tourisme">Travel · Tourism</div>
-            <div class="cs-proj-card-name">Adventure Keys</div>
-            <div class="cs-proj-card-sub" data-en="A clearer, more credible website" data-fr="Site vitrine plus clair et plus crédible">A clearer, more credible website</div>
+            <div class="cs-proj-card-cat" data-en="Real estate · Northern Morocco" data-fr="Immobilier · Nord du Maroc">Real estate · Northern Morocco</div>
+            <div class="cs-proj-card-name">Immobilier Respect</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
       <a href="/el-majdoub" class="cs-proj-card reveal" style="transition-delay:.08s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/majdoub project.webp" width="675" height="420" alt="El Majdoub Immobilier" loading="lazy" class="cs-proj-img-cover">
-          <img class="cs-proj-hover-img" src="./assets/images/majdoiub project hover.webp" width="675" height="420" alt="Majdoub Immobilier project preview" data-en="Majdoub Immobilier project preview" data-fr="Aperçu du projet Majdoub Immobilier" loading="lazy">
+          <img src="assets/images/projects/el-majdoub/case/hero-800.webp" width="800" height="500" alt="El Majdoub Immobilier" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/el-majdoub/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Real Estate · Rental" data-fr="Immobilier · Location">Real Estate · Rental</div>
+            <div class="cs-proj-card-cat" data-en="Real estate · Agadir" data-fr="Immobilier · Agadir">Real estate · Agadir</div>
             <div class="cs-proj-card-name">El Majdoub Immobilier</div>
-            <div class="cs-proj-card-sub">Plateforme dynamique de gestion de biens</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
-      <a href="/agadir-transfer" class="cs-proj-card reveal" style="transition-delay:.16s">
+      <a href="/la-manufacture-du-metal" class="cs-proj-card reveal" style="transition-delay:.16s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/projects/agadir-transfer/1.webp" width="932" height="640" alt="Agadir Transfer" loading="lazy">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/agadir-transfer/2.webp" width="932" height="641" alt="Agadir Transfer project preview" data-en="Agadir Transfer project preview" data-fr="Aperçu du projet Agadir Transfer" loading="lazy">
+          <img src="assets/images/projects/la-manufacture-du-metal/case/hero-800.webp" width="800" height="500" alt="La Manufacture du Métal" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/la-manufacture-du-metal/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Transport · Booking" data-fr="Transport · Réservation">Transport · Booking</div>
-            <div class="cs-proj-card-name">Agadir Transfer</div>
-            <div class="cs-proj-card-sub" data-en="A clearer presentation of the offer" data-fr="Meilleure présentation de l'offre">A clearer presentation of the offer</div>
+            <div class="cs-proj-card-cat" data-en="Industry · Construction" data-fr="Industrie · Construction">Industry · Construction</div>
+            <div class="cs-proj-card-name">La Manufacture du Métal</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>

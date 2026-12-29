@@ -32,7 +32,7 @@
       data-en="Case study: the website for Go Marrakech Tour, with private tours, day trips and transfers from Marrakech, fixed prices per vehicle and three languages."
       data-fr="Étude de cas : le site de Go Marrakech Tour, circuits privés, excursions et transferts depuis Marrakech, prix fixes par véhicule et trois langues."
       content="Case study: the website for Go Marrakech Tour, with private tours, day trips and transfers from Marrakech, fixed prices per vehicle and three languages.">
-<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/go-marrakech-tour/1.webp">
+<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/go-marrakech-tour/case/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
       data-en="Morocco Tour Website: Case Study | Louiss Web Studio"
@@ -42,7 +42,7 @@
       data-en="Case study: the website for Go Marrakech Tour, with private tours, day trips and transfers from Marrakech, fixed prices per vehicle and three languages."
       data-fr="Étude de cas : le site de Go Marrakech Tour, circuits privés, excursions et transferts depuis Marrakech, prix fixes par véhicule et trois langues."
       content="Case study: the website for Go Marrakech Tour, with private tours, day trips and transfers from Marrakech, fixed prices per vehicle and three languages.">
-<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/go-marrakech-tour/1.webp">
+<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/go-marrakech-tour/case/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Fonts load non-blocking (media="print" → activated by assets/fonts.js). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
@@ -53,6 +53,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
 </noscript>
+<!-- The client's own typefaces, for the type specimen -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&amp;display=swap" rel="stylesheet" media="print" data-async-font>
 <script defer src="assets/fonts.js"></script>
 
 <style>
@@ -771,6 +773,8 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
 <!-- Light mode. Every rule is scoped to html[data-theme="light"], so the dark
      theme is untouched. See assets/theme-init.js. -->
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/case-header.css">
+<link rel="stylesheet" href="assets/case-study.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -835,7 +839,7 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
   "name": "Go Marrakech Tour, Web Design & Tour Booking",
   "description": "Case study: the website for Go Marrakech Tour, with private tours, day trips and transfers from Marrakech, fixed prices per vehicle and three languages.",
   "url": "https://www.louisswebstudio.com/go-marrakech-tour",
-  "image": "https://www.louisswebstudio.com/assets/images/projects/go-marrakech-tour/1.webp",
+  "image": "https://www.louisswebstudio.com/assets/images/projects/go-marrakech-tour/case/og.jpg",
   "creator": {
     "@type": "Organization",
     "@id": "https://www.louisswebstudio.com/#business",
@@ -1050,120 +1054,132 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="cs-hero">
-  <div class="glow-circle glow-tl" style="opacity:0.12;"></div>
+<section class="cs-hero cs-head">
   <div class="container">
-    <h1 class="cs-hero-title reveal" style="text-wrap:balance;"
-      data-en="Go Marrakech Tour, Web Design<br>&amp; Tour Booking"
-      data-fr="Go Marrakech Tour, Design Web<br>&amp; Réservation de Circuits">Go Marrakech Tour, Web Design<br>&amp; Tour Booking</h1>
-    <p class="cs-hero-sub reveal" data-en="Website for a private tour and transfer company in Marrakech. It brings airport transfers, day trips and multi-day journeys together in one place, with prices shown up front." data-fr="Site web d'une agence de circuits et transferts privés à Marrakech. Il réunit transferts aéroport, excursions et voyages de plusieurs jours, avec des prix affichés clairement.">Website for a private tour and transfer company in Marrakech. It brings airport transfers, day trips and multi-day journeys together in one place, with prices shown up front.</p>
-    <div class="cs-meta-bar reveal" style="padding:25px 0; justify-content:center; gap:48px;">
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Client" data-fr="Client">Client</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">Go Marrakech Tour</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Year" data-fr="Année">Year</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">2026</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Scope" data-fr="Mission">Scope</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;" data-en="Web Design · Booking" data-fr="Design Web · Réservation">Web Design · Booking</span>
+    <div class="cs-head-in">
+      <a class="cs-head-back" href="/projects"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="All projects" data-fr="Tous les projets">All projects</span></a>
+      <!-- data-weight-hover keeps the letter-thinning cursor effect off this title -->
+      <h1 class="cs-hero-title cs-head-title" data-weight-hover="off"><span class="cs-head-name" style="--n:17">Go Marrakech Tour</span> <span class="cs-head-what" data-en="Web design &amp; tour booking" data-fr="Design web &amp; réservation de circuits">Web design &amp; tour booking</span></h1>
+      <p class="cs-hero-sub" data-en="Airport rides, day trips and desert tours from one company. The website sorts them by how much time the traveller has." data-fr="Des transferts, des excursions et des circuits dans le désert, par une même entreprise. Le site les classe selon le temps dont dispose le voyageur.">Airport rides, day trips and desert tours from one company. The website sorts them by how much time the traveller has.</p>
+      <a class="cs-head-live" href="https://gomarrakechtour.com/" target="_blank" rel="noopener noreferrer">
+        <span class="cs-head-live-label" data-en="View live website" data-fr="Voir le site en ligne">View live website</span>
+        <span class="cs-head-live-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <dl class="cs-head-facts">
+      <div><dt data-en="Scope" data-fr="Mission">Scope</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#pen-tool"/></svg><span data-en="Web Design · Booking" data-fr="Design Web · Réservation">Web Design · Booking</span></dd></div>
+      <div><dt data-en="Year" data-fr="Année">Year</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span>2026</span></dd></div>
+    </dl>
+    <div class="cs-head-shot" style="background:#d9a45e;">
+      <picture><source media="(max-width: 700px)" srcset="assets/images/projects/go-marrakech-tour/case/hero-m-800.webp 800w, assets/images/projects/go-marrakech-tour/case/hero-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/go-marrakech-tour/case/hero-1200.webp" srcset="assets/images/projects/go-marrakech-tour/case/hero-800.webp 800w, assets/images/projects/go-marrakech-tour/case/hero-1200.webp 1200w, assets/images/projects/go-marrakech-tour/case/hero-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1500" alt="Go Marrakech Tour website home page" data-en="Go Marrakech Tour website home page" data-fr="Page d'accueil du site Go Marrakech Tour" fetchpriority="high"></picture>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CASE STUDY BODY (styles: assets/case-study.css) ════ -->
+<main class="cst" style="--p:#d9a45e;--bg:#0f1e3d;--fg:#f4ede1;">
+
+<!-- ════ THE IDEA ════ -->
+<section class="cst-brief">
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Twenty minutes, one day, or two weeks." data-fr="Vingt minutes, une journée ou deux semaines.">Twenty minutes, one day, or two weeks.</h2>
+      <div>
+        <p data-en="A company that does everything risks looking like it does nothing in particular. We looked for what separates one customer from another, and it wasn&#x27;t the destination. It was time. Someone landing tonight, someone with a free Tuesday and someone planning a fortnight each get their own section, their own card design and their own way to book." data-fr="Une entreprise qui fait tout risque de donner l&#x27;impression de ne rien faire en particulier. Nous avons cherché ce qui distingue un client d&#x27;un autre, et ce n&#x27;était pas la destination. C&#x27;était le temps. Celui qui atterrit ce soir, celui qui a un mardi de libre et celui qui prépare deux semaines ont chacun leur section, leurs cartes et leur façon de réserver.">A company that does everything risks looking like it does nothing in particular. We looked for what separates one customer from another, and it wasn't the destination. It was time. Someone landing tonight, someone with a free Tuesday and someone planning a fortnight each get their own section, their own card design and their own way to book.</p>
+        <dl class="cst-facts">
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#users"/></svg><span data-en="For" data-fr="Pour">For</span></dt><dd data-en="Travellers planning Morocco" data-fr="Les voyageurs qui préparent le Maroc">Travellers planning Morocco</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#mouse-pointer-click"/></svg><span data-en="Main action" data-fr="Action principale">Main action</span></dt><dd data-en="Book a transfer or a trip" data-fr="Réserver un transfert ou un voyage">Book a transfer or a trip</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#globe"/></svg><span data-en="Languages" data-fr="Langues">Languages</span></dt><dd data-en="English, French, Spanish" data-fr="Anglais, français, espagnol">English, French, Spanish</dd></div>
+        </dl>
       </div>
     </div>
   </div>
+</section>
+
+<!-- ════ DESIGN DECISIONS ════ -->
+<section>
   <div class="container">
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(126deg,#1b2338,#a9793a,#1b2338); border-radius:20px; width:932px; aspect-ratio:16/9; position:relative; max-width:100%;">
-        <img src="assets/images/projects/go-marrakech-tour/1.webp" width="1398" height="786" alt="Go Marrakech Tour website: home page" data-en="Go Marrakech Tour website: home page" data-fr="Site Go Marrakech Tour : page d'accueil" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block; border-radius:20px;" loading="lazy">
-        <a href="https://gomarrakechtour.com/" target="_blank" rel="noopener noreferrer"
-           class="cs-live-badge" aria-label="Visit live website">
-          <svg class="cs-live-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-            <defs>
-              <path id="cs-live-circle"
-                d="M 60,60 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
-            </defs>
-            <text class="cs-live-ring-text">
-              <textPath href="#cs-live-circle" startOffset="0%"
-                data-en="VISIT LIVE · VISIT LIVE · VISIT LIVE · "
-                data-fr="VOIR EN LIGNE · VOIR EN LIGNE · VOIR EN LIGNE · ">VISIT LIVE · VISIT LIVE · VISIT LIVE · </textPath>
-            </text>
-          </svg>
-          <span class="cs-live-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+    <div class="cst-moves">
+      <div class="cst-row reveal">
+        <div class="cst-shot"><img src="assets/images/projects/go-marrakech-tour/case/detail-1-1600.webp" srcset="assets/images/projects/go-marrakech-tour/case/detail-1-800.webp 800w, assets/images/projects/go-marrakech-tour/case/detail-1-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 780px" width="1600" height="1000" alt="Transfer routes with distance, time and price per vehicle" data-en="Transfer routes with distance, time and price per vehicle" data-fr="Trajets avec distance, durée et prix par véhicule" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="Transfers look like boarding passes" data-fr="Des transferts façon carte d&#x27;embarquement">Transfers look like boarding passes</h3>
+          <p data-en="Departure on the left, arrival on the right, kilometres and minutes in between. Travellers read this layout without thinking, because they have just held one in their hand." data-fr="Départ à gauche, arrivée à droite, kilomètres et minutes entre les deux. Les voyageurs lisent cette mise en page sans réfléchir : ils viennent d&#x27;en avoir une en main.">Departure on the left, arrival on the right, kilometres and minutes in between. Travellers read this layout without thinking, because they have just held one in their hand.</p>
+        </div>
       </div>
+      <div class="cst-row reveal">
+        <div class="cst-shot"><img src="assets/images/projects/go-marrakech-tour/case/detail-2-1600.webp" srcset="assets/images/projects/go-marrakech-tour/case/detail-2-800.webp 800w, assets/images/projects/go-marrakech-tour/case/detail-2-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 780px" width="1600" height="1000" alt="Day trip cards: Merzouga, Essaouira, Atlas, Ouarzazate" data-en="Day trip cards: Merzouga, Essaouira, Atlas, Ouarzazate" data-fr="Cartes d&#x27;excursions : Merzouga, Essaouira, Atlas, Ouarzazate" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="Day trips look like a magazine" data-fr="Des excursions façon magazine">Day trips look like a magazine</h3>
+          <p data-en="For a day out, the wish comes before the logistics. The photo leads, a short text describes the day, and the price closes the card, so people picture the trip before they weigh it." data-fr="Pour une journée d&#x27;évasion, l&#x27;envie passe avant la logistique. La photo ouvre, un court texte raconte la journée, et le prix ferme la carte : on imagine le voyage avant de le calculer.">For a day out, the wish comes before the logistics. The photo leads, a short text describes the day, and the price closes the card, so people picture the trip before they weigh it.</p>
+        </div>
+      </div>
+      <div class="cst-row reveal">
+        <div class="cst-shot"><img src="assets/images/projects/go-marrakech-tour/case/detail-3-1600.webp" srcset="assets/images/projects/go-marrakech-tour/case/detail-3-800.webp 800w, assets/images/projects/go-marrakech-tour/case/detail-3-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 780px" width="1600" height="1000" alt="Vehicle categories with seats and luggage" data-en="Vehicle categories with seats and luggage" data-fr="Catégories de véhicules avec places et bagages" loading="lazy" decoding="async"></div>
+        <div>
+          <h3 data-en="The fleet, stripped to two numbers" data-fr="La flotte réduite à deux chiffres">The fleet, stripped to two numbers</h3>
+          <p data-en="Seats and bags. Studio-style photos on a plain background make the vehicles easy to compare, and no one has to understand model names to choose." data-fr="Des places et des bagages. Des photos sur fond neutre rendent les véhicules faciles à comparer, sans avoir à connaître les modèles pour choisir.">Seats and bags. Studio-style photos on a plain background make the vehicles easy to compare, and no one has to understand model names to choose.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ON THE PHONE ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="The whole range in one hand" data-fr="Toute l&#x27;offre dans une main">The whole range in one hand</h2>
+      <p data-en="Three tabs at the top of the mobile page, transfer, by the hour and day trips, let each traveller start in the right place." data-fr="Trois onglets en haut de la page mobile, transfert, à l&#x27;heure et excursions, permettent à chacun de commencer au bon endroit.">Three tabs at the top of the mobile page, transfer, by the hour and day trips, let each traveller start in the right place.</p>
+    </div>
+    <div class="cst-wide reveal"><picture><source media="(max-width: 700px)" srcset="assets/images/projects/go-marrakech-tour/case/devices-m-800.webp 800w, assets/images/projects/go-marrakech-tour/case/devices-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/go-marrakech-tour/case/devices-1200.webp" srcset="assets/images/projects/go-marrakech-tour/case/devices-800.webp 800w, assets/images/projects/go-marrakech-tour/case/devices-1200.webp 1200w, assets/images/projects/go-marrakech-tour/case/devices-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1350" alt="Two phones showing the Go Marrakech Tour website, one on amber perforated metal and one on a dark fabric seat" data-en="Two phones showing the Go Marrakech Tour website, one on amber perforated metal and one on a dark fabric seat" data-fr="Deux téléphones affichant le site Go Marrakech Tour, l’un sur du métal perforé ambre, l’autre sur un siège en tissu sombre" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<!-- ════ TYPE AND COLOUR ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Type and colour" data-fr="Typographie et couleurs">Type and colour</h2>
+      <p data-en="Navy sky, sand, and gold at sunset. A clear modern face handles the prices, while a classic italic slips into a few titles, like handwriting in a travel notebook." data-fr="Un ciel bleu nuit, du sable, et l&#x27;or du coucher de soleil. Une police moderne et claire porte les prix, tandis qu&#x27;un italique classique se glisse dans quelques titres, comme une note dans un carnet de voyage.">Navy sky, sand, and gold at sunset. A clear modern face handles the prices, while a classic italic slips into a few titles, like handwriting in a travel notebook.</p>
+    </div>
+    <div class="cst-type reveal">
+      <div class="cst-spec">
+        <p class="cst-spec-line" lang="en" style="font-family:'Satoshi',sans-serif;font-weight:700;letter-spacing:-.035em;text-transform:none;">Private Morocco tours and transfers</p>
+        <div class="cst-spec-names"><span style="font-family:'Satoshi',sans-serif;font-weight:700">Satoshi</span><span style="font-family:'Cormorant Garamond',serif;font-style:italic">Cormorant Garamond</span></div>
+      </div>
+      <ul class="cst-cols">
+        <li style="background:#0F1E3D;color:#fff">#0F1E3D</li>
+        <li style="background:#8C6418;color:#fff">#8C6418</li>
+        <li style="background:#E0B865;color:#111">#E0B865</li>
+        <li style="background:#F4EDE1;color:#111">#F4EDE1</li>
+        <li style="background:#FFFFFF;color:#111">#FFFFFF</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ════ FULL WEBSITE (whole-page captures, assets/images/projects/full) ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
+<section class="cst-full">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center;"
-        data-en="The Full Website" data-fr="Le Site Complet">The Full Website</h2>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <img src="assets/images/projects/full/gomarrakech.webp"
-        srcset="assets/images/projects/full/gomarrakech-800.webp 864w, assets/images/projects/full/gomarrakech.webp 1400w"
-        sizes="(max-width: 980px) 92vw, 932px" width="1400" height="1750"
-        alt="Go Marrakech Tour: the full website, from top to bottom" loading="lazy" decoding="async"
-        style="display:block; width:100%; max-width:932px; height:auto; border-radius:20px;">
+    <div class="reveal">
+      <h2 data-en="The full website" data-fr="Le site complet">The full website</h2>
+      <img src="assets/images/projects/full/gomarrakech.webp" srcset="assets/images/projects/full/gomarrakech-800.webp 864w, assets/images/projects/full/gomarrakech.webp 1400w" sizes="(max-width: 1080px) 92vw, 1000px" width="1400" height="1750" alt="Go Marrakech Tour: the full website, from top to bottom" data-en="Go Marrakech Tour: the full website, from top to bottom" data-fr="Go Marrakech Tour : le site complet, de haut en bas" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 01 — VISUAL DIRECTION ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;" data-en="Visual Direction" data-fr="Direction Visuelle">Visual Direction</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p data-en="Navy, sand and gold give the site a warm, travel-magazine feel. Large photos of the dunes, the coast and the Atlas do the selling, on calm backgrounds that leave them room." data-fr="Le bleu nuit, le sable et le doré donnent au site une ambiance chaleureuse de magazine de voyage. De grandes photos des dunes, de la côte et de l'Atlas donnent envie, sur des fonds calmes qui les mettent en valeur.">Navy, sand and gold give the site a warm, travel-magazine feel. Large photos of the dunes, the coast and the Atlas do the selling, on calm backgrounds that leave them room.</p>
-        <p style="margin-top:16px;" data-en="Each trip is presented as a card with its photo, its length, its departure city and a starting price, so travellers can compare ideas at a glance." data-fr="Chaque voyage est présenté sur une carte avec sa photo, sa durée, sa ville de départ et un prix de départ, pour comparer les idées d'un coup d'œil.">Each trip is presented as a card with its photo, its length, its departure city and a starting price, so travellers can compare ideas at a glance.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#1b2338,#a9793a,#1b2338); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/go-marrakech-tour/2.webp" width="1398" height="786" alt="Go Marrakech Tour website: visual direction" data-en="Go Marrakech Tour website: visual direction" data-fr="Site Go Marrakech Tour : direction visuelle" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ SECTION 02 — CONVERSION LAYOUT ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="glow-circle glow-c" style="opacity:0.08;"></div>
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;" data-en="Clear Prices, Easy Booking" data-fr="Prix Clairs, Réservation Simple">Clear Prices, Easy Booking</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p data-en="The booking panel sits in the hero with three tabs: transfer, by the hour and day trips. Popular routes follow, each with its distance, travel time and fixed price per vehicle." data-fr="Le module de réservation est placé dans l'en-tête avec trois onglets : transfert, à l'heure et excursions. Suivent les trajets populaires, avec distance, durée et prix fixe par véhicule.">The booking panel sits in the hero with three tabs: transfer, by the hour and day trips. Popular routes follow, each with its distance, travel time and fixed price per vehicle.</p>
-        <p style="margin-top:16px;" data-en="The site is available in English, French and Spanish. Longer private tours are organised by departure city, and an FAQ covers pick-ups, delays and waiting time." data-fr="Le site est disponible en anglais, français et espagnol. Les circuits plus longs sont classés par ville de départ, et une FAQ répond aux questions sur la prise en charge, les retards et l'attente.">The site is available in English, French and Spanish. Longer private tours are organised by departure city, and an FAQ covers pick-ups, delays and waiting time.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#1b2338,#a9793a,#1b2338); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/go-marrakech-tour/3.webp" width="1398" height="786" alt="Go Marrakech Tour website: clear prices, easy booking" data-en="Go Marrakech Tour website: clear prices, easy booking" data-fr="Site Go Marrakech Tour : prix clairs, réservation simple" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ════ MID CTA ════ -->
 <section class="cs-mid-cta">
-  <div class="glow-circle glow-c" style="opacity:0.09;"></div>
   <div class="container">
     <div class="reveal">
-      <p class="cs-mid-cta-eyebrow" data-en="Ready to grow?" data-fr="Prêt à grandir ?">Ready to grow?</p>
-      <h2 class="cs-mid-cta-title" data-en="Need a website like this?" data-fr="Besoin d'un site comme celui-ci ?">Need a website like this?</h2>
-      <p class="cs-mid-cta-sub" data-en="We build fast, conversion-focused websites for growing businesses. Let's talk about yours." data-fr="Nous créons des sites rapides et orientés conversion pour les entreprises en croissance. Parlons du vôtre.">We build fast, conversion-focused websites for growing businesses. Let's talk about yours.</p>
-      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" data-en="Book a free call →" data-fr="Réserver un appel gratuit →">Book a free call →</a>
+      <h2 class="cs-mid-cta-title" data-en="Do you offer too many things to explain?" data-fr="Votre offre est difficile à expliquer ?">Do you offer too many things to explain?</h2>
+      <p class="cs-mid-cta-sub" data-en="We find the one question that sorts your customers, and build the site around it. Tell us what you do." data-fr="Nous trouvons la question qui trie vos clients, et construisons le site autour. Dites-⁠nous ce que vous faites.">We find the one question that sorts your customers, and build the site around it. Tell us what you do.</p>
+      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg><span data-en="Message us on WhatsApp" data-fr="Écrivez-nous sur WhatsApp">Message us on WhatsApp</span></a>
+      <br>
+      <a href="/contact#cal-embed" class="cs-mid-cta-secondary"><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span data-en="Or book a free 15-minute call" data-fr="Ou réservez un appel gratuit de 15 minutes">Or book a free 15-minute call</span></a>
     </div>
   </div>
 </section>
@@ -1172,53 +1188,53 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cs-other">
   <div class="container">
     <div class="cs-other-header reveal">
-      <h2 class="cs-other-title" data-en="Other Projects" data-fr="Autres Projets">Other Projects</h2>
+      <h2 class="cs-other-title" data-en="More projects" data-fr="D'autres projets">More projects</h2>
     </div>
     <div class="cs-proj-grid">
       <a href="/zak-travel-morocco" class="cs-proj-card reveal">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/zak-640.webp" width="640" height="500" alt="Zak Travel Morocco" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/zak-travel-morocco/2.webp" width="1398" height="786" alt="Zak Travel Morocco project preview" data-en="Zak Travel Morocco project preview" data-fr="Aperçu du projet Zak Travel Morocco" loading="lazy">
+          <img src="assets/images/projects/zak-travel-morocco/case/hero-800.webp" width="800" height="500" alt="Zak Travel Morocco" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/zak-travel-morocco/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Transport · Tourism" data-fr="Transport · Tourisme">Transport · Tourism</div>
+            <div class="cs-proj-card-cat" data-en="Transfers · Marrakech" data-fr="Transferts · Marrakech">Transfers · Marrakech</div>
             <div class="cs-proj-card-name">Zak Travel Morocco</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
-      <a href="/mr-vip-driver" class="cs-proj-card reveal" style="transition-delay:.08s">
+      <a href="/adventure-keys" class="cs-proj-card reveal" style="transition-delay:.08s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/mrvip-640.webp" width="640" height="500" alt="MR VIP Driver" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/mr-vip-driver/2.webp" width="1398" height="786" alt="MR VIP Driver project preview" data-en="MR VIP Driver project preview" data-fr="Aperçu du projet MR VIP Driver" loading="lazy">
+          <img src="assets/images/projects/adventue-keys/case/hero-800.webp" width="800" height="500" alt="Adventure Keys" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/adventue-keys/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Transport · Tours" data-fr="Transport · Excursions">Transport · Tours</div>
-            <div class="cs-proj-card-name">MR VIP Driver</div>
+            <div class="cs-proj-card-cat" data-en="Surf camp · Taghazout" data-fr="Surf camp · Taghazout">Surf camp · Taghazout</div>
+            <div class="cs-proj-card-name">Adventure Keys</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
       <a href="/kesh-majestic-mobility" class="cs-proj-card reveal" style="transition-delay:.16s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/kesh-640.webp" width="640" height="500" alt="Kesh Majestic Mobility" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/kesh-majestic-mobility/2.webp" width="932" height="640" alt="Kesh Majestic Mobility project preview" data-en="Kesh Majestic Mobility project preview" data-fr="Aperçu du projet Kesh Majestic Mobility" loading="lazy">
+          <img src="assets/images/projects/kesh-majestic-mobility/case/hero-800.webp" width="800" height="500" alt="Kesh Majestic Mobility" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/kesh-majestic-mobility/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Transport · Booking" data-fr="Transport · Réservation">Transport · Booking</div>
+            <div class="cs-proj-card-cat" data-en="Chauffeur · Marrakech" data-fr="Chauffeur · Marrakech">Chauffeur · Marrakech</div>
             <div class="cs-proj-card-name">Kesh Majestic Mobility</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>

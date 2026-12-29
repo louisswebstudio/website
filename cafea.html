@@ -32,7 +32,7 @@
       data-en="Case study: the website for Caféa, a green coffee importer in Morocco, with an interactive globe of 41 origins and a quote request form for roasters."
       data-fr="Étude de cas : le site de Caféa, importateur de café vert au Maroc, avec un globe interactif de 41 origines et une demande de devis pour torréfacteurs."
       content="Case study: the website for Caféa, a green coffee importer in Morocco, with an interactive globe of 41 origins and a quote request form for roasters.">
-<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/cafea/1.webp">
+<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/cafea/case/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
       data-en="Green Coffee Importer Website: Case Study | Louiss Web Studio"
@@ -42,7 +42,7 @@
       data-en="Case study: the website for Caféa, a green coffee importer in Morocco, with an interactive globe of 41 origins and a quote request form for roasters."
       data-fr="Étude de cas : le site de Caféa, importateur de café vert au Maroc, avec un globe interactif de 41 origines et une demande de devis pour torréfacteurs."
       content="Case study: the website for Caféa, a green coffee importer in Morocco, with an interactive globe of 41 origins and a quote request form for roasters.">
-<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/cafea/1.webp">
+<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/cafea/case/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Fonts load non-blocking (media="print" → activated by assets/fonts.js). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
@@ -53,6 +53,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
 </noscript>
+<!-- The client's own typefaces, for the type specimen -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&amp;display=swap" rel="stylesheet" media="print" data-async-font>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@500&amp;display=swap" rel="stylesheet" media="print" data-async-font>
 <script defer src="assets/fonts.js"></script>
 
 <style>
@@ -771,6 +774,8 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
 <!-- Light mode. Every rule is scoped to html[data-theme="light"], so the dark
      theme is untouched. See assets/theme-init.js. -->
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/case-header.css">
+<link rel="stylesheet" href="assets/case-study.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -835,7 +840,7 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
   "name": "Caféa, Web Design & Interactive Storytelling",
   "description": "Case study: the website for Caféa, a green coffee importer in Morocco, with an interactive globe of 41 origins and a quote request form for roasters.",
   "url": "https://www.louisswebstudio.com/cafea",
-  "image": "https://www.louisswebstudio.com/assets/images/projects/cafea/1.webp",
+  "image": "https://www.louisswebstudio.com/assets/images/projects/cafea/case/og.jpg",
   "creator": {
     "@type": "Organization",
     "@id": "https://www.louisswebstudio.com/#business",
@@ -1050,120 +1055,130 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="cs-hero">
-  <div class="glow-circle glow-tl" style="opacity:0.12;"></div>
+<section class="cs-hero cs-head">
   <div class="container">
-    <h1 class="cs-hero-title reveal" style="text-wrap:balance;"
-      data-en="Caféa, Web Design<br>&amp; Interactive Storytelling"
-      data-fr="Caféa, Design Web<br>&amp; Récit Interactif">Caféa, Web Design<br>&amp; Interactive Storytelling</h1>
-    <p class="cs-hero-sub reveal" data-en="Website for a green coffee importer that sells only to professionals. The story goes from the coffee plant to the warehouse, and every section leads to a quote request." data-fr="Site web d'un importateur de café vert qui vend uniquement aux professionnels. Le récit va du caféier à l'entrepôt, et chaque section mène à une demande de devis.">Website for a green coffee importer that sells only to professionals. The story goes from the coffee plant to the warehouse, and every section leads to a quote request.</p>
-    <div class="cs-meta-bar reveal" style="padding:25px 0; justify-content:center; gap:48px;">
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Client" data-fr="Client">Client</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">Caféa</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Year" data-fr="Année">Year</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">2026</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Scope" data-fr="Mission">Scope</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;" data-en="Web Design · Motion" data-fr="Design Web · Animation">Web Design · Motion</span>
+    <div class="cs-head-in">
+      <a class="cs-head-back" href="/projects"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="All projects" data-fr="Tous les projets">All projects</span></a>
+      <!-- data-weight-hover keeps the letter-thinning cursor effect off this title -->
+      <h1 class="cs-hero-title cs-head-title" data-weight-hover="off"><span class="cs-head-name" style="--n:5">Caféa</span> <span class="cs-head-what" data-en="Web design &amp; interactive storytelling" data-fr="Design web &amp; récit interactif">Web design &amp; interactive storytelling</span></h1>
+      <p class="cs-hero-sub" data-en="Caféa sells green coffee by the tonne, to roasters only. The website filters out everyone else and gives a professional what they need to ask for a price." data-fr="Caféa vend du café vert à la tonne, uniquement aux torréfacteurs. Le site écarte les autres visiteurs et donne aux professionnels de quoi demander un prix.">Caféa sells green coffee by the tonne, to roasters only. The website filters out everyone else and gives a professional what they need to ask for a price.</p>
+      <a class="cs-head-live" href="https://xn--cafa-dpa.ma/" target="_blank" rel="noopener noreferrer">
+        <span class="cs-head-live-label" data-en="View live website" data-fr="Voir le site en ligne">View live website</span>
+        <span class="cs-head-live-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <dl class="cs-head-facts">
+      <div><dt data-en="Scope" data-fr="Mission">Scope</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#pen-tool"/></svg><span data-en="Web Design · Motion" data-fr="Design Web · Animation">Web Design · Motion</span></dd></div>
+      <div><dt data-en="Year" data-fr="Année">Year</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span>2026</span></dd></div>
+    </dl>
+    <div class="cs-head-shot" style="background:#24513a;">
+      <picture><source media="(max-width: 700px)" srcset="assets/images/projects/cafea/case/hero-m-800.webp 800w, assets/images/projects/cafea/case/hero-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/cafea/case/hero-1200.webp" srcset="assets/images/projects/cafea/case/hero-800.webp 800w, assets/images/projects/cafea/case/hero-1200.webp 1200w, assets/images/projects/cafea/case/hero-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1500" alt="Caféa home page over a photo of coffee cherries being picked" data-en="Caféa home page over a photo of coffee cherries being picked" data-fr="Page d'accueil Caféa sur une photo de récolte de cerises de café" fetchpriority="high"></picture>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CASE STUDY BODY (styles: assets/case-study.css) ════ -->
+<main class="cst" style="--p:#24513a;--bg:#0b1710;--fg:#fbfcf8;">
+
+<!-- ════ THE IDEA ════ -->
+<section class="cst-brief">
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Speak to the roaster, and let everyone else leave." data-fr="Parler au torréfacteur, et laisser partir les autres.">Speak to the roaster, and let everyone else leave.</h2>
+      <div>
+        <p data-en="A coffee website usually attracts people looking for a bag of beans. For an importer working in 15 to 20 tonne orders, those messages cost time. So the first line says it outright: green coffee, for roasters. From there, each section answers a buyer&#x27;s question in the order they ask it: where it comes from, how it is processed, how it travels, how much you can order." data-fr="Un site de café attire surtout des gens qui cherchent un paquet de grains. Pour un importateur qui traite des commandes de 15 à 20 tonnes, ces messages font perdre du temps. La première phrase l&#x27;annonce donc clairement : du café vert, pour les torréfacteurs. Ensuite, chaque section répond à une question d&#x27;acheteur, dans l&#x27;ordre où il se la pose : l&#x27;origine, le traitement, le transport, le volume.">A coffee website usually attracts people looking for a bag of beans. For an importer working in 15 to 20 tonne orders, those messages cost time. So the first line says it outright: green coffee, for roasters. From there, each section answers a buyer's question in the order they ask it: where it comes from, how it is processed, how it travels, how much you can order.</p>
+        <dl class="cst-facts">
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#users"/></svg><span data-en="For" data-fr="Pour">For</span></dt><dd data-en="Coffee roasters in Morocco" data-fr="Les torréfacteurs au Maroc">Coffee roasters in Morocco</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#mouse-pointer-click"/></svg><span data-en="Main action" data-fr="Action principale">Main action</span></dt><dd data-en="Request a quote" data-fr="Demander un devis">Request a quote</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#globe"/></svg><span data-en="Languages" data-fr="Langues">Languages</span></dt><dd data-en="French, English, Arabic" data-fr="Français, anglais, arabe">French, English, Arabic</dd></div>
+        </dl>
       </div>
     </div>
   </div>
+</section>
+
+<!-- ════ DESIGN DECISIONS ════ -->
+<section>
   <div class="container">
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(126deg,#0f2617,#4a2463,#0f2617); border-radius:20px; width:932px; aspect-ratio:16/9; position:relative; max-width:100%;">
-        <img src="assets/images/projects/cafea/1.webp" width="1398" height="786" alt="Caféa website: home page" data-en="Caféa website: home page" data-fr="Site Caféa : page d'accueil" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block; border-radius:20px;" loading="lazy">
-        <a href="https://xn--cafa-dpa.ma/" target="_blank" rel="noopener noreferrer"
-           class="cs-live-badge" aria-label="Visit live website">
-          <svg class="cs-live-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-            <defs>
-              <path id="cs-live-circle"
-                d="M 60,60 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
-            </defs>
-            <text class="cs-live-ring-text">
-              <textPath href="#cs-live-circle" startOffset="0%"
-                data-en="VISIT LIVE · VISIT LIVE · VISIT LIVE · "
-                data-fr="VOIR EN LIGNE · VOIR EN LIGNE · VOIR EN LIGNE · ">VISIT LIVE · VISIT LIVE · VISIT LIVE · </textPath>
-            </text>
-          </svg>
-          <span class="cs-live-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+    <div class="cst-moves">
+      <div class="cst-lead reveal">
+        <div class="cst-split">
+          <h3 data-en="41 origins you can explore, not a list to skip" data-fr="41 origines à explorer, pas une liste à survoler">41 origins you can explore, not a list to skip</h3>
+          <p data-en="Range is Caféa&#x27;s strongest argument, and a list of 41 countries is the weakest way to show it. We put the origins on a globe that turns from region to region, with a quote button always in reach." data-fr="Le choix est le meilleur argument de Caféa, et une liste de 41 pays est la pire façon de le montrer. Nous avons placé les origines sur un globe qui tourne de région en région, avec le bouton de devis toujours à portée.">Range is Caféa's strongest argument, and a list of 41 countries is the weakest way to show it. We put the origins on a globe that turns from region to region, with a quote button always in reach.</p>
+        </div>
+        <div class="cst-shot"><img src="assets/images/projects/cafea/case/detail-1-1600.webp" srcset="assets/images/projects/cafea/case/detail-1-800.webp 800w, assets/images/projects/cafea/case/detail-1-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 1090px" width="1600" height="1000" alt="Interactive globe showing Caféa&#x27;s coffee origins in Latin America" data-en="Interactive globe showing Caféa&#x27;s coffee origins in Latin America" data-fr="Globe interactif des origines de café de Caféa en Amérique latine" loading="lazy" decoding="async"></div>
       </div>
+      <div class="cst-pair">
+        <div class="cst-card reveal">
+          <div class="cst-shot"><img src="assets/images/projects/cafea/case/detail-2-1600.webp" srcset="assets/images/projects/cafea/case/detail-2-800.webp 800w, assets/images/projects/cafea/case/detail-2-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 590px" width="1600" height="1000" alt="Six photo cards showing the green coffee process" data-en="Six photo cards showing the green coffee process" data-fr="Six cartes photo montrant le traitement du café vert" loading="lazy" decoding="async"></div>
+          <h3 data-en="The story stops where the client&#x27;s job starts" data-fr="Le récit s&#x27;arrête là où commence le métier du client">The story stops where the client's job starts</h3>
+          <p data-en="Six pinned photos follow the bean from the plant to the sack, then the page stops on purpose: &quot;Roasting is your craft.&quot; It tells a roaster that Caféa is a supplier and never a competitor." data-fr="Six photos épinglées suivent le grain, du caféier au sac, puis la page s&#x27;arrête volontairement : « La torréfaction, c&#x27;est votre métier. » Un torréfacteur comprend que Caféa est un fournisseur, jamais un concurrent.">Six pinned photos follow the bean from the plant to the sack, then the page stops on purpose: "Roasting is your craft." It tells a roaster that Caféa is a supplier and never a competitor.</p>
+        </div>
+        <div class="cst-card reveal">
+          <div class="cst-shot"><img src="assets/images/projects/cafea/case/detail-3-1600.webp" srcset="assets/images/projects/cafea/case/detail-3-800.webp 800w, assets/images/projects/cafea/case/detail-3-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 590px" width="1600" height="1000" alt="Key figures section: 41 origins and orders up to 20 tonnes" data-en="Key figures section: 41 origins and orders up to 20 tonnes" data-fr="Section chiffres : 41 origines et commandes jusqu&#x27;à 20 tonnes" loading="lazy" decoding="async"></div>
+          <h3 data-en="Volumes come before the form" data-fr="Les volumes avant le formulaire">Volumes come before the form</h3>
+          <p data-en="The page gives the order size in very large numbers, well before the contact form. A buyer who needs five kilos knows straight away, and the requests that arrive are the right ones to answer." data-fr="La page affiche la taille des commandes en très grand, bien avant le formulaire. Celui qui cherche cinq kilos le sait tout de suite, et les demandes qui arrivent sont celles qui méritent une réponse.">The page gives the order size in very large numbers, well before the contact form. A buyer who needs five kilos knows straight away, and the requests that arrive are the right ones to answer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ON THE PHONE ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="The globe works with a thumb too" data-fr="Le globe fonctionne aussi au pouce">The globe works with a thumb too</h2>
+      <p data-en="On a phone, the globe, the photo wall and the quote button keep their place. Nothing is removed for the small screen, it is only rearranged." data-fr="Sur téléphone, le globe, le mur de photos et le bouton de devis gardent leur place. Rien n&#x27;est supprimé pour le petit écran, tout est simplement réorganisé.">On a phone, the globe, the photo wall and the quote button keep their place. Nothing is removed for the small screen, it is only rearranged.</p>
+    </div>
+    <div class="cst-wide reveal"><picture><source media="(max-width: 700px)" srcset="assets/images/projects/cafea/case/devices-m-800.webp 800w, assets/images/projects/cafea/case/devices-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/cafea/case/devices-1200.webp" srcset="assets/images/projects/cafea/case/devices-800.webp 800w, assets/images/projects/cafea/case/devices-1200.webp 1200w, assets/images/projects/cafea/case/devices-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1350" alt="Two phones showing the Caféa website, one on purple perforated metal and one on a dark fabric seat" data-en="Two phones showing the Caféa website, one on purple perforated metal and one on a dark fabric seat" data-fr="Deux téléphones affichant le site Caféa, l'un sur du métal perforé violet, l'autre sur un siège en tissu sombre" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<!-- ════ TYPE AND COLOUR ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Type and colour" data-fr="Typographie et couleurs">Type and colour</h2>
+      <p data-en="A serif with some warmth, because the subject is agricultural before it is industrial. Deep green for the plantation, and one violet for buttons and key words, so the next step is always easy to spot." data-fr="Une police à empattements chaleureuse, car le sujet est agricole avant d&#x27;être industriel. Un vert profond pour la plantation, et un violet pour les boutons et les mots clés : la prochaine étape se repère toujours.">A serif with some warmth, because the subject is agricultural before it is industrial. Deep green for the plantation, and one violet for buttons and key words, so the next step is always easy to spot.</p>
+    </div>
+    <div class="cst-type reveal">
+      <div class="cst-spec">
+        <p class="cst-spec-line" lang="fr" style="font-family:'Fraunces',serif;font-weight:500;letter-spacing:-.02em;text-transform:none;">Du café vert pour les torréfacteurs.</p>
+        <div class="cst-spec-names"><span style="font-family:'Fraunces',serif;font-weight:500">Fraunces</span><span style="font-family:'Satoshi',sans-serif">Satoshi</span></div>
+      </div>
+      <ul class="cst-cols">
+        <li style="background:#0B1710;color:#fff">#0B1710</li>
+        <li style="background:#763B8F;color:#fff">#763B8F</li>
+        <li style="background:#DCB0EE;color:#111">#DCB0EE</li>
+        <li style="background:#F0F5EA;color:#111">#F0F5EA</li>
+        <li style="background:#FBFCF8;color:#111">#FBFCF8</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ════ FULL WEBSITE (whole-page captures, assets/images/projects/full) ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
+<section class="cst-full">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center;"
-        data-en="The Full Website" data-fr="Le Site Complet">The Full Website</h2>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <img src="assets/images/projects/full/cafea.webp"
-        srcset="assets/images/projects/full/cafea-800.webp 864w, assets/images/projects/full/cafea.webp 1400w"
-        sizes="(max-width: 980px) 92vw, 932px" width="1400" height="1750"
-        alt="Caféa: the full website, from top to bottom" loading="lazy" decoding="async"
-        style="display:block; width:100%; max-width:932px; height:auto; border-radius:20px;">
+    <div class="reveal">
+      <h2 data-en="The full website" data-fr="Le site complet">The full website</h2>
+      <img src="assets/images/projects/full/cafea.webp" srcset="assets/images/projects/full/cafea-800.webp 864w, assets/images/projects/full/cafea.webp 1400w" sizes="(max-width: 1080px) 92vw, 1000px" width="1400" height="1750" alt="Caféa: the full website, from top to bottom" data-en="Caféa: the full website, from top to bottom" data-fr="Caféa : le site complet, de haut en bas" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 01 — VISUAL DIRECTION ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;" data-en="Visual Direction" data-fr="Direction Visuelle">Visual Direction</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p data-en="Deep greens recall the plantation, and a violet accent makes the brand easy to recognise. A classic serif typeface adds warmth to a subject that could easily feel industrial." data-fr="Les verts profonds rappellent la plantation, et une touche de violet rend la marque facile à reconnaître. Une typographie classique à empattements apporte de la chaleur à un sujet qui pourrait paraître industriel.">Deep greens recall the plantation, and a violet accent makes the brand easy to recognise. A classic serif typeface adds warmth to a subject that could easily feel industrial.</p>
-        <p style="margin-top:16px;" data-en="The centrepiece is an interactive globe. It moves from region to region and shows the countries Caféa imports from, turning a list of 41 origins into something people want to explore." data-fr="La pièce maîtresse est un globe interactif. Il passe d'une région à l'autre et montre les pays d'où Caféa importe : une liste de 41 origines devient une expérience à explorer.">The centrepiece is an interactive globe. It moves from region to region and shows the countries Caféa imports from, turning a list of 41 origins into something people want to explore.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#0f2617,#4a2463,#0f2617); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/cafea/2.webp" width="1398" height="786" alt="Caféa website: visual direction" data-en="Caféa website: visual direction" data-fr="Site Caféa : direction visuelle" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ SECTION 02 — CONVERSION LAYOUT ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="glow-circle glow-c" style="opacity:0.08;"></div>
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;" data-en="From Story to Quote Request" data-fr="Du Récit à la Demande de Devis">From Story to Quote Request</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p data-en="The process, from cherry to green bean, is told with photo cards pinned like prints on a wall. It also makes one thing clear: Caféa sells green coffee, and roasting is the customer's craft." data-fr="Le processus, de la cerise au grain vert, est raconté avec des photos épinglées comme des tirages au mur. Il rappelle aussi une chose essentielle : Caféa vend du café vert, la torréfaction est le métier du client.">The process, from cherry to green bean, is told with photo cards pinned like prints on a wall. It also makes one thing clear: Caféa sells green coffee, and roasting is the customer's craft.</p>
-        <p style="margin-top:16px;" data-en="Order conditions are stated openly: volumes, paid samples and prices on request. The form then asks for the company, activity, quantity and origin, so each enquiry arrives with the right details. The site runs in French, English and Arabic." data-fr="Les conditions sont annoncées clairement : volumes, échantillons payants et prix sur demande. Le formulaire demande ensuite l'entreprise, l'activité, la quantité et l'origine, pour recevoir des demandes complètes. Le site existe en français, anglais et arabe.">Order conditions are stated openly: volumes, paid samples and prices on request. The form then asks for the company, activity, quantity and origin, so each enquiry arrives with the right details. The site runs in French, English and Arabic.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#0f2617,#4a2463,#0f2617); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/cafea/3.webp" width="1398" height="786" alt="Caféa website: from story to quote request" data-en="Caféa website: from story to quote request" data-fr="Site Caféa : du récit à la demande de devis" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ════ MID CTA ════ -->
 <section class="cs-mid-cta">
-  <div class="glow-circle glow-c" style="opacity:0.09;"></div>
   <div class="container">
     <div class="reveal">
-      <p class="cs-mid-cta-eyebrow" data-en="Ready to grow?" data-fr="Prêt à grandir ?">Ready to grow?</p>
-      <h2 class="cs-mid-cta-title" data-en="Need a website like this?" data-fr="Besoin d'un site comme celui-ci ?">Need a website like this?</h2>
-      <p class="cs-mid-cta-sub" data-en="We build fast, conversion-focused websites for growing businesses. Let's talk about yours." data-fr="Nous créons des sites rapides et orientés conversion pour les entreprises en croissance. Parlons du vôtre.">We build fast, conversion-focused websites for growing businesses. Let's talk about yours.</p>
-      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" data-en="Book a free call →" data-fr="Réserver un appel gratuit →">Book a free call →</a>
+      <h2 class="cs-mid-cta-title" data-en="Do you sell to professionals?" data-fr="Vous vendez aux professionnels ?">Do you sell to professionals?</h2>
+      <p class="cs-mid-cta-sub" data-en="Tell us who you want to hear from, and who you don&#x27;t. We will build the website around that." data-fr="Dites-⁠nous qui doit vous contacter, et qui ne doit pas. Nous construirons le site autour de ça.">Tell us who you want to hear from, and who you don't. We will build the website around that.</p>
+      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg><span data-en="Message us on WhatsApp" data-fr="Écrivez-nous sur WhatsApp">Message us on WhatsApp</span></a>
+      <br>
+      <a href="/contact#cal-embed" class="cs-mid-cta-secondary"><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span data-en="Or book a free 15-minute call" data-fr="Ou réservez un appel gratuit de 15 minutes">Or book a free 15-minute call</span></a>
     </div>
   </div>
 </section>
@@ -1172,13 +1187,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cs-other">
   <div class="container">
     <div class="cs-other-header reveal">
-      <h2 class="cs-other-title" data-en="Other Projects" data-fr="Autres Projets">Other Projects</h2>
+      <h2 class="cs-other-title" data-en="More projects" data-fr="D'autres projets">More projects</h2>
     </div>
     <div class="cs-proj-grid">
       <a href="/checoffee" class="cs-proj-card reveal">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/checoffee-640.webp" width="640" height="500" alt="Checoffee" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/checoffee/2.webp" width="1398" height="786" alt="Checoffee project preview" data-en="Checoffee project preview" data-fr="Aperçu du projet Checoffee" loading="lazy">
+          <img src="assets/images/projects/checoffee/case/hero-800.webp" width="800" height="500" alt="Checoffee" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/checoffee/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
@@ -1186,31 +1201,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="cs-proj-card-name">Checoffee</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
-      <a href="/lepinceau" class="cs-proj-card reveal" style="transition-delay:.08s">
+      <a href="/la-manufacture-du-metal" class="cs-proj-card reveal" style="transition-delay:.08s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/lepinceau-640.webp" width="640" height="500" alt="Lepinceau" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/lepinceau/2.webp" width="932" height="640" alt="Lepinceau project preview" data-en="Lepinceau project preview" data-fr="Aperçu du projet Lepinceau" loading="lazy">
-        </div>
-        <div class="cs-proj-card-info">
-          <div>
-            <div class="cs-proj-card-cat" data-en="E-commerce · Art" data-fr="E-commerce · Art">E-commerce · Art</div>
-            <div class="cs-proj-card-name">Lepinceau</div>
-          </div>
-          <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span data-en="View project" data-fr="Voir le projet">View project</span>
-          </div>
-        </div>
-      </a>
-      <a href="/la-manufacture-du-metal" class="cs-proj-card reveal" style="transition-delay:.16s">
-        <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/metal-640.webp" width="640" height="500" alt="La Manufacture du Métal" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/la-manufacture-du-metal/2.webp" width="1398" height="786" alt="La Manufacture du Métal project preview" data-en="La Manufacture du Métal project preview" data-fr="Aperçu du projet La Manufacture du Métal" loading="lazy">
+          <img src="assets/images/projects/la-manufacture-du-metal/case/hero-800.webp" width="800" height="500" alt="La Manufacture du Métal" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/la-manufacture-du-metal/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
@@ -1218,7 +1217,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="cs-proj-card-name">La Manufacture du Métal</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
+          </div>
+        </div>
+      </a>
+      <a href="/lepinceau" class="cs-proj-card reveal" style="transition-delay:.16s">
+        <div class="cs-proj-card-img">
+          <img src="assets/images/projects/lepinceau/case/hero-800.webp" width="800" height="500" alt="Lepinceau" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/lepinceau/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-proj-card-info">
+          <div>
+            <div class="cs-proj-card-cat" data-en="E-commerce · Art" data-fr="E-commerce · Art">E-commerce · Art</div>
+            <div class="cs-proj-card-name">Lepinceau</div>
+          </div>
+          <div class="cs-proj-card-btn">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>

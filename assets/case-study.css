@@ -1,0 +1,120 @@
+/* Case-study body: strategy, design decisions, devices, type and colour.
+   Loaded after case-header.css on all case studies. Each page sets its own
+   colours on <main class="cst">: --p (panel), --bg / --fg (client palette). */
+.cst, .cs-head { --t: #fff; --s: #a8a8ad; --line: rgba(255,255,255,.13); }
+html[data-theme="light"] .cst, html[data-theme="light"] .cs-head { --t: #0a0a0a; --s: #54565c; --line: rgba(10,10,10,.13); }
+
+/* Hero picture: wider and taller than the header default */
+.cs-head .cs-head-facts, .cs-head .cs-head-shot { max-width: 1240px; }
+.cs-head .cs-head-shot { aspect-ratio: 16/10; border-radius: 28px; }
+.cs-head .cs-head-shot picture, .cst-wide picture { display: contents; }
+.cs-head .cs-head-shot img { object-position: center; }
+
+.cst { display: block; position: relative; z-index: 1; }
+.cst section { padding: 88px 0; }
+.cst .container, .cs-head > .container, .cs-other > .container { max-width: 1400px; }
+.cst h2, .cst h3 { font-family: 'Satoshi', 'Inter', sans-serif; font-weight: 700; color: var(--t); text-wrap: balance; }
+.cst h2 { font-size: clamp(32px, 4.2vw, 56px); line-height: 1.06; letter-spacing: -.035em; }
+.cst h3 { font-size: clamp(25px, 2.5vw, 34px); line-height: 1.14; letter-spacing: -.028em; }
+.cst p { font-size: 18px; line-height: 1.65; color: var(--s); text-wrap: pretty; }
+.cst img { display: block; width: 100%; height: auto; }
+
+/* Heading on one side, explanation on the other */
+.cst-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 80px; align-items: start; }
+.cst .cst-brief { padding-top: 120px; }
+.cst-brief h2 { font-size: clamp(38px, 5.6vw, 76px); line-height: 1.01; letter-spacing: -.045em; }
+.cst-facts { margin: 36px 0 0; }
+.cst-facts div { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 15px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.5; }
+.cst-facts dt { color: var(--s); }
+.cst-facts dd { margin: 0; color: var(--t); font-weight: 500; }
+
+/* Screenshots of the client's site, on a panel in the project's colour */
+.cst-shot { background: var(--p); border-radius: 24px; padding: clamp(16px, 3.4vw, 52px); overflow: hidden; }
+.cst-shot img { border-radius: clamp(6px, .9vw, 12px); box-shadow: 0 18px 44px -14px rgba(0,0,0,.42); }
+.cst-shot--bare { padding: 0; }
+.cst-shot--bare img { border-radius: 0; box-shadow: none; }
+
+.cst-moves { display: grid; gap: 112px; }
+.cst-row { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 64px; align-items: center; }
+.cst-row:nth-child(even) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.cst-row:nth-child(even) .cst-shot { order: 2; }
+.cst-row p, .cst-card p { margin-top: 16px; }
+.cst-lead .cst-split { margin-bottom: 40px; }
+.cst-lead h3 { font-size: clamp(30px, 3.7vw, 50px); line-height: 1.07; letter-spacing: -.035em; }
+.cst-lead .cst-shot { padding: clamp(16px, 5vw, 76px); }
+.cst-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 40px; }
+.cst-card h3 { margin-top: 30px; }
+.cst-card p { max-width: 54ch; }
+
+.cst-wide { margin-top: 48px; border-radius: 28px; overflow: hidden; }
+
+/* Type specimen and palette */
+.cst-type { margin-top: 48px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); }
+.cst-spec { background: var(--bg); color: var(--fg); padding: clamp(28px, 5vw, 76px); }
+.cst .cst-spec-line { max-width: 17ch; font-size: clamp(38px, 6.6vw, 100px); line-height: 1.04; color: inherit; text-wrap: balance; }
+.cst-spec-names { display: flex; flex-wrap: wrap; gap: 8px 44px; margin-top: clamp(32px, 5vw, 72px); font-size: clamp(19px, 1.8vw, 25px); line-height: 1.35; }
+.cst-cols { display: flex; list-style: none; margin: 0; padding: 0; }
+.cst-cols li { flex: 1; min-width: 0; min-height: 156px; display: flex; align-items: flex-end; padding: 18px 20px; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.cst-cols li:first-child { flex: 1.7; }
+.cst-cols--tall li { min-height: 300px; }
+
+.cst-full { text-align: center; }
+.cst-full img { max-width: 1000px; margin: 44px auto 0; border-radius: 24px; }
+
+/* Closing call to action and related projects */
+.cs-mid-cta .cs-mid-cta-title { max-width: 18ch; margin: 0 auto 20px; text-wrap: balance; }
+.cs-mid-cta .cs-mid-cta-sub { max-width: 52ch; font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+.cs-mid-cta .cs-mid-cta-btn { min-height: 52px; background: #2563eb; font-size: 17px; }
+.cs-mid-cta .cs-mid-cta-btn:hover { background: #1d4ed8; opacity: 1; transform: none; box-shadow: none; }
+.cs-mid-cta .cs-mid-cta-secondary { display: inline-block; margin-top: 14px; padding: 10px; font-size: 16px; color: #a8a8ad; text-decoration: underline; text-underline-offset: 4px; }
+html[data-theme="light"] .cs-mid-cta .cs-mid-cta-secondary { color: #54565c; }
+.cs-other .cs-proj-card-img { aspect-ratio: 16/10; }
+.cs-other .cs-proj-card-img img:not(.cs-proj-hover-img), .cs-other .cs-proj-card-img .cs-proj-hover-img { width: 100%; height: 100%; left: 0; top: 0; object-fit: cover; object-position: center; }
+
+/* The FAQ plus signs are drawn in white: give them ink on the light theme */
+html[data-theme="light"] .cs-faq-item:not(.open) .cs-faq-icon svg path { stroke: #0b0b0b; }
+
+@media (max-width: 1000px) {
+  .cst section { padding: 64px 0; }
+  .cst .cst-brief { padding-top: 80px; }
+  .cst-split { grid-template-columns: 1fr; gap: 24px; }
+  .cst-moves { gap: 72px; }
+  .cst-row, .cst-row:nth-child(even) { grid-template-columns: 1fr; gap: 28px; }
+  .cst-row:nth-child(even) .cst-shot { order: 0; }
+  .cst-row p { max-width: 62ch; }
+}
+@media (max-width: 700px) {
+  .cst section { padding: 48px 0; }
+  .cst .cst-brief { padding-top: 60px; }
+  .cst p { font-size: 17px; }
+  .cst-pair { grid-template-columns: 1fr; gap: 60px; }
+  .cst-card h3 { margin-top: 24px; }
+  .cst-facts div { grid-template-columns: 118px 1fr; gap: 14px; }
+  .cst-shot { border-radius: 16px; }
+  .cst-type { border-radius: 18px; margin-top: 32px; }
+  /* Pictures run edge to edge so the devices stay readable */
+  .cs-head .cs-head-shot, .cst-wide { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); border-radius: 0; }
+  .cs-head .cs-head-shot { aspect-ratio: 5/4; }
+  .cst-wide { margin-top: 32px; }
+  .cst-wide img { aspect-ratio: 5/4; object-fit: cover; }
+  .cst-cols { flex-wrap: wrap; }
+  .cst-cols li { flex: 1 1 33%; min-height: 96px; padding: 12px 14px; font-size: 14px; }
+  .cst-cols li:first-child { flex: 1 1 100%; }
+  .cst-cols--tall li { min-height: 120px; }
+  .cst-full img { border-radius: 14px; }
+}
+
+/* Icons (assets/case-icons.svg, from Lucide). They inherit the text colour. */
+.cst-fi { flex: none; width: 20px; height: 20px; }
+.cst-facts dt, .cs-head-facts dd { display: flex; align-items: flex-start; gap: 11px; }
+.cst-facts dt .cst-fi, .cs-head-facts dd .cst-fi { margin-top: 2px; }
+.cs-head-facts dd .cst-fi { color: var(--s); }
+.cst-facts div { grid-template-columns: 176px 1fr; }
+.cs-mid-cta .cs-mid-cta-btn { gap: 10px; }
+.cs-mid-cta .cs-mid-cta-secondary { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+.cs-mid-cta .cs-mid-cta-secondary span { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) {
+  .cst-facts div { grid-template-columns: 160px 1fr; gap: 12px; }
+  .cst-facts dt { gap: 9px; }
+  .cs-mid-cta .cs-mid-cta-secondary { padding: 10px 0; gap: 8px; font-size: 15px; text-align: left; }
+}

@@ -1,0 +1,47 @@
+/* Case-study page header: centred client name, what was built, a short
+   description and the live link. Scope and year sit on one line above the
+   screenshot, like the captions on the project cards.
+   Loaded after theme.css on all case studies. */
+.cs-head { --ch-text: #fff; --ch-soft: #a3a3a3; padding-top: 168px; }
+html[data-theme="light"] .cs-head { --ch-text: #0a0a0a; --ch-soft: #575757; }
+
+.cs-head-in { max-width: 932px; margin: 0 auto; text-align: center; }
+
+.cs-head-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 12px; font-size: 15px; font-weight: 500; color: var(--ch-soft); text-decoration: none; transition: color .18s; }
+.cs-head-back svg { transition: transform .18s; }
+.cs-head-back:hover { color: var(--ch-text); }
+.cs-head-back:hover svg { transform: translateX(-3px); }
+
+/* The spans restyle the text because theme.css forces condensed capitals on every h1 */
+.cs-head h1.cs-head-title { margin: 0; color: var(--ch-text); }
+.cs-head-name { display: block; font-family: 'Satoshi', 'Inter', sans-serif; font-size: clamp(40px, 6.6vw, 68px); font-weight: 700; font-stretch: 100%; line-height: 1.08; letter-spacing: -.035em; text-transform: none; text-wrap: balance; }
+.cs-head-what { display: block; margin-top: 14px; font-family: 'Inter', sans-serif; font-size: clamp(18px, 2.2vw, 22px); font-weight: 500; font-stretch: 100%; line-height: 1.35; letter-spacing: -.01em; text-transform: none; text-wrap: balance; }
+
+.cs-head .cs-hero-sub { margin: 24px auto 0; max-width: 62ch; text-align: center; font-size: 17px; line-height: 1.65; color: var(--ch-soft); text-wrap: pretty; }
+
+.cs-head-live { display: flex; width: fit-content; align-items: center; gap: 20px; margin: 34px auto 0; padding: 8px 8px 8px 28px; border-radius: 9999px; background: #2563eb; color: #fff; text-align: left; text-decoration: none; transition: background-color .18s; }
+.cs-head-live-label { white-space: nowrap; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.cs-head-live-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #1d4ed8; }
+.cs-head-live-icon svg { transition: transform .18s; }
+.cs-head-live:hover { background: #1d4ed8; }
+.cs-head-live:hover svg { transform: translate(2px, -2px); }
+.cs-head-back:focus-visible, .cs-head-live:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+
+.cs-head-facts { display: flex; justify-content: space-between; gap: 24px; max-width: 932px; margin: 64px auto 0; padding: 0 4px; font-size: 16px; line-height: 1.5; color: var(--ch-text); }
+.cs-head-facts dd { margin: 0; }
+.cs-head-facts dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.cs-head-shot { max-width: 932px; margin: 14px auto 0; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden; }
+.cs-head-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+@media (max-width: 768px) {
+  .cs-head { padding-top: 104px; }
+  .cs-head .cs-hero-sub { margin-top: 18px; font-size: 16px; }
+  .cs-head-live { margin-top: 26px; }
+  .cs-head-facts { margin-top: 44px; font-size: 15px; }
+  .cs-head-shot { margin-top: 12px; border-radius: 14px; }
+}
+@media (max-width: 480px) {
+  /* --n is the number of letters in the name: long names shrink to stay on one line */
+  .cs-head-name { font-size: clamp(22px, calc((100vw - 40px) / (var(--n) * .53)), 44px); }
+}

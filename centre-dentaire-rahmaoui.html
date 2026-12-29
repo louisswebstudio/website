@@ -32,7 +32,7 @@
       data-en="Case study: the website for Centre Dentaire Rahmaoui, a dental clinic in Tangier, with an appointment form, treatment pages and three languages."
       data-fr="Étude de cas : le site du Centre Dentaire Rahmaoui, cabinet dentaire à Tanger, avec formulaire de rendez-vous, pages de soins et trois langues."
       content="Case study: the website for Centre Dentaire Rahmaoui, a dental clinic in Tangier, with an appointment form, treatment pages and three languages.">
-<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/centre-dentaire-rahmaoui/1.webp">
+<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/centre-dentaire-rahmaoui/case/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
       data-en="Dental Clinic Website: Case Study | Louiss Web Studio"
@@ -42,7 +42,7 @@
       data-en="Case study: the website for Centre Dentaire Rahmaoui, a dental clinic in Tangier, with an appointment form, treatment pages and three languages."
       data-fr="Étude de cas : le site du Centre Dentaire Rahmaoui, cabinet dentaire à Tanger, avec formulaire de rendez-vous, pages de soins et trois langues."
       content="Case study: the website for Centre Dentaire Rahmaoui, a dental clinic in Tangier, with an appointment form, treatment pages and three languages.">
-<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/centre-dentaire-rahmaoui/1.webp">
+<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/centre-dentaire-rahmaoui/case/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Fonts load non-blocking (media="print" → activated by assets/fonts.js). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
@@ -53,6 +53,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
 </noscript>
+<!-- The client's own typefaces, for the type specimen -->
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400&amp;display=swap" rel="stylesheet" media="print" data-async-font>
 <script defer src="assets/fonts.js"></script>
 
 <style>
@@ -771,6 +773,8 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
 <!-- Light mode. Every rule is scoped to html[data-theme="light"], so the dark
      theme is untouched. See assets/theme-init.js. -->
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/case-header.css">
+<link rel="stylesheet" href="assets/case-study.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -835,7 +839,7 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
   "name": "Centre Dentaire Rahmaoui, Web Design & Appointment Requests",
   "description": "Case study: the website for Centre Dentaire Rahmaoui, a dental clinic in Tangier, with an appointment form, treatment pages and three languages.",
   "url": "https://www.louisswebstudio.com/centre-dentaire-rahmaoui",
-  "image": "https://www.louisswebstudio.com/assets/images/projects/centre-dentaire-rahmaoui/1.webp",
+  "image": "https://www.louisswebstudio.com/assets/images/projects/centre-dentaire-rahmaoui/case/og.jpg",
   "creator": {
     "@type": "Organization",
     "@id": "https://www.louisswebstudio.com/#business",
@@ -1050,120 +1054,130 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="cs-hero">
-  <div class="glow-circle glow-tl" style="opacity:0.12;"></div>
+<section class="cs-hero cs-head">
   <div class="container">
-    <h1 class="cs-hero-title reveal" style="text-wrap:balance;"
-      data-en="Centre Dentaire Rahmaoui, Web Design<br>&amp; Appointment Requests"
-      data-fr="Centre Dentaire Rahmaoui, Design Web<br>&amp; Prise de Rendez-vous">Centre Dentaire Rahmaoui, Web Design<br>&amp; Appointment Requests</h1>
-    <p class="cs-hero-sub reveal" data-en="Website for a dental clinic in Tangier. Patients can request an appointment from the first screen and find a clear explanation of each treatment." data-fr="Site web d'un cabinet dentaire à Tanger. Le patient peut demander un rendez-vous dès le premier écran et trouver une explication claire de chaque soin.">Website for a dental clinic in Tangier. Patients can request an appointment from the first screen and find a clear explanation of each treatment.</p>
-    <div class="cs-meta-bar reveal" style="padding:25px 0; justify-content:center; gap:48px;">
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Client" data-fr="Client">Client</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">Centre Dentaire Rahmaoui</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Year" data-fr="Année">Year</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">2026</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Scope" data-fr="Mission">Scope</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;" data-en="Web Design · Appointments" data-fr="Design Web · Rendez-vous">Web Design · Appointments</span>
+    <div class="cs-head-in">
+      <a class="cs-head-back" href="/projects"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="All projects" data-fr="Tous les projets">All projects</span></a>
+      <!-- data-weight-hover keeps the letter-thinning cursor effect off this title -->
+      <h1 class="cs-hero-title cs-head-title" data-weight-hover="off"><span class="cs-head-name" style="--n:24">Centre Dentaire Rahmaoui</span> <span class="cs-head-what" data-en="Web design &amp; appointment requests" data-fr="Design web &amp; prise de rendez-vous">Web design &amp; appointment requests</span></h1>
+      <p class="cs-hero-sub" data-en="A dental clinic in Tangier. Most people put off going to the dentist, so the website makes the first step small and calm." data-fr="Un centre dentaire à Tanger. Beaucoup de gens repoussent leur visite chez le dentiste : le site rend la première étape simple et sereine.">A dental clinic in Tangier. Most people put off going to the dentist, so the website makes the first step small and calm.</p>
+      <a class="cs-head-live" href="https://centredentairerahmaoui.com/" target="_blank" rel="noopener noreferrer">
+        <span class="cs-head-live-label" data-en="View live website" data-fr="Voir le site en ligne">View live website</span>
+        <span class="cs-head-live-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <dl class="cs-head-facts">
+      <div><dt data-en="Scope" data-fr="Mission">Scope</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#pen-tool"/></svg><span data-en="Web Design · Appointments" data-fr="Design Web · Rendez-vous">Web Design · Appointments</span></dd></div>
+      <div><dt data-en="Year" data-fr="Année">Year</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span>2026</span></dd></div>
+    </dl>
+    <div class="cs-head-shot" style="background:#c5d3f8;">
+      <picture><source media="(max-width: 700px)" srcset="assets/images/projects/centre-dentaire-rahmaoui/case/hero-m-800.webp 800w, assets/images/projects/centre-dentaire-rahmaoui/case/hero-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/centre-dentaire-rahmaoui/case/hero-1200.webp" srcset="assets/images/projects/centre-dentaire-rahmaoui/case/hero-800.webp 800w, assets/images/projects/centre-dentaire-rahmaoui/case/hero-1200.webp 1200w, assets/images/projects/centre-dentaire-rahmaoui/case/hero-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1500" alt="Centre Dentaire Rahmaoui website home page" data-en="Centre Dentaire Rahmaoui website home page" data-fr="Page d'accueil du site Centre Dentaire Rahmaoui" fetchpriority="high"></picture>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CASE STUDY BODY (styles: assets/case-study.css) ════ -->
+<main class="cst" style="--p:#c5d3f8;--bg:#1b2978;--fg:#ffffff;">
+
+<!-- ════ THE IDEA ════ -->
+<section class="cst-brief">
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Make booking easier than putting it off." data-fr="Rendre le rendez-⁠vous plus facile que de le repousser.">Make booking easier than putting it off.</h2>
+      <div>
+        <p data-en="A dental website has two obstacles: nerves, and the feeling that booking will be a chore. The design lowers the first with white space, soft type and reassuring photos. It removes the second by placing a short appointment form on the very first screen, before anyone has to look for it." data-fr="Un site de dentiste a deux obstacles : l&#x27;appréhension, et l&#x27;impression que prendre rendez-⁠vous sera pénible. Le design réduit la première avec de l&#x27;espace, une typographie douce et des photos rassurantes. Il supprime le second en plaçant un court formulaire dès le premier écran, avant même qu&#x27;on ait à le chercher.">A dental website has two obstacles: nerves, and the feeling that booking will be a chore. The design lowers the first with white space, soft type and reassuring photos. It removes the second by placing a short appointment form on the very first screen, before anyone has to look for it.</p>
+        <dl class="cst-facts">
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#users"/></svg><span data-en="For" data-fr="Pour">For</span></dt><dd data-en="Families in Tangier" data-fr="Les familles de Tanger">Families in Tangier</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#mouse-pointer-click"/></svg><span data-en="Main action" data-fr="Action principale">Main action</span></dt><dd data-en="Request an appointment" data-fr="Demander un rendez-⁠vous">Request an appointment</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#globe"/></svg><span data-en="Languages" data-fr="Langues">Languages</span></dt><dd data-en="French, Arabic, English" data-fr="Français, arabe, anglais">French, Arabic, English</dd></div>
+        </dl>
       </div>
     </div>
   </div>
+</section>
+
+<!-- ════ DESIGN DECISIONS ════ -->
+<section>
   <div class="container">
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(126deg,#161a30,#4a5aa8,#161a30); border-radius:20px; width:932px; aspect-ratio:16/9; position:relative; max-width:100%;">
-        <img src="assets/images/projects/centre-dentaire-rahmaoui/1.webp" width="1398" height="786" alt="Centre Dentaire Rahmaoui website: home page" data-en="Centre Dentaire Rahmaoui website: home page" data-fr="Site Centre Dentaire Rahmaoui : page d'accueil" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block; border-radius:20px;" loading="lazy">
-        <a href="https://centredentairerahmaoui.com/" target="_blank" rel="noopener noreferrer"
-           class="cs-live-badge" aria-label="Visit live website">
-          <svg class="cs-live-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-            <defs>
-              <path id="cs-live-circle"
-                d="M 60,60 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
-            </defs>
-            <text class="cs-live-ring-text">
-              <textPath href="#cs-live-circle" startOffset="0%"
-                data-en="VISIT LIVE · VISIT LIVE · VISIT LIVE · "
-                data-fr="VOIR EN LIGNE · VOIR EN LIGNE · VOIR EN LIGNE · ">VISIT LIVE · VISIT LIVE · VISIT LIVE · </textPath>
-            </text>
-          </svg>
-          <span class="cs-live-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+    <div class="cst-moves">
+      <div class="cst-lead reveal">
+        <div class="cst-split">
+          <h3 data-en="The form is the welcome desk" data-fr="Le formulaire, comme un accueil">The form is the welcome desk</h3>
+          <p data-en="Name, phone, day and time slot, message. The form waits on the opening screen beside the clinic&#x27;s own illuminated sign, so patients recognise the place before they arrive." data-fr="Nom, téléphone, jour et créneau, message. Le formulaire attend sur le premier écran, à côté de l&#x27;enseigne lumineuse du centre : les patients reconnaissent le lieu avant d&#x27;arriver.">Name, phone, day and time slot, message. The form waits on the opening screen beside the clinic's own illuminated sign, so patients recognise the place before they arrive.</p>
+        </div>
+        <div class="cst-shot"><img src="assets/images/projects/centre-dentaire-rahmaoui/case/detail-1-1600.webp" srcset="assets/images/projects/centre-dentaire-rahmaoui/case/detail-1-800.webp 800w, assets/images/projects/centre-dentaire-rahmaoui/case/detail-1-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 1090px" width="1600" height="1000" alt="Opening screen with the appointment form" data-en="Opening screen with the appointment form" data-fr="Premier écran avec le formulaire de rendez-⁠vous" loading="lazy" decoding="async"></div>
       </div>
+      <div class="cst-pair">
+        <div class="cst-card reveal">
+          <div class="cst-shot"><img src="assets/images/projects/centre-dentaire-rahmaoui/case/detail-2-1600.webp" srcset="assets/images/projects/centre-dentaire-rahmaoui/case/detail-2-800.webp 800w, assets/images/projects/centre-dentaire-rahmaoui/case/detail-2-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 590px" width="1600" height="1000" alt="Treatment cards with photos" data-en="Treatment cards with photos" data-fr="Cartes des soins avec photos" loading="lazy" decoding="async"></div>
+          <h3 data-en="Treatments in the patient&#x27;s words" data-fr="Les soins avec les mots du patient">Treatments in the patient's words</h3>
+          <p data-en="A child&#x27;s first visit, a broken tooth, a check-up. Six treatments are introduced by the situation that brings someone in, then each has its own page for those who want to know more." data-fr="La première visite d&#x27;un enfant, une dent cassée, un bilan. Six soins sont présentés par la situation qui amène le patient, puis chacun a sa propre page pour ceux qui veulent en savoir plus.">A child's first visit, a broken tooth, a check-up. Six treatments are introduced by the situation that brings someone in, then each has its own page for those who want to know more.</p>
+        </div>
+        <div class="cst-card reveal">
+          <div class="cst-shot"><img src="assets/images/projects/centre-dentaire-rahmaoui/case/detail-3-1600.webp" srcset="assets/images/projects/centre-dentaire-rahmaoui/case/detail-3-800.webp 800w, assets/images/projects/centre-dentaire-rahmaoui/case/detail-3-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 590px" width="1600" height="1000" alt="Patient journey, step one: book an appointment" data-en="Patient journey, step one: book an appointment" data-fr="Parcours patient, étape une : prendre rendez-⁠vous" loading="lazy" decoding="async"></div>
+          <h3 data-en="Knowing what happens next" data-fr="Savoir ce qui va se passer">Knowing what happens next</h3>
+          <p data-en="Much of the fear comes from the unknown. Three steps walk patients from the booking to the treatment, with a photo at each stage." data-fr="Une bonne part de la peur vient de l&#x27;inconnu. Trois étapes accompagnent le patient, du rendez-⁠vous au soin, avec une photo à chaque moment.">Much of the fear comes from the unknown. Three steps walk patients from the booking to the treatment, with a photo at each stage.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ON THE PHONE ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Booked from the sofa" data-fr="Un rendez-⁠vous depuis le canapé">Booked from the sofa</h2>
+      <p data-en="The appointment form comes right after the welcome line on mobile, with fields large enough for a thumb." data-fr="Sur mobile, le formulaire arrive juste après la phrase d&#x27;accueil, avec des champs assez grands pour le pouce.">The appointment form comes right after the welcome line on mobile, with fields large enough for a thumb.</p>
+    </div>
+    <div class="cst-wide reveal"><picture><source media="(max-width: 700px)" srcset="assets/images/projects/centre-dentaire-rahmaoui/case/devices-m-800.webp 800w, assets/images/projects/centre-dentaire-rahmaoui/case/devices-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/centre-dentaire-rahmaoui/case/devices-1200.webp" srcset="assets/images/projects/centre-dentaire-rahmaoui/case/devices-800.webp 800w, assets/images/projects/centre-dentaire-rahmaoui/case/devices-1200.webp 1200w, assets/images/projects/centre-dentaire-rahmaoui/case/devices-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1350" alt="Two phones showing the Centre Dentaire Rahmaoui website, one on blue perforated metal and one on a dark fabric seat" data-en="Two phones showing the Centre Dentaire Rahmaoui website, one on blue perforated metal and one on a dark fabric seat" data-fr="Deux téléphones affichant le site Centre Dentaire Rahmaoui, l’un sur du métal perforé bleu, l’autre sur un siège en tissu sombre" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<!-- ════ TYPE AND COLOUR ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Type and colour" data-fr="Typographie et couleurs">Type and colour</h2>
+      <p data-en="One family in light weights, because heavy type can sound like an order. One clear blue on white, used for the buttons and very little else." data-fr="Une seule police, en graisses légères, car des lettres trop épaisses sonnent comme un ordre. Un bleu clair sur fond blanc, utilisé pour les boutons et presque rien d&#x27;autre.">One family in light weights, because heavy type can sound like an order. One clear blue on white, used for the buttons and very little else.</p>
+    </div>
+    <div class="cst-type reveal">
+      <div class="cst-spec">
+        <p class="cst-spec-line" lang="fr" style="font-family:'Satoshi',sans-serif;font-weight:400;letter-spacing:-.035em;text-transform:none;">Prendre soin de chaque sourire de votre famille</p>
+        <div class="cst-spec-names"><span style="font-family:'Satoshi',sans-serif;font-weight:400">Satoshi</span></div>
+      </div>
+      <ul class="cst-cols">
+        <li style="background:#1B2978;color:#fff">#1B2978</li>
+        <li style="background:#3072FF;color:#fff">#3072FF</li>
+        <li style="background:#121212;color:#fff">#121212</li>
+        <li style="background:#F5F8FF;color:#111">#F5F8FF</li>
+        <li style="background:#FFFFFF;color:#111">#FFFFFF</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ════ FULL WEBSITE (whole-page captures, assets/images/projects/full) ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
+<section class="cst-full">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center;"
-        data-en="The Full Website" data-fr="Le Site Complet">The Full Website</h2>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <img src="assets/images/projects/full/rahmaoui.webp"
-        srcset="assets/images/projects/full/rahmaoui-800.webp 864w, assets/images/projects/full/rahmaoui.webp 1400w"
-        sizes="(max-width: 980px) 92vw, 932px" width="1400" height="1750"
-        alt="Centre Dentaire Rahmaoui: the full website, from top to bottom" loading="lazy" decoding="async"
-        style="display:block; width:100%; max-width:932px; height:auto; border-radius:20px;">
+    <div class="reveal">
+      <h2 data-en="The full website" data-fr="Le site complet">The full website</h2>
+      <img src="assets/images/projects/full/rahmaoui.webp" srcset="assets/images/projects/full/rahmaoui-800.webp 864w, assets/images/projects/full/rahmaoui.webp 1400w" sizes="(max-width: 1080px) 92vw, 1000px" width="1400" height="1750" alt="Centre Dentaire Rahmaoui: the full website, from top to bottom" data-en="Centre Dentaire Rahmaoui: the full website, from top to bottom" data-fr="Centre Dentaire Rahmaoui : le site complet, de haut en bas" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 01 — VISUAL DIRECTION ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;" data-en="Visual Direction" data-fr="Direction Visuelle">Visual Direction</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p data-en="Many people feel nervous about the dentist, so the design stays calm: white space, one clear blue and soft, simple type. The first screen shows the clinic's own wall sign." data-fr="Beaucoup de gens appréhendent le dentiste, alors le design reste apaisant : de l'espace blanc, un bleu net et une typographie douce et simple. Le premier écran montre l'enseigne murale du cabinet.">Many people feel nervous about the dentist, so the design stays calm: white space, one clear blue and soft, simple type. The first screen shows the clinic's own wall sign.</p>
-        <p style="margin-top:16px;" data-en="The patient journey is explained in three steps, from booking to treatment, so new patients know what to expect before they arrive." data-fr="Le parcours du patient est expliqué en trois étapes, du rendez-vous au traitement, pour que les nouveaux patients sachent à quoi s'attendre avant de venir.">The patient journey is explained in three steps, from booking to treatment, so new patients know what to expect before they arrive.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#161a30,#4a5aa8,#161a30); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/centre-dentaire-rahmaoui/2.webp" width="1398" height="786" alt="Centre Dentaire Rahmaoui website: visual direction" data-en="Centre Dentaire Rahmaoui website: visual direction" data-fr="Site Centre Dentaire Rahmaoui : direction visuelle" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ SECTION 02 — CONVERSION LAYOUT ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="glow-circle glow-c" style="opacity:0.08;"></div>
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;" data-en="Treatments and Appointments" data-fr="Soins et Rendez-vous">Treatments and Appointments</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p data-en="Each treatment has a short summary on the home page and its own detailed page, from children's dentistry to implants and emergencies." data-fr="Chaque soin a un court résumé sur la page d'accueil et sa propre page détaillée, de la dentisterie pédiatrique aux implants et aux urgences.">Each treatment has a short summary on the home page and its own detailed page, from children's dentistry to implants and emergencies.</p>
-        <p style="margin-top:16px;" data-en="The appointment form asks only for the essentials: name, phone, preferred date and time slot, and a message. The site is available in French, English and Arabic." data-fr="Le formulaire de rendez-vous demande l'essentiel : nom, téléphone, date et créneau souhaités, et un message. Le site est disponible en français, anglais et arabe.">The appointment form asks only for the essentials: name, phone, preferred date and time slot, and a message. The site is available in French, English and Arabic.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#161a30,#4a5aa8,#161a30); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/centre-dentaire-rahmaoui/3.webp" width="1398" height="786" alt="Centre Dentaire Rahmaoui website: treatments and appointments" data-en="Centre Dentaire Rahmaoui website: treatments and appointments" data-fr="Site Centre Dentaire Rahmaoui : soins et rendez-vous" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ════ MID CTA ════ -->
 <section class="cs-mid-cta">
-  <div class="glow-circle glow-c" style="opacity:0.09;"></div>
   <div class="container">
     <div class="reveal">
-      <p class="cs-mid-cta-eyebrow" data-en="Ready to grow?" data-fr="Prêt à grandir ?">Ready to grow?</p>
-      <h2 class="cs-mid-cta-title" data-en="Need a website like this?" data-fr="Besoin d'un site comme celui-ci ?">Need a website like this?</h2>
-      <p class="cs-mid-cta-sub" data-en="We build fast, conversion-focused websites for growing businesses. Let's talk about yours." data-fr="Nous créons des sites rapides et orientés conversion pour les entreprises en croissance. Parlons du vôtre.">We build fast, conversion-focused websites for growing businesses. Let's talk about yours.</p>
-      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" data-en="Book a free call →" data-fr="Réserver un appel gratuit →">Book a free call →</a>
+      <h2 class="cs-mid-cta-title" data-en="Do your patients hesitate to book?" data-fr="Vos patients hésitent à prendre rendez-⁠vous ?">Do your patients hesitate to book?</h2>
+      <p class="cs-mid-cta-sub" data-en="We design calm, simple websites for clinics and practices. Tell us about yours." data-fr="Nous créons des sites clairs et rassurants pour les cabinets et les cliniques. Parlez-nous du vôtre.">We design calm, simple websites for clinics and practices. Tell us about yours.</p>
+      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg><span data-en="Message us on WhatsApp" data-fr="Écrivez-nous sur WhatsApp">Message us on WhatsApp</span></a>
+      <br>
+      <a href="/contact#cal-embed" class="cs-mid-cta-secondary"><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span data-en="Or book a free 15-minute call" data-fr="Ou réservez un appel gratuit de 15 minutes">Or book a free 15-minute call</span></a>
     </div>
   </div>
 </section>
@@ -1172,29 +1186,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cs-other">
   <div class="container">
     <div class="cs-other-header reveal">
-      <h2 class="cs-other-title" data-en="Other Projects" data-fr="Autres Projets">Other Projects</h2>
+      <h2 class="cs-other-title" data-en="More projects" data-fr="D'autres projets">More projects</h2>
     </div>
     <div class="cs-proj-grid">
-      <a href="/immobilier-respect" class="cs-proj-card reveal">
+      <a href="/checoffee" class="cs-proj-card reveal">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/respect-640.webp" width="640" height="500" alt="Immobilier Respect" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/immobilier-respect/2.webp" width="1398" height="786" alt="Immobilier Respect project preview" data-en="Immobilier Respect project preview" data-fr="Aperçu du projet Immobilier Respect" loading="lazy">
-        </div>
-        <div class="cs-proj-card-info">
-          <div>
-            <div class="cs-proj-card-cat" data-en="Real Estate · Listings" data-fr="Immobilier · Annonces">Real Estate · Listings</div>
-            <div class="cs-proj-card-name">Immobilier Respect</div>
-          </div>
-          <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span data-en="View project" data-fr="Voir le projet">View project</span>
-          </div>
-        </div>
-      </a>
-      <a href="/checoffee" class="cs-proj-card reveal" style="transition-delay:.08s">
-        <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/checoffee-640.webp" width="640" height="500" alt="Checoffee" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/checoffee/2.webp" width="1398" height="786" alt="Checoffee project preview" data-en="Checoffee project preview" data-fr="Aperçu du projet Checoffee" loading="lazy">
+          <img src="assets/images/projects/checoffee/case/hero-800.webp" width="800" height="500" alt="Checoffee" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/checoffee/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
@@ -1202,23 +1200,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="cs-proj-card-name">Checoffee</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
-      <a href="/la-manufacture-du-metal" class="cs-proj-card reveal" style="transition-delay:.16s">
+      <a href="/supreme-toiture" class="cs-proj-card reveal" style="transition-delay:.08s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/metal-640.webp" width="640" height="500" alt="La Manufacture du Métal" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/la-manufacture-du-metal/2.webp" width="1398" height="786" alt="La Manufacture du Métal project preview" data-en="La Manufacture du Métal project preview" data-fr="Aperçu du projet La Manufacture du Métal" loading="lazy">
+          <img src="assets/images/projects/supreme-toiture/case/hero-800.webp" width="800" height="500" alt="Supreme Toiture" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/supreme-toiture/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Industry · Construction" data-fr="Industrie · Construction">Industry · Construction</div>
-            <div class="cs-proj-card-name">La Manufacture du Métal</div>
+            <div class="cs-proj-card-cat" data-en="Roofing · Brussels" data-fr="Toiture · Bruxelles">Roofing · Brussels</div>
+            <div class="cs-proj-card-name">Supreme Toiture</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
+          </div>
+        </div>
+      </a>
+      <a href="/immobilier-respect" class="cs-proj-card reveal" style="transition-delay:.16s">
+        <div class="cs-proj-card-img">
+          <img src="assets/images/projects/immobilier-respect/case/hero-800.webp" width="800" height="500" alt="Immobilier Respect" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/immobilier-respect/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-proj-card-info">
+          <div>
+            <div class="cs-proj-card-cat" data-en="Real estate · Northern Morocco" data-fr="Immobilier · Nord du Maroc">Real estate · Northern Morocco</div>
+            <div class="cs-proj-card-name">Immobilier Respect</div>
+          </div>
+          <div class="cs-proj-card-btn">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>

@@ -32,7 +32,7 @@
       data-en="Case study: the Lepinceau online store, decorative paintings made in Morocco, with a filterable catalog, cash on delivery and shipping across Morocco."
       data-fr="Étude de cas : boutique en ligne Lepinceau, tableaux décoratifs fabriqués au Maroc, avec catalogue filtrable, paiement à la livraison et livraison dans tout le Maroc."
       content="Case study: the Lepinceau online store, decorative paintings made in Morocco, with a filterable catalog, cash on delivery and shipping across Morocco.">
-<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/lepinceau/2.webp">
+<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/lepinceau/case/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
       data-en="Online Art Store Website: Case Study | Louiss Web Studio"
@@ -42,7 +42,7 @@
       data-en="Case study: the Lepinceau online store, decorative paintings made in Morocco, with a filterable catalog, cash on delivery and shipping across Morocco."
       data-fr="Étude de cas : boutique en ligne Lepinceau, tableaux décoratifs fabriqués au Maroc, avec catalogue filtrable, paiement à la livraison et livraison dans tout le Maroc."
       content="Case study: the Lepinceau online store, decorative paintings made in Morocco, with a filterable catalog, cash on delivery and shipping across Morocco.">
-<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/lepinceau/2.webp">
+<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/lepinceau/case/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Fonts load non-blocking (media="print" → activated by assets/fonts.js). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
@@ -53,6 +53,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
 </noscript>
+<!-- The client's own typefaces, for the type specimen -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans&amp;display=swap" rel="stylesheet" media="print" data-async-font>
 <script defer src="assets/fonts.js"></script>
 
 <style>
@@ -771,6 +773,8 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
 <!-- Light mode. Every rule is scoped to html[data-theme="light"], so the dark
      theme is untouched. See assets/theme-init.js. -->
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/case-header.css">
+<link rel="stylesheet" href="assets/case-study.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -835,7 +839,7 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
   "name": "Lepinceau, Web Design & E-commerce",
   "description": "Case study: the Lepinceau online store, decorative paintings made in Morocco, with a filterable catalog, cash on delivery and shipping across Morocco.",
   "url": "https://www.louisswebstudio.com/lepinceau",
-  "image": "https://www.louisswebstudio.com/assets/images/projects/lepinceau/2.webp",
+  "image": "https://www.louisswebstudio.com/assets/images/projects/lepinceau/case/og.jpg",
   "creator": {
     "@type": "Organization",
     "@id": "https://www.louisswebstudio.com/#business",
@@ -1050,120 +1054,130 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="cs-hero">
-  <div class="glow-circle glow-tl" style="opacity:0.12;"></div>
+<section class="cs-hero cs-head">
   <div class="container">
-    <h1 class="cs-hero-title reveal" style="text-wrap:balance;"
-      data-en="Lepinceau, Web Design<br>&amp; E-commerce"
-      data-fr="Lepinceau, Design Web<br>&amp; E-commerce">Lepinceau, Web Design<br>& E-commerce</h1>
-    <p class="cs-hero-sub reveal">Online store for decorative paintings made in Morocco and retouched by hand. A warm, gallery-like design and a catalogue that can be browsed by theme, format, room and colour.</p>
-    <div class="cs-meta-bar reveal" style="padding:25px 0; justify-content:center; gap:48px;">
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;">Client</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">Lepinceau</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;">Year</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">2026</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;">Scope</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">Web Design · E-commerce</span>
+    <div class="cs-head-in">
+      <a class="cs-head-back" href="/projects"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="All projects" data-fr="Tous les projets">All projects</span></a>
+      <!-- data-weight-hover keeps the letter-thinning cursor effect off this title -->
+      <h1 class="cs-hero-title cs-head-title" data-weight-hover="off"><span class="cs-head-name" style="--n:9">Lepinceau</span> <span class="cs-head-what" data-en="Web design &amp; e-commerce" data-fr="Design web &amp; e-commerce">Web design &amp; e-commerce</span></h1>
+      <p class="cs-hero-sub" data-en="An online store for wall art made in Morocco. The hard part of selling a painting online is that nobody can see it on their own wall, so the site does that for them." data-fr="Une boutique en ligne de tableaux fabriqués au Maroc. Le plus dur, quand on vend un tableau en ligne, c&#x27;est que personne ne le voit sur son mur. Le site s&#x27;en charge.">An online store for wall art made in Morocco. The hard part of selling a painting online is that nobody can see it on their own wall, so the site does that for them.</p>
+      <a class="cs-head-live" href="https://lepinceau.ma/" target="_blank" rel="noopener noreferrer">
+        <span class="cs-head-live-label" data-en="View live website" data-fr="Voir le site en ligne">View live website</span>
+        <span class="cs-head-live-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <dl class="cs-head-facts">
+      <div><dt data-en="Scope" data-fr="Mission">Scope</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#pen-tool"/></svg><span data-en="Web Design · E-commerce" data-fr="Design Web · E-commerce">Web Design · E-commerce</span></dd></div>
+      <div><dt data-en="Year" data-fr="Année">Year</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span>2026</span></dd></div>
+    </dl>
+    <div class="cs-head-shot" style="background:#c77f5c;">
+      <picture><source media="(max-width: 700px)" srcset="assets/images/projects/lepinceau/case/hero-m-800.webp 800w, assets/images/projects/lepinceau/case/hero-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/lepinceau/case/hero-1200.webp" srcset="assets/images/projects/lepinceau/case/hero-800.webp 800w, assets/images/projects/lepinceau/case/hero-1200.webp 1200w, assets/images/projects/lepinceau/case/hero-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1500" alt="Lepinceau website home page" data-en="Lepinceau website home page" data-fr="Page d'accueil du site Lepinceau" fetchpriority="high"></picture>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CASE STUDY BODY (styles: assets/case-study.css) ════ -->
+<main class="cst" style="--p:#c77f5c;--bg:#221d18;--fg:#f8f5f0;">
+
+<!-- ════ THE IDEA ════ -->
+<section class="cst-brief">
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="People don&#x27;t buy a painting. They buy a finished room." data-fr="On n&#x27;achète pas un tableau. On achète une pièce terminée.">People don't buy a painting. They buy a finished room.</h2>
+      <div>
+        <p data-en="Few visitors arrive knowing the name of a work. They arrive with an empty wall above a sofa, and a colour in mind. So the catalogue can be entered from the room, the format, the theme or the colour. The usual worries about buying online in Morocco are answered before the first product." data-fr="Peu de visiteurs arrivent avec le nom d&#x27;une œuvre. Ils arrivent avec un mur vide au-dessus du canapé et une couleur en tête. On entre donc dans le catalogue par la pièce, le format, le thème ou la couleur. Et les craintes habituelles de l&#x27;achat en ligne au Maroc trouvent leur réponse avant le premier produit.">Few visitors arrive knowing the name of a work. They arrive with an empty wall above a sofa, and a colour in mind. So the catalogue can be entered from the room, the format, the theme or the colour. The usual worries about buying online in Morocco are answered before the first product.</p>
+        <dl class="cst-facts">
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#users"/></svg><span data-en="For" data-fr="Pour">For</span></dt><dd data-en="People decorating their home" data-fr="Ceux qui décorent leur intérieur">People decorating their home</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#mouse-pointer-click"/></svg><span data-en="Main action" data-fr="Action principale">Main action</span></dt><dd data-en="Choose a painting, pay on delivery" data-fr="Choisir un tableau, payer à la livraison">Choose a painting, pay on delivery</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#sliders-horizontal"/></svg><span data-en="Browse by" data-fr="Navigation par">Browse by</span></dt><dd data-en="Theme, format, room, colour" data-fr="Thème, format, pièce, couleur">Theme, format, room, colour</dd></div>
+        </dl>
       </div>
     </div>
   </div>
+</section>
+
+<!-- ════ DESIGN DECISIONS ════ -->
+<section>
   <div class="container">
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(126deg,#1c1713,#3b2f24,#1c1713); border-radius:20px; width:932px; aspect-ratio:16/9; position:relative; max-width:100%;">
-        <img src="assets/images/projects/lepinceau/1.webp" width="932" height="640" alt="Lepinceau website" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block; border-radius:20px;" loading="lazy">
-        <a href="https://lepinceau.ma/" target="_blank" rel="noopener noreferrer"
-           class="cs-live-badge" aria-label="Visit live website">
-          <svg class="cs-live-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-            <defs>
-              <path id="cs-live-circle"
-                d="M 60,60 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
-            </defs>
-            <text class="cs-live-ring-text">
-              <textPath href="#cs-live-circle" startOffset="0%"
-                data-en="VISIT LIVE · VISIT LIVE · VISIT LIVE · "
-                data-fr="VOIR EN LIGNE · VOIR EN LIGNE · VOIR EN LIGNE · ">VISIT LIVE · VISIT LIVE · VISIT LIVE · </textPath>
-            </text>
-          </svg>
-          <span class="cs-live-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+    <div class="cst-moves">
+      <div class="cst-lead reveal">
+        <div class="cst-split">
+          <h3 data-en="Start from a mood" data-fr="Commencer par une ambiance">Start from a mood</h3>
+          <p data-en="Abstract, Islamic calligraphy, Morocco, new arrivals. Each collection opens with a furnished room and not a cut-out product, so the choice starts with &quot;that looks like my place&quot;." data-fr="Abstrait, calligraphie islamique, Maroc, nouveautés. Chaque collection s&#x27;ouvre sur une pièce meublée et non sur un produit détouré : le choix commence par « ça ressemble à chez moi ».">Abstract, Islamic calligraphy, Morocco, new arrivals. Each collection opens with a furnished room and not a cut-out product, so the choice starts with "that looks like my place".</p>
+        </div>
+        <div class="cst-shot"><img src="assets/images/projects/lepinceau/case/detail-1-1600.webp" srcset="assets/images/projects/lepinceau/case/detail-1-800.webp 800w, assets/images/projects/lepinceau/case/detail-1-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 1090px" width="1600" height="1000" alt="Collections shown as furnished rooms" data-en="Collections shown as furnished rooms" data-fr="Collections présentées dans des pièces meublées" loading="lazy" decoding="async"></div>
       </div>
+      <div class="cst-pair">
+        <div class="cst-card reveal">
+          <div class="cst-shot"><img src="assets/images/projects/lepinceau/case/detail-2-1600.webp" srcset="assets/images/projects/lepinceau/case/detail-2-800.webp 800w, assets/images/projects/lepinceau/case/detail-2-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 590px" width="1600" height="1000" alt="Bestseller cards with starting price and formats" data-en="Bestseller cards with starting price and formats" data-fr="Cartes bestsellers avec prix de départ et formats" loading="lazy" decoding="async"></div>
+          <h3 data-en="Every painting in its place" data-fr="Chaque tableau à sa place">Every painting in its place</h3>
+          <p data-en="The bestsellers hang above real furniture, which gives the scale at a glance. The starting price and the number of formats are written on the card, so there is no need to open ten pages." data-fr="Les meilleures ventes sont accrochées au-dessus de vrais meubles, ce qui donne l&#x27;échelle en un coup d&#x27;œil. Le prix de départ et le nombre de formats sont sur la carte : inutile d&#x27;ouvrir dix pages.">The bestsellers hang above real furniture, which gives the scale at a glance. The starting price and the number of formats are written on the card, so there is no need to open ten pages.</p>
+        </div>
+        <div class="cst-card reveal">
+          <div class="cst-shot"><img src="assets/images/projects/lepinceau/case/detail-3-1600.webp" srcset="assets/images/projects/lepinceau/case/detail-3-800.webp 800w, assets/images/projects/lepinceau/case/detail-3-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 590px" width="1600" height="1000" alt="Current offers with reduced prices" data-en="Current offers with reduced prices" data-fr="Offres du moment avec prix réduits" loading="lazy" decoding="async"></div>
+          <h3 data-en="Deals that keep their dignity" data-fr="Des promotions qui restent élégantes">Deals that keep their dignity</h3>
+          <p data-en="Discounts can make art look cheap. Here they keep the same quiet cards and the same photography, with only the price in red. The offer is clear and the painting still looks like a painting." data-fr="Les remises peuvent dévaloriser une œuvre. Ici, elles gardent les mêmes cartes sobres et les mêmes photos, avec seulement le prix en rouge. L&#x27;offre est claire et le tableau reste un tableau.">Discounts can make art look cheap. Here they keep the same quiet cards and the same photography, with only the price in red. The offer is clear and the painting still looks like a painting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ON THE PHONE ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Made for the evening scroll" data-fr="Fait pour défiler le soir">Made for the evening scroll</h2>
+      <p data-en="Payment on delivery, 2 to 4 day shipping and 14-day returns move across the first screen, so shoppers see them before they see a price." data-fr="Paiement à la réception, livraison en 2 à 4 jours et retours sous 14 jours défilent dès le premier écran, avant même le premier prix.">Payment on delivery, 2 to 4 day shipping and 14-day returns move across the first screen, so shoppers see them before they see a price.</p>
+    </div>
+    <div class="cst-wide reveal"><picture><source media="(max-width: 700px)" srcset="assets/images/projects/lepinceau/case/devices-m-800.webp 800w, assets/images/projects/lepinceau/case/devices-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/lepinceau/case/devices-1200.webp" srcset="assets/images/projects/lepinceau/case/devices-800.webp 800w, assets/images/projects/lepinceau/case/devices-1200.webp 1200w, assets/images/projects/lepinceau/case/devices-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1350" alt="Two phones showing the Lepinceau website, one on terracotta perforated metal and one on a dark fabric seat" data-en="Two phones showing the Lepinceau website, one on terracotta perforated metal and one on a dark fabric seat" data-fr="Deux téléphones affichant le site Lepinceau, l’un sur du métal perforé terre cuite, l’autre sur un siège en tissu sombre" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<!-- ════ TYPE AND COLOUR ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Type and colour" data-fr="Typographie et couleurs">Type and colour</h2>
+      <p data-en="The site behaves like a gallery wall: off-white, warm and quiet, with a compact sans serif that never competes with the art. The gold is the gold of a frame." data-fr="Le site se comporte comme un mur de galerie : blanc cassé, chaleureux et discret, avec une police compacte qui ne rivalise jamais avec les œuvres. Le doré est celui d&#x27;un cadre.">The site behaves like a gallery wall: off-white, warm and quiet, with a compact sans serif that never competes with the art. The gold is the gold of a frame.</p>
+    </div>
+    <div class="cst-type reveal">
+      <div class="cst-spec">
+        <p class="cst-spec-line" lang="fr" style="font-family:'Archivo',sans-serif;font-weight:600;letter-spacing:-.03em;text-transform:none;">Du pinceau à votre mur, partout au Maroc.</p>
+        <div class="cst-spec-names"><span style="font-family:'Archivo',sans-serif;font-weight:600">Archivo</span><span style="font-family:'Instrument Sans',sans-serif">Instrument Sans</span></div>
+      </div>
+      <ul class="cst-cols">
+        <li style="background:#221D18;color:#fff">#221D18</li>
+        <li style="background:#16304A;color:#fff">#16304A</li>
+        <li style="background:#C79B4A;color:#111">#C79B4A</li>
+        <li style="background:#EFE8DA;color:#111">#EFE8DA</li>
+        <li style="background:#F8F5F0;color:#111">#F8F5F0</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ════ FULL WEBSITE (whole-page captures, assets/images/projects/full) ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
+<section class="cst-full">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center;"
-        data-en="The Full Website" data-fr="Le Site Complet">The Full Website</h2>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <img src="assets/images/projects/full/lepinceau.webp"
-        srcset="assets/images/projects/full/lepinceau-800.webp 864w, assets/images/projects/full/lepinceau.webp 1400w"
-        sizes="(max-width: 980px) 92vw, 932px" width="1400" height="1750"
-        alt="Lepinceau: the full website, from top to bottom" loading="lazy" decoding="async"
-        style="display:block; width:100%; max-width:932px; height:auto; border-radius:20px;">
+    <div class="reveal">
+      <h2 data-en="The full website" data-fr="Le site complet">The full website</h2>
+      <img src="assets/images/projects/full/lepinceau.webp" srcset="assets/images/projects/full/lepinceau-800.webp 864w, assets/images/projects/full/lepinceau.webp 1400w" sizes="(max-width: 1080px) 92vw, 1000px" width="1400" height="1750" alt="Lepinceau: the full website, from top to bottom" data-en="Lepinceau: the full website, from top to bottom" data-fr="Lepinceau : le site complet, de haut en bas" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 01 — VISUAL DIRECTION ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;">Visual Direction &amp; Brand Identity</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p>Paintings sell when customers can picture them on their own wall. The store uses a light, warm background and a restrained type system so the artwork stays the focus, and shows each piece staged in a real interior.</p>
-        <p style="margin-top:16px;">Collections such as abstract art, Islamic calligraphy and Moroccan culture are presented as large visual entries, which gives the home page the feel of a gallery rather than a generic product list.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#1c1713,#3b2f24,#1c1713); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/lepinceau/2.webp" width="932" height="632" alt="Lepinceau" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ SECTION 02 — CONVERSION LAYOUT ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="glow-circle glow-c" style="opacity:0.08;"></div>
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;">Catalogue &amp; Conversion Layout</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p>Customers can browse by theme, format (square, vertical, triptych, horizontal), interior type and colour, or jump straight to bestsellers, new arrivals and flash sales. Each product card shows a starting price and the number of available formats.</p>
-        <p style="margin-top:16px;">Trust is handled up front: a banner states the 14-day return policy, cash on delivery and 2 to 4 day delivery across Morocco, and a WhatsApp button stays available on every page. The store is in French, the language of its buyers.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#1c1713,#3b2f24,#1c1713); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/lepinceau/3.webp" width="932" height="641" alt="Lepinceau" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ════ MID CTA ════ -->
 <section class="cs-mid-cta">
-  <div class="glow-circle glow-c" style="opacity:0.09;"></div>
   <div class="container">
     <div class="reveal">
-      <p class="cs-mid-cta-eyebrow" data-en="Ready to grow?" data-fr="Prêt à grandir ?">Ready to grow?</p>
-      <h2 class="cs-mid-cta-title" data-en="Need a website like this?" data-fr="Besoin d'un site comme celui-ci ?">Need a website like this?</h2>
-      <p class="cs-mid-cta-sub" data-en="We build fast, conversion-focused websites for growing businesses. Let's talk about yours." data-fr="Nous créons des sites rapides et orientés conversion pour les entreprises en croissance. Parlons du vôtre.">We build fast, conversion-focused websites for growing businesses. Let's talk about yours.</p>
-      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" data-en="Book a free call →" data-fr="Réserver un appel gratuit →">Book a free call →</a>
+      <h2 class="cs-mid-cta-title" data-en="Do you sell something people need to see?" data-fr="Vous vendez un produit qu&#x27;il faut voir ?">Do you sell something people need to see?</h2>
+      <p class="cs-mid-cta-sub" data-en="We build online stores that show the product where it will live. Tell us what you make." data-fr="Nous créons des boutiques qui montrent le produit là où il vivra. Dites-⁠nous ce que vous fabriquez.">We build online stores that show the product where it will live. Tell us what you make.</p>
+      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg><span data-en="Message us on WhatsApp" data-fr="Écrivez-nous sur WhatsApp">Message us on WhatsApp</span></a>
+      <br>
+      <a href="/contact#cal-embed" class="cs-mid-cta-secondary"><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span data-en="Or book a free 15-minute call" data-fr="Ou réservez un appel gratuit de 15 minutes">Or book a free 15-minute call</span></a>
     </div>
   </div>
 </section>
@@ -1172,57 +1186,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cs-other">
   <div class="container">
     <div class="cs-other-header reveal">
-      <h2 class="cs-other-title" data-en="Other Projects" data-fr="Autres Projets">Other Projects</h2>
+      <h2 class="cs-other-title" data-en="More projects" data-fr="D'autres projets">More projects</h2>
     </div>
     <div class="cs-proj-grid">
-      <a href="/agadir-transfer" class="cs-proj-card reveal">
+      <a href="/checoffee" class="cs-proj-card reveal">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/projects/agadir-transfer/1.webp" width="932" height="640" alt="Agadir Transfer" loading="lazy">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/agadir-transfer/2.webp" width="932" height="641" alt="Agadir Transfer project preview" data-en="Agadir Transfer project preview" data-fr="Aperçu du projet Agadir Transfer" loading="lazy">
+          <img src="assets/images/projects/checoffee/case/hero-800.webp" width="800" height="500" alt="Checoffee" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/checoffee/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Transport · Booking" data-fr="Transport · Réservation">Transport · Booking</div>
-            <div class="cs-proj-card-name">Agadir Transfer</div>
-            <div class="cs-proj-card-sub" data-en="A clearer presentation of the offer" data-fr="Meilleure présentation de l'offre">A clearer presentation of the offer</div>
+            <div class="cs-proj-card-cat" data-en="Coffee · Roastery" data-fr="Café · Torréfaction">Coffee · Roastery</div>
+            <div class="cs-proj-card-name">Checoffee</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
-      <a href="/digiseo" class="cs-proj-card reveal" style="transition-delay:.08s">
+      <a href="/cafea" class="cs-proj-card reveal" style="transition-delay:.08s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/projects/digiseo/1.webp" width="932" height="640" alt="Digiseo" loading="lazy">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/digiseo/2.webp" width="932" height="641" alt="Digiseo project preview" data-en="Digiseo project preview" data-fr="Aperçu du projet Digiseo" loading="lazy">
+          <img src="assets/images/projects/cafea/case/hero-800.webp" width="800" height="500" alt="Caféa" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/cafea/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="SEO · Digital Marketing" data-fr="SEO · Marketing Digital">SEO · Digital Marketing</div>
-            <div class="cs-proj-card-name">Digiseo</div>
-            <div class="cs-proj-card-sub" data-en="A smoother experience that converts" data-fr="Expérience plus fluide pour convertir">A smoother experience that converts</div>
+            <div class="cs-proj-card-cat" data-en="Coffee · Import" data-fr="Café · Import">Coffee · Import</div>
+            <div class="cs-proj-card-name">Caféa</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
-      <a href="/adventure-keys" class="cs-proj-card reveal" style="transition-delay:.16s">
+      <a href="/el-majdoub" class="cs-proj-card reveal" style="transition-delay:.16s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/projects/adventue-keys/1.webp" width="932" height="640" alt="Adventure Keys" loading="lazy">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/adventue-keys/2.webp" width="932" height="640" alt="Adventure Keys project preview" data-en="Adventure Keys project preview" data-fr="Aperçu du projet Adventure Keys" loading="lazy">
+          <img src="assets/images/projects/el-majdoub/case/hero-800.webp" width="800" height="500" alt="El Majdoub Immobilier" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/el-majdoub/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Travel · Tourism" data-fr="Voyage · Tourisme">Travel · Tourism</div>
-            <div class="cs-proj-card-name">Adventure Keys</div>
-            <div class="cs-proj-card-sub" data-en="A clearer, more credible website" data-fr="Site vitrine plus clair et plus crédible">A clearer, more credible website</div>
+            <div class="cs-proj-card-cat" data-en="Real estate · Agadir" data-fr="Immobilier · Agadir">Real estate · Agadir</div>
+            <div class="cs-proj-card-name">El Majdoub Immobilier</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span>See it live</span>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>

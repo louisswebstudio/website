@@ -32,7 +32,7 @@
       data-en="Case study: the website for La Manufacture du Métal, a steel structure and industrial building company, with its trades, project pages and brochure."
       data-fr="Étude de cas : le site de La Manufacture du Métal, structures métalliques et bâtiments industriels, avec ses métiers, ses réalisations et sa brochure."
       content="Case study: the website for La Manufacture du Métal, a steel structure and industrial building company, with its trades, project pages and brochure.">
-<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/la-manufacture-du-metal/1.webp">
+<meta property="og:image" content="https://www.louisswebstudio.com/assets/images/projects/la-manufacture-du-metal/case/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title"
       data-en="Steel Construction Website: Case Study | Louiss Web Studio"
@@ -42,7 +42,7 @@
       data-en="Case study: the website for La Manufacture du Métal, a steel structure and industrial building company, with its trades, project pages and brochure."
       data-fr="Étude de cas : le site de La Manufacture du Métal, structures métalliques et bâtiments industriels, avec ses métiers, ses réalisations et sa brochure."
       content="Case study: the website for La Manufacture du Métal, a steel structure and industrial building company, with its trades, project pages and brochure.">
-<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/la-manufacture-du-metal/1.webp">
+<meta name="twitter:image" content="https://www.louisswebstudio.com/assets/images/projects/la-manufacture-du-metal/case/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Fonts load non-blocking (media="print" → activated by assets/fonts.js). -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" data-async-font>
@@ -53,6 +53,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap" rel="stylesheet">
 </noscript>
+<!-- The client's own typefaces, for the type specimen -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Lato&amp;display=swap" rel="stylesheet" media="print" data-async-font>
 <script defer src="assets/fonts.js"></script>
 
 <style>
@@ -771,6 +773,8 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
 <!-- Light mode. Every rule is scoped to html[data-theme="light"], so the dark
      theme is untouched. See assets/theme-init.js. -->
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/case-header.css">
+<link rel="stylesheet" href="assets/case-study.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -835,7 +839,7 @@ html[dir="rtl"] .footer-cities-links { flex-direction: row-reverse; }
   "name": "La Manufacture du Métal, Web Design & Project Portfolio",
   "description": "Case study: the website for La Manufacture du Métal, a steel structure and industrial building company, with its trades, project pages and brochure.",
   "url": "https://www.louisswebstudio.com/la-manufacture-du-metal",
-  "image": "https://www.louisswebstudio.com/assets/images/projects/la-manufacture-du-metal/1.webp",
+  "image": "https://www.louisswebstudio.com/assets/images/projects/la-manufacture-du-metal/case/og.jpg",
   "creator": {
     "@type": "Organization",
     "@id": "https://www.louisswebstudio.com/#business",
@@ -1050,120 +1054,130 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ════ HERO ════ -->
-<section class="cs-hero">
-  <div class="glow-circle glow-tl" style="opacity:0.12;"></div>
+<section class="cs-hero cs-head">
   <div class="container">
-    <h1 class="cs-hero-title reveal" style="text-wrap:balance;"
-      data-en="La Manufacture du Métal, Web Design<br>&amp; Project Portfolio"
-      data-fr="La Manufacture du Métal, Design Web<br>&amp; Portfolio de Réalisations">La Manufacture du Métal, Web Design<br>&amp; Project Portfolio</h1>
-    <p class="cs-hero-sub reveal" data-en="Corporate website for a company that designs, makes and assembles steel structures and industrial buildings. It presents the trades, the sectors and the projects in a clear order." data-fr="Site corporate d'une entreprise qui conçoit, fabrique et monte des structures métalliques et des bâtiments industriels. Il présente les métiers, les secteurs et les réalisations dans un ordre clair.">Corporate website for a company that designs, makes and assembles steel structures and industrial buildings. It presents the trades, the sectors and the projects in a clear order.</p>
-    <div class="cs-meta-bar reveal" style="padding:25px 0; justify-content:center; gap:48px;">
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Client" data-fr="Client">Client</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">La Manufacture du Métal</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Year" data-fr="Année">Year</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;">2026</span>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:4px; align-items:center;">
-        <span style="font-size:10px; font-weight:700; letter-spacing:1.4px; color:#737373; text-transform:uppercase;" data-en="Scope" data-fr="Mission">Scope</span>
-        <span class="cs-meta-value" style="font-size:20px; font-weight:600;" data-en="Web Design · Corporate" data-fr="Design Web · Corporate">Web Design · Corporate</span>
+    <div class="cs-head-in">
+      <a class="cs-head-back" href="/projects"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="All projects" data-fr="Tous les projets">All projects</span></a>
+      <!-- data-weight-hover keeps the letter-thinning cursor effect off this title -->
+      <h1 class="cs-hero-title cs-head-title" data-weight-hover="off"><span class="cs-head-name" style="--n:23">La Manufacture du Métal</span> <span class="cs-head-what" data-en="Web design &amp; project portfolio" data-fr="Design web &amp; portfolio de réalisations">Web design &amp; project portfolio</span></h1>
+      <p class="cs-hero-sub" data-en="A company that designs, makes and assembles steel buildings. Its clients sign for whole factories, so the website is built like a proof file." data-fr="Une entreprise qui conçoit, fabrique et monte des bâtiments en acier. Ses clients signent pour des usines entières : le site est construit comme un dossier de preuves.">A company that designs, makes and assembles steel buildings. Its clients sign for whole factories, so the website is built like a proof file.</p>
+      <a class="cs-head-live" href="https://www.lamanufacturedumetal.ma/" target="_blank" rel="noopener noreferrer">
+        <span class="cs-head-live-label" data-en="View live website" data-fr="Voir le site en ligne">View live website</span>
+        <span class="cs-head-live-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <dl class="cs-head-facts">
+      <div><dt data-en="Scope" data-fr="Mission">Scope</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#pen-tool"/></svg><span data-en="Web Design · Corporate" data-fr="Design Web · Corporate">Web Design · Corporate</span></dd></div>
+      <div><dt data-en="Year" data-fr="Année">Year</dt><dd><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span>2026</span></dd></div>
+    </dl>
+    <div class="cs-head-shot" style="background:#d9dadb;">
+      <picture><source media="(max-width: 700px)" srcset="assets/images/projects/la-manufacture-du-metal/case/hero-m-800.webp 800w, assets/images/projects/la-manufacture-du-metal/case/hero-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/la-manufacture-du-metal/case/hero-1200.webp" srcset="assets/images/projects/la-manufacture-du-metal/case/hero-800.webp 800w, assets/images/projects/la-manufacture-du-metal/case/hero-1200.webp 1200w, assets/images/projects/la-manufacture-du-metal/case/hero-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1500" alt="La Manufacture du Métal website home page" data-en="La Manufacture du Métal website home page" data-fr="Page d'accueil du site La Manufacture du Métal" fetchpriority="high"></picture>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CASE STUDY BODY (styles: assets/case-study.css) ════ -->
+<main class="cst" style="--p:#d9dadb;--bg:#0d0e10;--fg:#ffffff;">
+
+<!-- ════ THE IDEA ════ -->
+<section class="cst-brief">
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Nobody buys a factory from a slogan." data-fr="Personne n&#x27;achète une usine sur un slogan.">Nobody buys a factory from a slogan.</h2>
+      <div>
+        <p data-en="The person visiting this site is comparing contractors, and will have to defend the choice in a meeting. They need evidence: which industries, which buildings, which clients. So the main button on every screen is not &quot;Contact us&quot;. It is &quot;See our projects&quot;, because that is what they came to check." data-fr="Le visiteur de ce site compare des entreprises, et devra défendre son choix en réunion. Il lui faut des preuves : quels secteurs, quels bâtiments, quels clients. Le bouton principal n&#x27;est donc pas « Contactez-nous » mais « Voir nos réalisations », parce que c&#x27;est ce qu&#x27;il est venu vérifier.">The person visiting this site is comparing contractors, and will have to defend the choice in a meeting. They need evidence: which industries, which buildings, which clients. So the main button on every screen is not "Contact us". It is "See our projects", because that is what they came to check.</p>
+        <dl class="cst-facts">
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#users"/></svg><span data-en="For" data-fr="Pour">For</span></dt><dd data-en="Industrial project owners" data-fr="Les maîtres d&#x27;ouvrage industriels">Industrial project owners</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#mouse-pointer-click"/></svg><span data-en="Main action" data-fr="Action principale">Main action</span></dt><dd data-en="See the projects" data-fr="Voir les réalisations">See the projects</dd></div>
+          <div><dt><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#map-pin"/></svg><span data-en="Area" data-fr="Zone">Area</span></dt><dd data-en="Morocco and West Africa" data-fr="Maroc et Afrique de l&#x27;Ouest">Morocco and West Africa</dd></div>
+        </dl>
       </div>
     </div>
   </div>
+</section>
+
+<!-- ════ DESIGN DECISIONS ════ -->
+<section>
   <div class="container">
-    <div class="reveal" style="display:flex; justify-content:center; margin-top:52px;">
-      <div style="background:linear-gradient(126deg,#14181d,#6d1220,#14181d); border-radius:20px; width:932px; aspect-ratio:16/9; position:relative; max-width:100%;">
-        <img src="assets/images/projects/la-manufacture-du-metal/1.webp" width="1398" height="786" alt="La Manufacture du Métal website: home page" data-en="La Manufacture du Métal website: home page" data-fr="Site La Manufacture du Métal : page d'accueil" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block; border-radius:20px;" loading="lazy">
-        <a href="https://www.lamanufacturedumetal.ma/" target="_blank" rel="noopener noreferrer"
-           class="cs-live-badge" aria-label="Visit live website">
-          <svg class="cs-live-ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
-            <defs>
-              <path id="cs-live-circle"
-                d="M 60,60 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/>
-            </defs>
-            <text class="cs-live-ring-text">
-              <textPath href="#cs-live-circle" startOffset="0%"
-                data-en="VISIT LIVE · VISIT LIVE · VISIT LIVE · "
-                data-fr="VOIR EN LIGNE · VOIR EN LIGNE · VOIR EN LIGNE · ">VISIT LIVE · VISIT LIVE · VISIT LIVE · </textPath>
-            </text>
-          </svg>
-          <span class="cs-live-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </a>
+    <div class="cst-moves">
+      <div class="cst-lead reveal">
+        <div class="cst-split">
+          <h3 data-en="Find your own industry first" data-fr="Trouver d&#x27;abord son propre secteur">Find your own industry first</h3>
+          <p data-en="A car parts maker wants to see car parts plants. The sectors are laid out like a table, seven lines from automotive to public buildings, each with client names and the number of projects." data-fr="Un équipementier automobile veut voir des usines automobiles. Les secteurs sont présentés comme un tableau, sept lignes de l&#x27;automobile aux équipements publics, avec les noms des clients et le nombre de projets.">A car parts maker wants to see car parts plants. The sectors are laid out like a table, seven lines from automotive to public buildings, each with client names and the number of projects.</p>
+        </div>
+        <div class="cst-shot"><img src="assets/images/projects/la-manufacture-du-metal/case/detail-1-1600.webp" srcset="assets/images/projects/la-manufacture-du-metal/case/detail-1-800.webp 800w, assets/images/projects/la-manufacture-du-metal/case/detail-1-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 1090px" width="1600" height="1000" alt="Sector list with client names and project counts" data-en="Sector list with client names and project counts" data-fr="Liste des secteurs avec clients et nombre de projets" loading="lazy" decoding="async"></div>
       </div>
+      <div class="cst-pair">
+        <div class="cst-card reveal">
+          <div class="cst-shot"><img src="assets/images/projects/la-manufacture-du-metal/case/detail-2-1600.webp" srcset="assets/images/projects/la-manufacture-du-metal/case/detail-2-800.webp 800w, assets/images/projects/la-manufacture-du-metal/case/detail-2-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 590px" width="1600" height="1000" alt="Three trades: steel structure, building envelope and floors" data-en="Three trades: steel structure, building envelope and floors" data-fr="Trois métiers : structure, enveloppe et planchers" loading="lazy" decoding="async"></div>
+          <h3 data-en="A technical offer in three words" data-fr="Une offre technique en trois mots">A technical offer in three words</h3>
+          <p data-en="Structure, envelope, floors. Everything the company makes fits in one of three columns, each with a single large photo. The detail is one click away for the engineers who want it." data-fr="Structure, enveloppe, planchers. Tout ce que fabrique l&#x27;entreprise tient dans trois colonnes, avec une seule grande photo chacune. Le détail est à un clic pour les ingénieurs.">Structure, envelope, floors. Everything the company makes fits in one of three columns, each with a single large photo. The detail is one click away for the engineers who want it.</p>
+        </div>
+        <div class="cst-card reveal">
+          <div class="cst-shot"><img src="assets/images/projects/la-manufacture-du-metal/case/detail-3-1600.webp" srcset="assets/images/projects/la-manufacture-du-metal/case/detail-3-800.webp 800w, assets/images/projects/la-manufacture-du-metal/case/detail-3-1600.webp 1600w" sizes="(max-width: 1000px) 90vw, 590px" width="1600" height="1000" alt="Online brochure section with a 3D book cover" data-en="Online brochure section with a 3D book cover" data-fr="Section brochure en ligne avec couverture en 3D" loading="lazy" decoding="async"></div>
+          <h3 data-en="A brochure made to be forwarded" data-fr="Une brochure faite pour être transmise">A brochure made to be forwarded</h3>
+          <p data-en="The decision is rarely made by one person. The 34-page brochure opens in the browser, so a project manager can send a single link to the rest of the team." data-fr="La décision est rarement prise par une seule personne. La brochure de 34 pages s&#x27;ouvre dans le navigateur : un chef de projet peut envoyer un simple lien au reste de l&#x27;équipe.">The decision is rarely made by one person. The 34-page brochure opens in the browser, so a project manager can send a single link to the rest of the team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ON THE PHONE ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Readable from a building site" data-fr="Lisible depuis un chantier">Readable from a building site</h2>
+      <p data-en="Large titles, strong contrast and one red button per screen. The site stays clear on a phone held in daylight." data-fr="De grands titres, un fort contraste et un seul bouton rouge par écran. Le site reste clair sur un téléphone tenu en plein jour.">Large titles, strong contrast and one red button per screen. The site stays clear on a phone held in daylight.</p>
+    </div>
+    <div class="cst-wide reveal"><picture><source media="(max-width: 700px)" srcset="assets/images/projects/la-manufacture-du-metal/case/devices-m-800.webp 800w, assets/images/projects/la-manufacture-du-metal/case/devices-m-1200.webp 1200w" sizes="100vw" width="1200" height="960"><img src="assets/images/projects/la-manufacture-du-metal/case/devices-1200.webp" srcset="assets/images/projects/la-manufacture-du-metal/case/devices-800.webp 800w, assets/images/projects/la-manufacture-du-metal/case/devices-1200.webp 1200w, assets/images/projects/la-manufacture-du-metal/case/devices-2400.webp 2400w" sizes="(max-width: 700px) 100vw, (max-width: 1400px) 92vw, 1240px" width="2400" height="1350" alt="Two phones showing the La Manufacture du Métal website, one on red perforated metal and one on a dark fabric seat" data-en="Two phones showing the La Manufacture du Métal website, one on red perforated metal and one on a dark fabric seat" data-fr="Deux téléphones affichant le site La Manufacture du Métal, l’un sur du métal perforé rouge, l’autre sur un siège en tissu sombre" loading="lazy" decoding="async"></picture></div>
+  </div>
+</section>
+
+<!-- ════ TYPE AND COLOUR ════ -->
+<section>
+  <div class="container">
+    <div class="cst-split reveal">
+      <h2 data-en="Type and colour" data-fr="Typographie et couleurs">Type and colour</h2>
+      <p data-en="Bold capitals as square as the steel itself. Black, white and grey do the work, and red appears only where you can click or where a word has to land." data-fr="Des capitales aussi carrées que l&#x27;acier. Le noir, le blanc et le gris font le travail, et le rouge n&#x27;apparaît que là où l&#x27;on clique ou quand un mot doit marquer.">Bold capitals as square as the steel itself. Black, white and grey do the work, and red appears only where you can click or where a word has to land.</p>
+    </div>
+    <div class="cst-type reveal">
+      <div class="cst-spec">
+        <p class="cst-spec-line" lang="fr" style="font-family:'Poppins',sans-serif;font-weight:600;letter-spacing:-.01em;text-transform:uppercase;">Nous façonnons l'acier. Nous livrons le bâtiment.</p>
+        <div class="cst-spec-names"><span style="font-family:'Poppins',sans-serif;font-weight:600">Poppins</span><span style="font-family:'Lato',sans-serif">Lato</span></div>
+      </div>
+      <ul class="cst-cols">
+        <li style="background:#0D0E10;color:#fff">#0D0E10</li>
+        <li style="background:#1C1C1E;color:#fff">#1C1C1E</li>
+        <li style="background:#D3122F;color:#fff">#D3122F</li>
+        <li style="background:#F4F4F2;color:#111">#F4F4F2</li>
+        <li style="background:#FFFFFF;color:#111">#FFFFFF</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- ════ FULL WEBSITE (whole-page captures, assets/images/projects/full) ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
+<section class="cst-full">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center;"
-        data-en="The Full Website" data-fr="Le Site Complet">The Full Website</h2>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <img src="assets/images/projects/full/metal.webp"
-        srcset="assets/images/projects/full/metal-800.webp 864w, assets/images/projects/full/metal.webp 1400w"
-        sizes="(max-width: 980px) 92vw, 932px" width="1400" height="1750"
-        alt="La Manufacture du Métal: the full website, from top to bottom" loading="lazy" decoding="async"
-        style="display:block; width:100%; max-width:932px; height:auto; border-radius:20px;">
+    <div class="reveal">
+      <h2 data-en="The full website" data-fr="Le site complet">The full website</h2>
+      <img src="assets/images/projects/full/metal.webp" srcset="assets/images/projects/full/metal-800.webp 864w, assets/images/projects/full/metal.webp 1400w" sizes="(max-width: 1080px) 92vw, 1000px" width="1400" height="1750" alt="La Manufacture du Métal: the full website, from top to bottom" data-en="La Manufacture du Métal: the full website, from top to bottom" data-fr="La Manufacture du Métal : le site complet, de haut en bas" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
 
-<!-- ════ SECTION 01 — VISUAL DIRECTION ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;" data-en="Visual Direction" data-fr="Direction Visuelle">Visual Direction</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p data-en="The look is solid and direct: steel greys, a strong red and heavy capital letters. Construction site photography fills the first screen, so visitors see the real work before reading a word." data-fr="Le style est solide et direct : gris acier, rouge franc et grandes capitales. Les photos de chantier occupent le premier écran, pour montrer le vrai travail avant même de lire un mot.">The look is solid and direct: steel greys, a strong red and heavy capital letters. Construction site photography fills the first screen, so visitors see the real work before reading a word.</p>
-        <p style="margin-top:16px;" data-en="The offer is reduced to three trades, structure, envelope and floors, each with one large image and a short text. A complex technical business becomes easy to understand." data-fr="L'offre est résumée en trois métiers, structure, enveloppe et planchers, chacun avec une grande image et un texte court. Un métier technique et complexe devient facile à comprendre.">The offer is reduced to three trades, structure, envelope and floors, each with one large image and a short text. A complex technical business becomes easy to understand.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#14181d,#6d1220,#14181d); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/la-manufacture-du-metal/2.webp" width="1398" height="786" alt="La Manufacture du Métal website: visual direction" data-en="La Manufacture du Métal website: visual direction" data-fr="Site La Manufacture du Métal : direction visuelle" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════ SECTION 02 — CONVERSION LAYOUT ════ -->
-<section class="cs-section" style="padding-top:80px; padding-bottom:80px;">
-  <div class="glow-circle glow-c" style="opacity:0.08;"></div>
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:52px;">
-      <h2 style="font-family:'Satoshi','Inter',sans-serif; font-weight:700; color:#fff; letter-spacing:-1px; text-align:center; margin-bottom:20px;" data-en="Built Around the Projects" data-fr="Construit Autour des Réalisations">Built Around the Projects</h2>
-      <div style="color:#A3A3A3; font-size:16px; line-height:1.85; max-width:748px; margin:0 auto; text-align:center;">
-        <p data-en="Industrial clients want proof before they call. Reference projects have their own pages, and the home page groups the work by sector, from automotive to public buildings." data-fr="Les clients industriels veulent des preuves avant d'appeler. Les projets de référence ont leur propre page, et l'accueil regroupe les travaux par secteur, de l'automobile aux équipements publics.">Industrial clients want proof before they call. Reference projects have their own pages, and the home page groups the work by sector, from automotive to public buildings.</p>
-        <p style="margin-top:16px;" data-en="A 34-page brochure can be read online, which gives sales teams one document to share. The main button leads to the projects, and the contact form stays short." data-fr="Une brochure de 34 pages se consulte en ligne : un seul document à partager pour les équipes commerciales. Le bouton principal mène aux réalisations, et le formulaire de contact reste court.">A 34-page brochure can be read online, which gives sales teams one document to share. The main button leads to the projects, and the contact form stays short.</p>
-      </div>
-    </div>
-    <div class="reveal" style="display:flex; justify-content:center;">
-      <div style="background:linear-gradient(126deg,#14181d,#6d1220,#14181d); border-radius:20px; width:932px; aspect-ratio:16/9; overflow:hidden; position:relative; max-width:100%;">
-        <img src="assets/images/projects/la-manufacture-du-metal/3.webp" width="1398" height="786" alt="La Manufacture du Métal website: built around the projects" data-en="La Manufacture du Métal website: built around the projects" data-fr="Site La Manufacture du Métal : construit autour des réalisations" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ════ MID CTA ════ -->
 <section class="cs-mid-cta">
-  <div class="glow-circle glow-c" style="opacity:0.09;"></div>
   <div class="container">
     <div class="reveal">
-      <p class="cs-mid-cta-eyebrow" data-en="Ready to grow?" data-fr="Prêt à grandir ?">Ready to grow?</p>
-      <h2 class="cs-mid-cta-title" data-en="Need a website like this?" data-fr="Besoin d'un site comme celui-ci ?">Need a website like this?</h2>
-      <p class="cs-mid-cta-sub" data-en="We build fast, conversion-focused websites for growing businesses. Let's talk about yours." data-fr="Nous créons des sites rapides et orientés conversion pour les entreprises en croissance. Parlons du vôtre.">We build fast, conversion-focused websites for growing businesses. Let's talk about yours.</p>
-      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" data-en="Book a free call →" data-fr="Réserver un appel gratuit →">Book a free call →</a>
+      <h2 class="cs-mid-cta-title" data-en="Does your work speak better than you do?" data-fr="Vos réalisations parlent mieux que vous ?">Does your work speak better than you do?</h2>
+      <p class="cs-mid-cta-sub" data-en="Send us your best projects. We will turn them into the proof your next client is looking for." data-fr="Envoyez-nous vos meilleurs projets. Nous en ferons la preuve que cherche votre prochain client.">Send us your best projects. We will turn them into the proof your next client is looking for.</p>
+      <a href="https://wa.me/212716490397?text=Hi%2C%20I%20want%20to%20start%20a%20project." data-wa-type="casestudy" class="cs-mid-cta-btn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.114.553 4.1 1.519 5.832L0 24l6.335-1.493A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.002-1.37l-.359-.214-3.72.876.893-3.619-.234-.372A9.818 9.818 0 1112 21.818z"/></svg><span data-en="Message us on WhatsApp" data-fr="Écrivez-nous sur WhatsApp">Message us on WhatsApp</span></a>
+      <br>
+      <a href="/contact#cal-embed" class="cs-mid-cta-secondary"><svg class="cst-fi" width="24" height="24" aria-hidden="true" focusable="false"><use href="assets/case-icons.svg#calendar"/></svg><span data-en="Or book a free 15-minute call" data-fr="Ou réservez un appel gratuit de 15 minutes">Or book a free 15-minute call</span></a>
     </div>
   </div>
 </section>
@@ -1172,13 +1186,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cs-other">
   <div class="container">
     <div class="cs-other-header reveal">
-      <h2 class="cs-other-title" data-en="Other Projects" data-fr="Autres Projets">Other Projects</h2>
+      <h2 class="cs-other-title" data-en="More projects" data-fr="D'autres projets">More projects</h2>
     </div>
     <div class="cs-proj-grid">
-      <a href="/cafea" class="cs-proj-card reveal">
+      <a href="/supreme-toiture" class="cs-proj-card reveal">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/cafea-640.webp" width="640" height="500" alt="Caféa" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/cafea/2.webp" width="1398" height="786" alt="Caféa project preview" data-en="Caféa project preview" data-fr="Aperçu du projet Caféa" loading="lazy">
+          <img src="assets/images/projects/supreme-toiture/case/hero-800.webp" width="800" height="500" alt="Supreme Toiture" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/supreme-toiture/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="cs-proj-card-info">
+          <div>
+            <div class="cs-proj-card-cat" data-en="Roofing · Brussels" data-fr="Toiture · Bruxelles">Roofing · Brussels</div>
+            <div class="cs-proj-card-name">Supreme Toiture</div>
+          </div>
+          <div class="cs-proj-card-btn">
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span data-en="View project" data-fr="Voir le projet">View project</span>
+          </div>
+        </div>
+      </a>
+      <a href="/cafea" class="cs-proj-card reveal" style="transition-delay:.08s">
+        <div class="cs-proj-card-img">
+          <img src="assets/images/projects/cafea/case/hero-800.webp" width="800" height="500" alt="Caféa" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/cafea/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
@@ -1186,39 +1216,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="cs-proj-card-name">Caféa</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
       </a>
-      <a href="/immobilier-respect" class="cs-proj-card reveal" style="transition-delay:.08s">
+      <a href="/immobilier-respect" class="cs-proj-card reveal" style="transition-delay:.16s">
         <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/respect-640.webp" width="640" height="500" alt="Immobilier Respect" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/immobilier-respect/2.webp" width="1398" height="786" alt="Immobilier Respect project preview" data-en="Immobilier Respect project preview" data-fr="Aperçu du projet Immobilier Respect" loading="lazy">
+          <img src="assets/images/projects/immobilier-respect/case/hero-800.webp" width="800" height="500" alt="Immobilier Respect" loading="lazy" decoding="async">
+          <img class="cs-proj-hover-img" src="assets/images/projects/immobilier-respect/case/devices-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
         </div>
         <div class="cs-proj-card-info">
           <div>
-            <div class="cs-proj-card-cat" data-en="Real Estate · Listings" data-fr="Immobilier · Annonces">Real Estate · Listings</div>
+            <div class="cs-proj-card-cat" data-en="Real estate · Northern Morocco" data-fr="Immobilier · Nord du Maroc">Real estate · Northern Morocco</div>
             <div class="cs-proj-card-name">Immobilier Respect</div>
           </div>
           <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span data-en="View project" data-fr="Voir le projet">View project</span>
-          </div>
-        </div>
-      </a>
-      <a href="/checoffee" class="cs-proj-card reveal" style="transition-delay:.16s">
-        <div class="cs-proj-card-img">
-          <img src="./assets/images/covers/checoffee-640.webp" width="640" height="500" alt="Checoffee" loading="lazy" style="width:100%;height:100%;left:0;top:0;object-fit:cover;">
-          <img class="cs-proj-hover-img" src="./assets/images/projects/checoffee/2.webp" width="1398" height="786" alt="Checoffee project preview" data-en="Checoffee project preview" data-fr="Aperçu du projet Checoffee" loading="lazy">
-        </div>
-        <div class="cs-proj-card-info">
-          <div>
-            <div class="cs-proj-card-cat" data-en="Coffee · Roastery" data-fr="Café · Torréfaction">Coffee · Roastery</div>
-            <div class="cs-proj-card-name">Checoffee</div>
-          </div>
-          <div class="cs-proj-card-btn">
-            <svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 20 20" fill="none" width="20" height="20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span data-en="View project" data-fr="Voir le projet">View project</span>
           </div>
         </div>
