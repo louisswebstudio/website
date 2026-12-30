@@ -45,3 +45,69 @@ html[data-theme="light"] .cs-head { --ch-text: #0a0a0a; --ch-soft: #575757; }
   /* --n is the number of letters in the name: long names shrink to stay on one line */
   .cs-head-name { font-size: clamp(22px, calc((100vw - 40px) / (var(--n) * .53)), 44px); }
 }
+
+/* ─── New page top (.cs-top): centred title, description and live button,
+   then the project facts in large type, above the picture ─── */
+.cs-top { --ct-text: #fff; --ct-soft: #a3a3a3; --ct-line: rgba(255,255,255,.16); --ct-btn: #fff; --ct-on: #0a0a0a; font-family: 'Satoshi', 'Inter', sans-serif; }
+html[data-theme="light"] .cs-top { --ct-text: #0a0a0a; --ct-soft: #5c5c5c; --ct-line: rgba(10,10,10,.14); --ct-btn: #0a0a0a; --ct-on: #fff; }
+.ct-in, .ct-facts, .ct-pic { max-width: 1240px; margin-inline: auto; }
+
+.cs-top .ct-crumbs { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 10px; padding: 0; background: none; font-size: 16px; line-height: 1.5; color: var(--ct-soft); pointer-events: auto; }
+.ct-crumbs a { color: inherit; text-decoration: none; transition: color .18s; }
+.ct-crumbs a:hover, .ct-crumbs [aria-current] { color: var(--ct-text); }
+.ct-crumbs i { font-style: normal; }
+
+/* The span restyles the text because theme.css forces condensed capitals on every h1 */
+.cs-top .ct-title { margin: 18px 0 0; text-align: center; color: var(--ct-text); }
+.ct-title span { display: block; font-family: 'Satoshi', 'Inter', sans-serif; font-size: clamp(56px, 6.8vw, 96px); font-weight: 700; font-stretch: 100%; line-height: 1.02; letter-spacing: -.045em; text-transform: none; text-wrap: balance; }
+
+.ct-row { display: flex; flex-direction: column; align-items: center; gap: 32px; margin-top: 22px; }
+.cs-top .ct-sub { max-width: 36em; margin: 0; font-family: inherit; font-size: 21px; font-weight: 400; line-height: 1.5; text-align: center; color: var(--ct-soft); text-wrap: balance; }
+
+.ct-live { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; min-height: 60px; padding: 0 28px 0 26px; border-radius: 9999px; background: var(--ct-btn); color: var(--ct-on); font-size: 20px; line-height: 1.2; white-space: nowrap; text-decoration: none; box-shadow: 0 10px 28px rgba(0,0,0,.14); }
+.ct-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #4fc06a; }
+.ct-url { padding-left: 14px; border-left: 1px solid color-mix(in srgb, currentColor 28%, transparent); opacity: .72; overflow: hidden; text-overflow: ellipsis; }
+.ct-live svg { flex: none; transition: transform .18s; }
+.ct-live:hover svg { transform: translate(2px, -2px); }
+.ct-live:focus-visible, .ct-crumbs a:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
+
+/* Read right after the button: close to it, with clear space before the picture */
+.ct-facts { display: flex; justify-content: center; margin-top: 40px; text-align: center; color: var(--ct-text); }
+.ct-facts > div { padding: 2px 48px; border-left: 1px solid var(--ct-line); }
+.ct-facts > div:first-child { border-left: 0; }
+.ct-facts dt { font-size: 17px; line-height: 1.4; color: var(--ct-soft); }
+.ct-facts dd { margin: 4px 0 0; font-size: 26px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+
+.ct-pic { margin-top: 80px; }
+.cs-r .ct-pic .cs-head-shot { margin-top: 0; }
+
+@media (max-width: 900px) {
+  .ct-row { gap: 28px; margin-top: 18px; }
+  .ct-title span { font-size: clamp(42px, 9.6vw, 80px); }
+  .ct-facts { margin-top: 34px; }
+  .ct-facts > div { padding: 2px 24px; }
+  .ct-facts dd { font-size: 21px; }
+  .ct-pic { margin-top: 60px; }
+}
+@media (max-width: 600px) {
+  .cs-top .ct-crumbs { font-size: 15px; gap: 0 8px; }
+  .cs-top .ct-title { margin-top: 14px; }
+  .ct-title span { font-size: clamp(42px, 13.4vw, 60px); }
+  .cs-top .ct-sub { font-size: 18px; }
+  .ct-row { gap: 26px; }
+  .ct-live { min-height: 54px; padding: 0 18px; gap: 9px; font-size: 16px; }
+  .ct-url { padding-left: 9px; }
+  /* Long addresses: smaller, so they are not cut */
+  .ct-live:has(.ct-long) { padding: 0 14px; gap: 7px; font-size: 15px; }
+  .ct-long { padding-left: 7px; font-size: 13px; }
+  .ct-facts { flex-direction: column; margin-top: 24px; }
+  .ct-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-left: 0; border-top: 1px solid var(--ct-line); }
+  .ct-facts > div:first-child { border-top: 0; }
+  .ct-facts dt { flex: none; }
+  .ct-facts dd { margin: 0; font-size: 19px; text-align: right; }
+  .ct-pic { margin-top: 36px; }
+}
+
+/* More projects: show the whole cover image, never cropped */
+.cs-other .cs-proj-card-img { aspect-ratio: 480 / 375 !important; height: auto !important; }
+.cs-other .cs-proj-card-img img:not(.cs-proj-hover-img) { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top !important; }

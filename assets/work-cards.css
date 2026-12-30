@@ -15,6 +15,10 @@
   aspect-ratio: 480 / 375; object-fit: cover;
   border-radius: 10px;
 }
+/* A project with no cover yet: full-width text panel, placed last in the grid */
+.wk-card--text { grid-column: 1 / -1; }
+.wk-text { padding: 56px 48px; border-radius: 10px; background: #0e4841; color: #f2ebdf; }
+.wk-text p { max-width: 24ch; margin: 0; font-family: 'Satoshi', 'Inter', sans-serif; font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
 .wk-meta { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 24px; transition: color .2s; }
 .wk-card:hover .wk-meta { color: #fff; }
 html[data-theme="light"] .wk-card:hover .wk-meta { color: #14161a; }
@@ -22,4 +26,4 @@ html[data-theme="light"] .wk-card:hover .wk-meta { color: #14161a; }
 
 @media (max-width: 1199px) { .wk-grid { gap: 24px; } }
 /* Two per row from 600px (small tablets) up; one per row on phones. */
-@media (max-width: 599px) { .wk-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 500px; } }
+@media (max-width: 599px) { .wk-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 500px; } .wk-text { padding: 36px 28px; } }

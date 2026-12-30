@@ -4,6 +4,8 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/adventure-keys{.html}?{/}?", "destination": "/projects", "permanent": false },
+    { "source": "/digiseo{.html}?{/}?", "destination": "/projects", "permanent": false },
     { "source": "/tarifs{.html}?{/}?", "destination": "/contact", "permanent": true },
     { "source": "/services{.html}?{/}?", "destination": "/", "permanent": true },
     { "source": "/blog/prix-creation-site-web-maroc{/}?", "destination": "/contact", "permanent": true },

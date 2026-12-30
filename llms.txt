@@ -40,7 +40,6 @@ Design-first web development: Figma to production, or a full build from scratch.
 - [Oujda](https://www.louisswebstudio.com/creation-site-web-oujda)
 
 ## Case studies
-- [Adventure Keys](https://www.louisswebstudio.com/adventure-keys) — website redesign for a travel and surf agency, built to turn visitors into bookings
 - [Maison Monchef](https://www.louisswebstudio.com/maison-monchef) — multilingual (French, English, Arabic) real estate platform for a Dubai-based client, built with Next.js and Sanity CMS
 - [El Majdoub Immobilier](https://www.louisswebstudio.com/el-majdoub) — real estate rental platform connecting owners and qualified tenants in Agadir
 - [Agadir Transfer](https://www.louisswebstudio.com/agadir-transfer) — airport transfer service, rebuilt around a clear booking flow
@@ -55,7 +54,7 @@ Design-first web development: Figma to production, or a full build from scratch.
 - [Zak Travel Morocco](https://www.louisswebstudio.com/zak-travel-morocco) — private driver and airport transfers in Marrakech with fixed prices, in five languages
 - [Checoffee](https://www.louisswebstudio.com/checoffee) — coffee roaster in Rabat with a product showcase and a space for professionals
 - [Centre Dentaire Rahmaoui](https://www.louisswebstudio.com/centre-dentaire-rahmaoui) — dental clinic in Tangier with appointment requests and treatment pages
-- [Digiseo](https://www.louisswebstudio.com/digiseo) — website redesign for an SEO and digital marketing agency
+- [Tama Surf Morocco](https://www.louisswebstudio.com/tama-surf-morocco) — surf coach in Tamraght with clear lesson prices, WhatsApp booking and four languages
 
 ## Contact
 - WhatsApp: +212 716490397
