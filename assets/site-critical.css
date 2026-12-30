@@ -1350,3 +1350,9 @@ html[dir="rtl"] .testimonials-heading { text-align: center; }
 @media (hover: none) and (max-width: 767px) {
   nav { background: rgba(14,14,14,0.97); }
 }
+
+/* Hero strip on phones: same shape as its images, so the screens are not cut */
+@media (max-width: 600px) { .hero-bottom-mockups { height: 196px; } .hero-bmock-item { width: 310px; height: 176px; } }
+@media (max-width: 420px) { .hero-bottom-mockups { height: 184px; } .hero-bmock-item { width: 290px; height: 164px; } }
+/* Home "Latest websites" heading: wrap instead of running off small screens */
+@media (max-width: 480px) { .work-heading, .work-heading span { white-space: normal; } .work-heading { text-align: center; } }

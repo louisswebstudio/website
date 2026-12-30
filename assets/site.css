@@ -4073,3 +4073,9 @@ html[dir="rtl"] .testimonials-heading { text-align: center; }
 /* Marks drawn black-on-transparent (Next.js, GitHub) would disappear on the
    dark tile. Inverting gives the official light-on-dark variant. */
 html[data-theme="dark"] .stack-logo--invert { filter: invert(1); }
+
+/* Hero strip on phones: same shape as its images, so the screens are not cut */
+@media (max-width: 600px) { .hero-bottom-mockups { height: 196px; } .hero-bmock-item { width: 310px; height: 176px; } }
+@media (max-width: 420px) { .hero-bottom-mockups { height: 184px; } .hero-bmock-item { width: 290px; height: 164px; } }
+/* Home "Latest websites" heading: wrap instead of running off small screens */
+@media (max-width: 480px) { .work-heading, .work-heading span { white-space: normal; } .work-heading { text-align: center; } }
