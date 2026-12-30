@@ -107,7 +107,3 @@ html[data-theme="light"] .cs-top { --ct-text: #0a0a0a; --ct-soft: #5c5c5c; --ct-
   .ct-facts dd { margin: 0; font-size: 19px; text-align: right; }
   .ct-pic { margin-top: 36px; }
 }
-
-/* More projects: show the whole cover image, never cropped */
-.cs-other .cs-proj-card-img { aspect-ratio: 480 / 375 !important; height: auto !important; }
-.cs-other .cs-proj-card-img img:not(.cs-proj-hover-img) { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: top !important; }

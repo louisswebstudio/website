@@ -12,7 +12,7 @@
 .wk-card { display: flex; flex-direction: column; gap: 8px; color: var(--muted); text-decoration: none; }
 .wk-card img {
   display: block; width: 100%; height: auto;
-  aspect-ratio: 480 / 375; object-fit: cover;
+  aspect-ratio: 16 / 10; object-fit: cover;
   border-radius: 10px;
 }
 /* A project with no cover yet: full-width text panel, placed last in the grid */
